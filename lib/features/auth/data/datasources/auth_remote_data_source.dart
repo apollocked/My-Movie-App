@@ -78,7 +78,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       throw Exception(_friendlyAuthMessage(e.code));
     } catch (e) {
       if (e.toString().contains('cancelled')) rethrow;
-      throw Exception('Google sign-in failed. Please try again.');
+      throw Exception('Google sign-in failed ($e). Please try again.');
     }
   }
 
@@ -99,7 +99,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       case 'network-request-failed':
         return 'Network error. Please check your connection.';
       default:
-        return 'Authentication failed. Please try again.';
+        return 'Authentication failed ($code). Please try again.';
     }
   }
 
