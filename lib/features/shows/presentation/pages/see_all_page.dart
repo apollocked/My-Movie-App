@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:my_movie/common/widgets/press_scale.dart';
+import 'package:my_movie/core/localization/translations.dart';
 import 'package:my_movie/core/network/api_client.dart';
 import 'package:my_movie/core/utils/responsive.dart';
 import 'package:my_movie/features/movies/domain/entities/movie.dart';
+import 'package:my_movie/features/movies/presentation/pages/shimmer_pages/search_shimmer.dart';
+import 'package:my_movie/features/movies/presentation/widgets/empty_state_widget.dart';
 import 'package:my_movie/features/movies/presentation/widgets/movie_poster_card.dart';
 
 class ShowSeeAllPage extends StatefulWidget {
@@ -23,6 +26,7 @@ class _ShowSeeAllPageState extends State<ShowSeeAllPage> {
   bool _isLoading = true;
   bool _isLoadingMore = false;
   bool _hasMore = true;
+  bool _hasError = false;
   int _currentPage = 1;
 
   @override
@@ -48,7 +52,10 @@ class _ShowSeeAllPageState extends State<ShowSeeAllPage> {
   }
 
   Future<void> _fetchShows() async {
-    setState(() => _isLoading = true);
+    setState(() {
+      _isLoading = true;
+      _hasError = false;
+    });
     try {
       final data = await _apiClient
           .get(widget.endpoint, params: {'page': '1'});
@@ -64,7 +71,12 @@ class _ShowSeeAllPageState extends State<ShowSeeAllPage> {
       });
     } catch (e) {
       debugPrint('ShowSeeAllPage.fetchShows error: $e');
-      if (mounted) setState(() => _isLoading = false);
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+          _hasError = true;
+        });
+      }
     }
   }
 
@@ -116,39 +128,63 @@ class _ShowSeeAllPageState extends State<ShowSeeAllPage> {
         title: Text(widget.title),
       ),
       body: _isLoading
-          ? const Center(child: CircularProgressIndicator())
-          : GridView.builder(
-              controller: _scrollController,
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-              gridDelegate:
-                  SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: AppSizing.gridColumns(context, mobile: 3, tablet: 4, desktop: 6).toInt(),
-                childAspectRatio: 0.67,
-                crossAxisSpacing: 10,
-                mainAxisSpacing: 10,
-              ),
-              itemCount: _shows.length + (_isLoadingMore ? 1 : 0),
-              itemBuilder: (context, index) {
-                if (index >= _shows.length) {
-                  return const Center(
-                    child: Padding(
-                      padding: EdgeInsets.all(16),
-                      child: CircularProgressIndicator(),
+          ? const SearchShimmer()
+          : _hasError
+              ? EmptyStateWidget(
+                  icon: Icons.error_outline_rounded,
+                  title: t.common.error_title,
+                  subtitle: t.errors.load_failed,
+                  onAction: _fetchShows,
+                  actionLabel: t.common.retry)
+              : _shows.isEmpty
+                  ? EmptyStateWidget(
+                      icon: Icons.live_tv_outlined,
+                      title: t.common.empty_list)
+                  : CustomScrollView(
+                      controller: _scrollController,
+                      slivers: [
+                        SliverPadding(
+                          padding: EdgeInsets.fromLTRB(20, 12, 20,
+                              20 + MediaQuery.paddingOf(context).bottom),
+                          sliver: SliverGrid.builder(
+                            gridDelegate:
+                                SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: AppSizing.gridColumns(context, mobile: 3, tablet: 4, desktop: 6).toInt(),
+                              childAspectRatio: 0.67,
+                              crossAxisSpacing: 10,
+                              mainAxisSpacing: 10,
+                            ),
+                            itemCount: _shows.length,
+                            itemBuilder: (context, index) {
+                              final show = _shows[index];
+                              return PressScale(
+                                child: InkWell(
+                                  key: ValueKey('show_${show.id}'),
+                                  onTap: () => context
+                                      .push('/show/${show.id}', extra: show),
+                                  borderRadius: BorderRadius.circular(14),
+                                  child: MoviePosterCard(
+                                      movie: show, fillWidth: true),
+                                ),
+                              );
+                            },
+                          ),
+                        ),
+                        if (_isLoadingMore)
+                          const SliverToBoxAdapter(
+                            child: Padding(
+                              padding: EdgeInsets.only(bottom: 24),
+                              child: Center(
+                                child: SizedBox.square(
+                                  dimension: 24,
+                                  child: CircularProgressIndicator(
+                                      strokeWidth: 2),
+                                ),
+                              ),
+                            ),
+                          ),
+                      ],
                     ),
-                  );
-                }
-                final show = _shows[index];
-                return PressScale(
-                  child: InkWell(
-                    key: ValueKey('show_${show.id}'),
-                    onTap: () =>
-                        context.push('/show/${show.id}', extra: show),
-                    borderRadius: BorderRadius.circular(14),
-                    child: MoviePosterCard(movie: show, fillWidth: true),
-                  ),
-                );
-              },
-            ),
     );
   }
 }

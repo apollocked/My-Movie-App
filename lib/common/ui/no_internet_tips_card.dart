@@ -2,9 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:my_movie/core/localization/translations.dart';
 
 class NoInternetTipsCard extends StatelessWidget {
-  final bool isDarkMode;
-
-  const NoInternetTipsCard({super.key, required this.isDarkMode});
+  const NoInternetTipsCard({super.key});
 
   @override
   Widget build(BuildContext context) {

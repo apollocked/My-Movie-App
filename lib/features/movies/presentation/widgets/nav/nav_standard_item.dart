@@ -25,7 +25,10 @@ class NavStandardItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Expanded(
-      child: GestureDetector(
+      child: Semantics(
+        button: true,
+        selected: isSelected,
+        child: GestureDetector(
         onTap: onTap,
         behavior: HitTestBehavior.opaque,
         child: Padding(
@@ -70,10 +73,9 @@ class NavStandardItem extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 5),
                 child: AnimatedDefaultTextStyle(
                   duration: const Duration(milliseconds: 200),
-                  style: (Theme.of(context).textTheme.labelSmall ??
+                  style: (Theme.of(context).textTheme.labelMedium ??
                           const TextStyle())
                       .copyWith(
-                    fontSize: 12,
                     fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
                     color: isSelected ? activeColor : inactiveColor,
                     letterSpacing: 0.1,
@@ -92,6 +94,7 @@ class NavStandardItem extends StatelessWidget {
             ],
           ),
         ),
+      ),
       ),
     );
   }

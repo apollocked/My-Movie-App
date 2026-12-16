@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:my_movie/common/widgets/animated_button.dart';
+import 'package:my_movie/core/theme/app_colors.dart';
 import 'package:my_movie/core/localization/translations.dart';
 import 'package:my_movie/features/movies/domain/entities/movie.dart';
-import 'package:my_movie/features/shows/presentation/cubit/content_type_cubit.dart';
 import 'package:my_movie/features/shows/presentation/blocs/show_bloc/show_bloc.dart';
 import 'package:my_movie/features/shows/presentation/blocs/show_bloc/show_event.dart';
 import '../../blocs/movie_bloc/movie_bloc.dart';
@@ -32,15 +31,21 @@ class _RatingDialogState extends State<RatingDialog> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return AlertDialog(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-      title:
-          Text(t.movie_detail.prompts.rate_title, textAlign: TextAlign.center),
+      title: Text(t.movie_detail.prompts.rate_title),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text('${_selectedRating.toInt()}/10',
-              style: Theme.of(context).textTheme.displayLarge?.copyWith(
-                  fontWeight: FontWeight.w900)),
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.star_rounded,
+                  color: AppColors.ratingGold, size: 40),
+              const SizedBox(width: 8),
+              Text('${_selectedRating.toInt()}/10',
+                  style: theme.textTheme.displayMedium
+                      ?.copyWith(fontWeight: FontWeight.w800)),
+            ],
+          ),
           const SizedBox(height: 16),
           Slider(
             value: _selectedRating,
@@ -55,16 +60,14 @@ class _RatingDialogState extends State<RatingDialog> {
         ],
       ),
       actions: [
-        AnimatedButton.text(
-          text: t.common.cancel,
+        TextButton(
           onPressed: () => Navigator.pop(context),
-          foregroundColor: Theme.of(context).hintColor,
+          child: Text(t.common.cancel),
         ),
-        AnimatedButton(
-          text: t.common.submit,
+        FilledButton(
+          child: Text(t.common.submit),
           onPressed: () {
-            final ct = context.read<ContentTypeCubit>().state;
-            if (ct == ContentType.movies) {
+            if (!widget.movie.isShow) {
               context
                   .read<MovieBloc>()
                   .add(RateMovie(widget.movie, _selectedRating));
@@ -76,8 +79,7 @@ class _RatingDialogState extends State<RatingDialog> {
             Navigator.pop(context);
             ScaffoldMessenger.of(context).showSnackBar(SnackBar(
                 content: Text(
-                    '${t.movie_detail.saved_rating} ${_selectedRating.toInt()}/10'),
-                behavior: SnackBarBehavior.floating));
+                    '${t.movie_detail.saved_rating} ${_selectedRating.toInt()}/10')));
           },
         ),
       ],

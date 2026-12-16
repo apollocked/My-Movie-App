@@ -176,6 +176,9 @@ class _Auth {
   String get no_account => _l.auth_no_account;
   String get already_account => _l.auth_already_account;
   String get join_us_subtitle => _l.auth_join_us_subtitle;
+  String get or => _l.auth_or;
+  String get show_password => _l.auth_show_password;
+  String get hide_password => _l.auth_hide_password;
   String get onboarding_subtitle => _l.auth_onboarding_subtitle;
   String get get_started => _l.auth_get_started;
   String get continue_guest => _l.auth_continue_guest;
@@ -199,6 +202,11 @@ class _AuthErrors {
   String get invalid_email => _l.auth_errors_invalid_email;
   String get password_required => _l.auth_errors_password_required;
   String get password_too_short => _l.auth_errors_password_too_short;
+  String get password_min_8 => _l.auth_errors_password_min_8;
+  String get password_uppercase => _l.auth_errors_password_uppercase;
+  String get password_lowercase => _l.auth_errors_password_lowercase;
+  String get password_number => _l.auth_errors_password_number;
+  String too_many_requests(int minutes) => _l.auth_errors_too_many_requests(minutes);
   String get confirm_password_required =>
       _l.auth_errors_confirm_password_required;
   String get passwords_dont_match => _l.auth_errors_passwords_dont_match;
@@ -397,6 +405,7 @@ class _MovieDetailShow {
   String get season => _l.movie_detail_show_season;
   String get episode => _l.movie_detail_show_episode;
   String get episodes => _l.movie_detail_show_episodes;
+  String minutes(int n) => _l.movie_detail_show_minutes(n);
   String get no_episodes => _l.movie_detail_show_no_episodes;
 }
 
@@ -441,6 +450,8 @@ class _Common {
   String get cinema => _l.common_cinema;
   String get app_name => _l.common_app_name;
   String get empty_list => _l.common_empty_list;
+  String get more => _l.common_more;
+  String get less => _l.common_less;
   String get cine_stream => _l.common_cine_stream;
   String get retry => _l.common_retry;
   String get error_title => _l.common_error_title;

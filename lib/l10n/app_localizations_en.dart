@@ -968,4 +968,44 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get update_later => 'Later';
+
+  @override
+  String get auth_or => 'OR';
+
+  @override
+  String get auth_show_password => 'Show password';
+
+  @override
+  String get auth_hide_password => 'Hide password';
+
+  @override
+  String get auth_errors_password_min_8 =>
+      'Password must be at least 8 characters';
+
+  @override
+  String get auth_errors_password_uppercase =>
+      'Password needs an uppercase letter';
+
+  @override
+  String get auth_errors_password_lowercase =>
+      'Password needs a lowercase letter';
+
+  @override
+  String get auth_errors_password_number => 'Password needs a number';
+
+  @override
+  String auth_errors_too_many_requests(int minutes) {
+    return 'Too many reset requests. Please wait $minutes minutes.';
+  }
+
+  @override
+  String get common_more => 'More';
+
+  @override
+  String get common_less => 'Less';
+
+  @override
+  String movie_detail_show_minutes(int minutes) {
+    return '$minutes min';
+  }
 }

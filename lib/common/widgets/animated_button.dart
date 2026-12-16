@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 class AnimatedButton extends StatefulWidget {
   final String text;
   final VoidCallback? onPressed;
-  // null = theme: ink fill (onSurface) with surface-coloured text.
+  // null = theme: ink fill (primary) with onPrimary text.
   final Color? backgroundColor;
   final Color? foregroundColor;
   final Color? borderColor;
@@ -12,7 +12,6 @@ class AnimatedButton extends StatefulWidget {
   final double borderRadius;
   final IconData? icon;
   final bool isLoading;
-  final double? fontSize;
 
   const AnimatedButton({
     super.key,
@@ -22,11 +21,10 @@ class AnimatedButton extends StatefulWidget {
     this.foregroundColor,
     this.borderColor,
     this.width,
-    this.height = 54,
-    this.borderRadius = 16,
+    this.height = 52,
+    this.borderRadius = 14,
     this.icon,
     this.isLoading = false,
-    this.fontSize,
   });
 
   const AnimatedButton.text({
@@ -36,10 +34,9 @@ class AnimatedButton extends StatefulWidget {
     this.foregroundColor,
     this.width,
     this.height = 44,
-    this.borderRadius = 16,
+    this.borderRadius = 14,
     this.icon,
     this.isLoading = false,
-    this.fontSize,
   }) : backgroundColor = Colors.transparent,
        borderColor = null;
 
@@ -74,10 +71,10 @@ class _AnimatedButtonState extends State<AnimatedButton>
   Widget build(BuildContext context) {
     final hasBorder = widget.borderColor != null;
     final scheme = Theme.of(context).colorScheme;
-    final bg = widget.backgroundColor ?? scheme.onSurface;
+    final bg = widget.backgroundColor ?? scheme.primary;
     final isFilled = !hasBorder && bg.a > 0;
     final fg = widget.foregroundColor ??
-        (isFilled ? scheme.surface : scheme.onSurface);
+        (isFilled ? scheme.onPrimary : scheme.onSurface);
 
     final button = SizedBox(
       width: widget.width,
@@ -116,12 +113,15 @@ class _AnimatedButtonState extends State<AnimatedButton>
                         Icon(widget.icon, color: fg, size: 20),
                         const SizedBox(width: 8),
                       ],
-                      Text(
-                        widget.text,
-                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                          color: fg,
-                          fontSize: widget.fontSize,
-                          fontWeight: FontWeight.bold,
+                      Flexible(
+                        child: Text(
+                          widget.text,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                            color: fg,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ),
                     ],
@@ -131,8 +131,16 @@ class _AnimatedButtonState extends State<AnimatedButton>
       ),
     );
 
-    return Listener(
-      onPointerDown: (_) => _controller.forward(),
+    final enabled = widget.onPressed != null && !widget.isLoading;
+
+    return Semantics(
+      button: true,
+      enabled: enabled,
+      label: widget.isLoading ? widget.text : null,
+      child: Listener(
+      onPointerDown: (_) {
+        if (enabled) _controller.forward();
+      },
       onPointerUp: (_) => _controller.reverse(),
       onPointerCancel: (_) => _controller.reverse(),
       child: AnimatedBuilder(
@@ -142,6 +150,7 @@ class _AnimatedButtonState extends State<AnimatedButton>
           child: child,
         ),
         child: button,
+      ),
       ),
     );
   }

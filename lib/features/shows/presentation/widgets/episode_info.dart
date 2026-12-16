@@ -25,74 +25,43 @@ class EpisodeInfo extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
+    final meta = theme.textTheme.labelMedium?.copyWith(color: theme.hintColor);
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          children: [
-            Container(
-              padding: const EdgeInsets.symmetric(
-                  horizontal: 10, vertical: 4),
-              decoration: BoxDecoration(
-                color: theme.colorScheme.surfaceContainer,
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: Text(
-                '${t.movie_detail.show.season} $seasonNum · ${t.movie_detail.show.episode} $epNum',
-                style: theme.textTheme.labelMedium?.copyWith(
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ),
-            if (ReleaseCountdownBadge.isUpcomingDate(airDate)) ...[
-              const SizedBox(width: 12),
-              ReleaseCountdownBadge.forDate(dateString: airDate),
-            ],
-          ],
-        ),
         if (title.isNotEmpty) ...[
-          const SizedBox(height: 16),
           Text(
             title,
-            style: theme.textTheme.headlineMedium
+            style: theme.textTheme.headlineLarge
                 ?.copyWith(fontWeight: FontWeight.w800),
           ),
+          const SizedBox(height: 10),
         ],
-        const SizedBox(height: 16),
-        Row(
+        Wrap(
+          spacing: 12,
+          runSpacing: 8,
+          crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            if (rating > 0) ...[
-              const Icon(Icons.star_rounded,
-                  size: 16, color: AppColors.ratingGold),
-              const SizedBox(width: 4),
-              Text(
-                rating.toStringAsFixed(1),
-                style: theme.textTheme.labelLarge?.copyWith(
-                  fontWeight: FontWeight.w700,
-                ),
+            if (ReleaseCountdownBadge.isUpcomingDate(airDate))
+              ReleaseCountdownBadge.forDate(dateString: airDate),
+            Text(
+              '${t.movie_detail.show.season} $seasonNum · ${t.movie_detail.show.episode} $epNum',
+              style: meta,
+            ),
+            if (rating > 0)
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(Icons.star_rounded,
+                      size: 20, color: AppColors.ratingGold),
+                  const SizedBox(width: 4),
+                  Text(rating.toStringAsFixed(1),
+                      style: meta?.copyWith(color: theme.colorScheme.onSurface)),
+                ],
               ),
-              const SizedBox(width: 16),
-            ],
-            if (runtime != null && runtime! > 0) ...[
-              Icon(Icons.schedule_rounded,
-                  size: 16,
-                  color: theme.hintColor),
-              const SizedBox(width: 4),
-              Text(
-                '${runtime}m',
-                style: theme.textTheme.labelMedium?.copyWith(
-                  color: theme.hintColor,
-                ),
-              ),
-              const SizedBox(width: 16),
-            ],
-            if (airDate.isNotEmpty)
-              Text(
-                airDate,
-                style: theme.textTheme.labelMedium?.copyWith(
-                  color: theme.hintColor,
-                ),
-              ),
+            if (runtime != null && runtime! > 0) Text(t.movie_detail.show.minutes(runtime!), style: meta),
+            if (airDate.isNotEmpty) Text(airDate, style: meta),
           ],
         ),
       ],

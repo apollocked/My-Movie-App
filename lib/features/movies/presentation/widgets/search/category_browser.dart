@@ -76,7 +76,7 @@ class CategoryBrowser extends StatelessWidget {
               const ContentToggle(),
             ],
           ),
-          const SizedBox(height: 14),
+          const SizedBox(height: 12),
           GridView.builder(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:my_movie/core/theme/app_colors.dart';
 import 'package:my_movie/core/localization/translations.dart';
 
 class SuccessMessageCard extends StatelessWidget {
@@ -9,15 +8,16 @@ class SuccessMessageCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.successGreen.withValues(alpha: 0.1),
+        color: Theme.of(context).colorScheme.surfaceContainer,
         borderRadius: BorderRadius.circular(14),
       ),
       child: Row(children: [
-        const Icon(Icons.check_circle_rounded, color: AppColors.successGreen),
-        const SizedBox(width: 14),
+        Icon(Icons.check_circle_rounded,
+            color: Theme.of(context).colorScheme.onSurfaceVariant),
+        const SizedBox(width: 12),
         Expanded(
           child: Text(t.auth.reset_sent,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: AppColors.successGreen, fontWeight: FontWeight.w600)),
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
         ),
       ]),
     );

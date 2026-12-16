@@ -27,11 +27,11 @@ class ConnectivityCubit extends Cubit<ConnectivityState> {
     });
 
     // Check initial connectivity status
-    _checkConnectivity();
+    checkConnectivity();
   }
 
   /// Check current connectivity status
-  Future<void> _checkConnectivity() async {
+  Future<void> checkConnectivity() async {
     try {
       final result = await _connectivity.checkConnectivity();
       _handleConnectivityChange(result);

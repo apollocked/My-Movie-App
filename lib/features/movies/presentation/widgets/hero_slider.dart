@@ -58,7 +58,7 @@ class _HeroSliderState extends State<HeroSlider>
   void _goTo(int index) {
     if (!mounted || !_pageController.hasClients || widget.movies.isEmpty) return;
     _pageController.animateToPage(index % widget.movies.length,
-        duration: const Duration(milliseconds: 450),
+        duration: const Duration(milliseconds: 300),
         curve: Curves.easeOutCubic);
   }
 
@@ -119,8 +119,8 @@ class _HeroSliderState extends State<HeroSlider>
             PositionedDirectional(
               start: AppSizing.safeHorizontal(context),
               end: AppSizing.safeHorizontal(context),
-              bottom: 8,
-              child: _buildBars(),
+              bottom: 0,
+              child: ExcludeSemantics(child: _buildBars()),
             ),
         ],
       ),
@@ -144,7 +144,7 @@ class _HeroSliderState extends State<HeroSlider>
                 behavior: HitTestBehavior.opaque,
                 onTap: () => _goTo(i),
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 12),
+                  padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 20),
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(2),
                     child: LinearProgressIndicator(

@@ -8,6 +8,7 @@ import '../widgets/person/credit_horizontal_list.dart';
 import '../widgets/actor_detail/actor_info_row.dart';
 import '../widgets/actor_detail/actor_section_header.dart';
 import '../widgets/actor_detail/actor_biography_card.dart';
+import '../widgets/empty_state_widget.dart';
 
 class ActorDetailPage extends StatefulWidget {
   final int personId;
@@ -23,6 +24,7 @@ class _ActorDetailPageState extends State<ActorDetailPage> {
   List<Movie> _movieCredits = [];
   List<Movie> _tvCredits = [];
   bool _isLoading = true;
+  bool _failed = false;
   @override
   void initState() { super.initState(); _fetchData(); }
   Future<void> _fetchData() async {
@@ -46,23 +48,20 @@ class _ActorDetailPageState extends State<ActorDetailPage> {
       movies.sort((a, b) => b.releaseDate.compareTo(a.releaseDate));
       tvShows.sort((a, b) => b.releaseDate.compareTo(a.releaseDate));
       if (!mounted) return;
-      setState(() { _person = person; _movieCredits = movies; _tvCredits = tvShows; _isLoading = false; });
+      setState(() { _person = person; _movieCredits = movies; _tvCredits = tvShows; _isLoading = false; _failed = false; });
     } catch (e) {
-      if (mounted) { setState(() => _isLoading = false); }
+      if (mounted) { setState(() { _isLoading = false; _failed = true; }); }
     }
+  }
+
+  void _retry() {
+    setState(() { _isLoading = true; _failed = false; });
+    _fetchData();
   }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    if (_isLoading) {
-      return Scaffold(
-        appBar: AppBar(
-          title: Text('...'),
-        ),
-        body: const Center(child: CircularProgressIndicator()));
-    }
-
     final name = _person?['name'] as String? ?? widget.data?['name'] as String? ?? '';
     final profilePath = _person?['profile_path'] as String? ?? widget.data?['profilePath'] as String? ?? '';
     final biography = _person?['biography'] as String? ?? '';
@@ -75,27 +74,44 @@ class _ActorDetailPageState extends State<ActorDetailPage> {
       appBar: AppBar(
         title: Text(name),
       ),
-      body: RefreshIndicator(
+      body: _failed && _person == null
+          ? EmptyStateWidget(
+              icon: Icons.error_outline_rounded,
+              title: t.common.error_title,
+              subtitle: t.errors.load_failed,
+              onAction: _retry,
+              actionLabel: t.common.retry)
+          : RefreshIndicator(
         onRefresh: _fetchData,
         child: ListView(
-          padding: const EdgeInsets.all(20),
+          physics: const AlwaysScrollableScrollPhysics(),
+          padding: const EdgeInsets.symmetric(vertical: 20),
           children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
             PersonProfileHeader(
                 name: name,
                 profilePath: profilePath,
                 knownFor: knownFor),
+            if (_isLoading) const PersonDetailSkeleton(),
             if (birthDay.isNotEmpty || placeOfBirth.isNotEmpty) ...[
               const SizedBox(height: 20),
               if (birthDay.isNotEmpty) ActorInfoRow(icon: Icons.cake_outlined, text: '${t.actor.born} $birthDay'),
-              if (placeOfBirth.isNotEmpty) const SizedBox(height: 6),
+              if (placeOfBirth.isNotEmpty) const SizedBox(height: 8),
               if (placeOfBirth.isNotEmpty) ActorInfoRow(icon: Icons.location_on_outlined, text: placeOfBirth),
             ],
             if (biography.isNotEmpty) ...[
-              const SizedBox(height: 28),
+              const SizedBox(height: 24),
               ActorSectionHeader(title: t.actor.biography),
               const SizedBox(height: 12),
               ActorBiographyCard(biography: biography),
             ],
+                ],
+              ),
+            ),
             if (_movieCredits.isNotEmpty)
               CreditHorizontalList(
                   label: t.search.filters.movies,
@@ -105,7 +121,7 @@ class _ActorDetailPageState extends State<ActorDetailPage> {
                   label: t.search.filters.tv_shows,
                   items: _tvCredits,
                   isTv: true),
-            const SizedBox(height: 40),
+            const SizedBox(height: 24),
           ],
         ),
       ),

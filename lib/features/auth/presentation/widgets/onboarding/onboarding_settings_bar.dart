@@ -14,12 +14,13 @@ class OnboardingSettingsBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    return SizedBox(
-      height: 48,
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 48),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           IconButton(
+            tooltip: t.settings.dark_mode,
             onPressed: () => context.read<SettingsCubit>().toggleTheme(),
             icon: Icon(
               isDark ? Icons.dark_mode_rounded : Icons.light_mode_rounded,

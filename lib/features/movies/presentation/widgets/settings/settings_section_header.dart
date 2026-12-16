@@ -9,12 +9,8 @@ class SettingsSectionHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    return Row(
-      children: [
-        Flexible(child: Text(title,
-            style: theme.textTheme.titleMedium
-                ?.copyWith(fontWeight: FontWeight.w800))),
-      ],
-    );
+    return Text(title,
+        style: theme.textTheme.titleMedium
+            ?.copyWith(fontWeight: FontWeight.w800));
   }
 }

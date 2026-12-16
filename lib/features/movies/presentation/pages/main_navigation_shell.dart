@@ -53,7 +53,7 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
             children: [
               widget.navigationShell,
               Positioned(
-                bottom: 15.0,
+                bottom: 15.0 + MediaQuery.paddingOf(context).bottom,
                 left: 10.0,
                 right: 10.0,
                 child: GlassNavBar(

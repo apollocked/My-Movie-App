@@ -26,7 +26,7 @@ class MovieDetailInfo extends StatelessWidget {
     final year = movie.releaseDate.split('-').first;
     final full = overview ?? '';
     final about = full.isNotEmpty ? full : movie.overview;
-    final meta = theme.textTheme.labelLarge?.copyWith(color: theme.hintColor);
+    final meta = theme.textTheme.labelMedium?.copyWith(color: theme.hintColor);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -34,9 +34,9 @@ class MovieDetailInfo extends StatelessWidget {
         Text(movie.title,
             style: theme.textTheme.headlineLarge
                 ?.copyWith(fontWeight: FontWeight.w800)),
-        const SizedBox(height: 10),
+        const SizedBox(height: 8),
         Wrap(
-          spacing: 14,
+          spacing: 12,
           runSpacing: 8,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
@@ -59,13 +59,13 @@ class MovieDetailInfo extends StatelessWidget {
           ],
         ),
         if (trailerKey != null) ...[
-          const SizedBox(height: 18),
+          const SizedBox(height: 16),
           PlayTrailerButton(trailerKey: trailerKey),
         ],
-        const SizedBox(height: 10),
+        const SizedBox(height: 8),
         MovieDetailBottomActions(movie: movie, uid: uid),
         if (about.isNotEmpty) ...[
-          const SizedBox(height: 14),
+          const SizedBox(height: 16),
           Text(about,
               style: theme.textTheme.bodyLarge?.copyWith(
                   height: 1.6,

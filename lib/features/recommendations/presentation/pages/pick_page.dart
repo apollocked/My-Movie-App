@@ -142,7 +142,6 @@ class _PickPageState extends State<PickPage> {
                         style: OutlinedButton.styleFrom(
                           padding: const EdgeInsets.symmetric(horizontal: 16),
                           minimumSize: const Size(0, 44),
-                          shape: const StadiumBorder(),
                         ),
                       ),
                     ),
@@ -154,20 +153,21 @@ class _PickPageState extends State<PickPage> {
               Expanded(
                 child: BlocBuilder<RecommendationBloc, RecommendationState>(
                   builder: (_, s) => switch (s) {
-                    RecommendationError() => ErrorSwipeView(message: s.message, onRetry: _load),
-                    RecommendationEmpty() => EmptySwipeView(
+                    RecommendationError() => _clearNav(
+                        ErrorSwipeView(message: t.errors.request_failed, onRetry: _load)),
+                    RecommendationEmpty() => _clearNav(EmptySwipeView(
                         message: s.message.isNotEmpty ? s.message : t.swipe.empty_no_movies,
-                        onChangeFilters: _openFilters),
-                    AllSwiped() => AllSwipedView(
+                        onChangeFilters: _openFilters)),
+                    AllSwiped() => _clearNav(AllSwipedView(
                         count: s.watchLaterIds.length,
                         onRefine: _openFilters,
-                        onViewWatchLater: () => context.go('/profile')),
+                        onViewWatchLater: () => context.go('/profile'))),
                     RecommendationLoaded(:final currentMovie?) => _deck(s, currentMovie),
-                    RecommendationLoaded() => AllSwipedView(
+                    RecommendationLoaded() => _clearNav(AllSwipedView(
                         count: s.watchLaterIds.length,
                         onRefine: _openFilters,
-                        onViewWatchLater: () => context.go('/profile')),
-                    _ => const Center(child: CircularProgressIndicator()),
+                        onViewWatchLater: () => context.go('/profile'))),
+                    _ => _skeleton(),
                   },
                 ),
               ),
@@ -178,16 +178,31 @@ class _PickPageState extends State<PickPage> {
     );
   }
 
+  // Clear the floating tab bar (70 high plus its margin).
+  double get _navSpace => MediaQuery.of(context).padding.bottom + 104;
+
+  Widget _clearNav(Widget child) =>
+      Padding(padding: EdgeInsets.only(bottom: _navSpace), child: child);
+
+  Widget _skeleton() => Padding(
+        padding: EdgeInsets.fromLTRB(20, 0, 20, _navSpace + 82),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: Theme.of(context).colorScheme.surfaceContainer,
+            borderRadius: BorderRadius.circular(28),
+          ),
+          child: const SizedBox.expand(),
+        ),
+      );
+
   Widget _deck(RecommendationLoaded s, Movie movie) {
-    // Clear the floating tab bar (70 high plus its margin).
-    final navSpace = MediaQuery.of(context).padding.bottom + 104;
     return Padding(
-      padding: EdgeInsets.only(bottom: navSpace),
+      padding: EdgeInsets.only(bottom: _navSpace),
       child: Column(
         children: [
           Expanded(
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
+              padding: const EdgeInsets.symmetric(horizontal: 20),
               child: SwipeCardStack(
                 movie: movie,
                 next: s.currentIndex + 1 < s.movies.length
@@ -229,10 +244,10 @@ class _GenreChips extends StatelessWidget {
     final chips = [(null, t.cinema.anything), ...options];
 
     return SizedBox(
-      height: 48,
+      height: MediaQuery.textScalerOf(context).scale(14) + 34,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 16),
+        padding: const EdgeInsets.symmetric(horizontal: 20),
         itemCount: chips.length,
         separatorBuilder: (_, __) => const SizedBox(width: 8),
         itemBuilder: (context, i) {
@@ -244,7 +259,6 @@ class _GenreChips extends StatelessWidget {
             label: Text(label),
             selected: selected,
             showCheckmark: false,
-            shape: const StadiumBorder(),
             onSelected: (_) {
               if (!selected) onChanged(filter.copyWith(genreIds: id == null ? [] : [id]));
             },
@@ -275,7 +289,7 @@ class _DeckActions extends StatelessWidget {
       return Tooltip(
         message: tip,
         child: Material(
-          color: primary ? cs.onSurface : cs.surfaceContainerHighest,
+          color: primary ? cs.primary : cs.surfaceContainer,
           shape: CircleBorder(side: primary ? BorderSide.none : BorderSide(color: cs.outline)),
           child: InkWell(
             customBorder: const CircleBorder(),
@@ -286,7 +300,7 @@ class _DeckActions extends StatelessWidget {
               child: Icon(icon,
                   size: size * 0.42,
                   color: primary
-                      ? cs.surface
+                      ? cs.onPrimary
                       : onTap == null
                           ? cs.onSurface.withValues(alpha: 0.3)
                           : cs.onSurface),
@@ -306,7 +320,7 @@ class _DeckActions extends StatelessWidget {
           const SizedBox(width: 18),
           round(Icons.close_rounded, t.swipe.skip, onSkip, 68),
           const SizedBox(width: 18),
-          round(Icons.add_rounded, t.swipe.save, onSave, 68, primary: true),
+          round(Icons.bookmark_add_outlined, t.swipe.save, onSave, 68, primary: true),
           const SizedBox(width: 18),
           round(Icons.info_outline_rounded, t.cinema.details, onDetails, 52),
         ],

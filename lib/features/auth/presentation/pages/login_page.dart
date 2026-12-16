@@ -47,10 +47,8 @@ class _LoginPageState extends State<LoginPage> {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: Text(
-            'OR',
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: theme.textTheme.bodySmall?.color?.withValues(alpha: 0.5),
-            ),
+            t.auth.or,
+            style: theme.textTheme.bodySmall?.copyWith(color: theme.hintColor),
           ),
         ),
         Expanded(child: Divider(color: theme.dividerColor)),
@@ -72,17 +70,18 @@ class _LoginPageState extends State<LoginPage> {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 content: Text(state.message!),
-                backgroundColor: theme.colorScheme.error,
               ),
             );
           }
         },
         child: SafeArea(
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24.0),
+            padding: const EdgeInsets.symmetric(horizontal: 20.0),
             child: Form(
               key: _formKey,
-              child: SingleChildScrollView(
+              child: AutofillGroup(child: SingleChildScrollView(
+                keyboardDismissBehavior:
+                    ScrollViewKeyboardDismissBehavior.onDrag,
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
@@ -97,6 +96,8 @@ class _LoginPageState extends State<LoginPage> {
                       hint: t.auth.email_hint,
                       prefixIcon: Icons.email_outlined,
                       keyboardType: TextInputType.emailAddress,
+                      textInputAction: TextInputAction.next,
+                      autofillHints: const [AutofillHints.email],
                       validator: (value) {
                         if (value?.isEmpty ?? true) {
                           return t.auth.errors.email_required;
@@ -112,30 +113,34 @@ class _LoginPageState extends State<LoginPage> {
                       controller: _passwordController,
                       label: t.auth.password,
                       hint: t.auth.password_hint,
-                      prefixIcon: Icons.lock_outline,
+                      prefixIcon: Icons.lock_outline_rounded,
                       obscureText: _obscurePassword,
+                      keyboardType: TextInputType.visiblePassword,
+                      textInputAction: TextInputAction.done,
+                      autofillHints: const [AutofillHints.password],
+                      onFieldSubmitted: (_) => _handleLogin(),
                       suffixIcon: _obscurePassword
                           ? Icons.visibility_outlined
                           : Icons.visibility_off_outlined,
                       onSuffixTap: () =>
                           setState(() => _obscurePassword = !_obscurePassword),
+                      suffixTooltip: _obscurePassword
+                          ? t.auth.show_password
+                          : t.auth.hide_password,
                       validator: (value) {
                         if (value?.isEmpty ?? true) {
                           return t.auth.errors.password_required;
-                        }
-                        if (value!.length < 8) {
-                          return 'Password must be at least 8 characters';
                         }
                         return null;
                       },
                     ),
                     const SizedBox(height: 8),
                     Align(
-                      alignment: Alignment.centerRight,
-                    child: AnimatedButton.text(
-                      text: t.auth.reset_password,
-                      onPressed: () => context.push('/forgot-password'),
-                    ),
+                      alignment: AlignmentDirectional.centerEnd,
+                      child: TextButton(
+                        onPressed: () => context.push('/forgot-password'),
+                        child: Text(t.auth.reset_password),
+                      ),
                     ),
                     const SizedBox(height: 8),
                     BlocBuilder<AuthBloc, AuthState>(
@@ -152,14 +157,17 @@ class _LoginPageState extends State<LoginPage> {
                     const SizedBox(height: 20),
                     BlocBuilder<AuthBloc, AuthState>(
                       builder: (context, state) {
-                        return AnimatedButton(
-                          text: t.auth.login_with_google,
-                          isLoading: state is AuthLoading,
-                          onPressed: () {
-                            context.read<AuthBloc>().add(const GoogleLoginRequested());
-                          },
-                          borderColor: theme.dividerColor,
-                          icon: Icons.login,
+                        return SizedBox(
+                          width: double.infinity,
+                          child: OutlinedButton.icon(
+                            onPressed: state is AuthLoading
+                                ? null
+                                : () => context
+                                    .read<AuthBloc>()
+                                    .add(const GoogleLoginRequested()),
+                            icon: const Icon(Icons.login_rounded),
+                            label: Text(t.auth.login_with_google),
+                          ),
                         );
                       },
                     ),
@@ -170,7 +178,7 @@ class _LoginPageState extends State<LoginPage> {
                     ),
                   ],
                 ),
-              ),
+              )),
             ),
           ),
         ),

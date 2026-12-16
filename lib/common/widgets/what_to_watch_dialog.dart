@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:my_movie/common/widgets/animated_button.dart';
 import 'package:my_movie/core/localization/translations.dart';
 
 class WhatToWatchDialog extends StatelessWidget {
@@ -7,25 +6,12 @@ class WhatToWatchDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
-    return Dialog(
-      backgroundColor: theme.colorScheme.surface,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(28, 32, 28, 24),
+    return AlertDialog(
+      title: Text(t.what_to_watch_dialog.title),
+      content: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.lightbulb_rounded,
-                size: 48, color: theme.colorScheme.primary),
-            const SizedBox(height: 16),
-            Text(t.what_to_watch_dialog.title,
-                style: Theme.of(context)
-                    .textTheme
-                    .headlineSmall
-                    ?.copyWith(fontWeight: FontWeight.w800)),
-            const SizedBox(height: 24),
             _StepIndicator(
                 number: '1',
                 title: t.what_to_watch_dialog.step1_title,
@@ -40,15 +26,15 @@ class WhatToWatchDialog extends StatelessWidget {
                 number: '3',
                 title: t.what_to_watch_dialog.step3_title,
                 desc: t.what_to_watch_dialog.step3_desc),
-            const SizedBox(height: 28),
-            AnimatedButton(
-              text: t.what_to_watch_dialog.got_it,
-              onPressed: () => Navigator.of(context).pop(),
-              height: 50,
-            ),
           ],
         ),
       ),
+      actions: [
+        FilledButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(t.what_to_watch_dialog.got_it),
+        ),
+      ],
     );
   }
 }
@@ -68,20 +54,10 @@ class _StepIndicator extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Container(
-          width: 28,
-          height: 28,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: theme.colorScheme.primary,
-          ),
-          child: Center(
-            child: Text(number,
-                style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                    color: theme.colorScheme.onPrimary, fontWeight: FontWeight.w800)),
-          ),
-        ),
-        const SizedBox(width: 14),
+        Text(number,
+            style: theme.textTheme.titleSmall?.copyWith(
+                color: theme.hintColor, fontWeight: FontWeight.w800)),
+        const SizedBox(width: 12),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

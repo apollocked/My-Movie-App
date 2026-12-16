@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:my_movie/common/widgets/animated_button.dart';
 import 'package:my_movie/core/localization/translations.dart';
 
 class SearchHistorySection extends StatelessWidget {
@@ -24,50 +23,45 @@ class SearchHistorySection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
+          padding: const EdgeInsetsDirectional.fromSTEB(20, 4, 8, 4),
           child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Flexible(
-                child: Row(
-                  children: [
-                    Flexible(child: Text(t.search.recent_searches,
-                        style: theme.textTheme.titleMedium
-                            ?.copyWith(fontWeight: FontWeight.w800))),
-                  ],
-                ),
+              Expanded(
+                child: Text(t.search.recent_searches,
+                    style: theme.textTheme.titleLarge
+                        ?.copyWith(fontWeight: FontWeight.w800)),
               ),
-              AnimatedButton.text(
-                text: t.search.clear,
+              TextButton(
                 onPressed: onClear,
-                foregroundColor: muted,
+                style: TextButton.styleFrom(foregroundColor: theme.hintColor),
+                child: Text(t.search.clear),
               ),
             ],
           ),
         ),
-        SizedBox(
-          height: (history.length * 56.0).clamp(0, 224),
-          child: ListView.builder(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            itemCount: history.length,
-            itemBuilder: (context, index) {
-              final query = history[index];
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: Column(
+            children: history.take(5).map((query) {
               return ListTile(
-                contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+                contentPadding: EdgeInsets.zero,
                 leading: Icon(Icons.history_rounded, color: muted, size: 20),
                 title: Text(query,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: theme.textTheme.bodyMedium
-                        ?.copyWith(color: theme.textTheme.bodyLarge?.color)),
+                        ?.copyWith(color: theme.colorScheme.onSurface)),
                 trailing: IconButton(
-                  icon: const Icon(Icons.close, size: 16),
+                  tooltip: MaterialLocalizations.of(context).deleteButtonTooltip,
+                  icon: const Icon(Icons.close_rounded, size: 18),
                   color: muted,
                   onPressed: () => onRemove(query),
                 ),
                 onTap: () => onTap(query),
                 shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12)),
+                    borderRadius: BorderRadius.circular(14)),
               );
-            },
+            }).toList(),
           ),
         ),
       ],

@@ -81,7 +81,9 @@ class _SearchPageState extends State<SearchPage> {
     _searchController.text = query;
     _onSearchChanged(query);
     _historyService.addQuery(query);
-    _searchHistory.insert(0, query);
+    setState(() => _searchHistory
+      ..remove(query)
+      ..insert(0, query));
   }
 
   void _onFilterChanged(String filter) {
@@ -112,20 +114,25 @@ class _SearchPageState extends State<SearchPage> {
             style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w800)),
       ),
       body: SafeArea(
+        bottom: false,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
               child: SearchField(
-                  controller: _searchController, onChanged: _onSearchChanged),
+                  controller: _searchController,
+                  onChanged: _onSearchChanged,
+                  onSubmitted: (q) {
+                    if (q.trim().isNotEmpty) _executeSearch(q.trim());
+                  }),
             ),
             // These narrow a search, so they appear once there is one.
             if (!_showHistory) ...[
             SearchFilterChips(
                 selectedFilter: _selectedFilter,
                 onFilterChanged: _onFilterChanged),
-            const SizedBox(height: 12),
+            const SizedBox(height: 4),
             _LanguageFilterChip(
               selected: _selectedLanguage,
               onChanged: (v) {
@@ -235,8 +242,9 @@ class _LanguageFilterChip extends StatelessWidget {
 
   const _LanguageFilterChip({required this.selected, required this.onChanged});
 
+  // Language names are endonyms on purpose; only "All" is translated.
   static const _items = [
-    (null, 'All'),
+    (null, ''),
     ('en', 'English'),
     ('ko', '한국어'),
     ('ja', '日本語'),
@@ -253,16 +261,16 @@ class _LanguageFilterChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 40,
+      height: 48,
       child: ListView(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 20),
         children: _items.map((lang) {
           final isSelected = selected == lang.$1;
           return Padding(
-            padding: const EdgeInsetsDirectional.only(end: 6),
-            child: FilterChip(
-              label: Text(lang.$2),
+            padding: const EdgeInsetsDirectional.only(end: 8),
+            child: ChoiceChip(
+              label: Text(lang.$1 == null ? t.search.filters.all : lang.$2),
               selected: isSelected,
               showCheckmark: false,
               onSelected: (_) => onChanged(isSelected ? null : lang.$1),

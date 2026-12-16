@@ -32,9 +32,9 @@ class _CardRatingBadgeState extends State<CardRatingBadge> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    return Positioned(
+    return PositionedDirectional(
       top: 12,
-      right: 12,
+      end: 12,
       child: StreamBuilder<Map<String, dynamic>?>(
         stream: _ratingStream,
         initialData: null,

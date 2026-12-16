@@ -10,6 +10,10 @@ class AuthInputField extends StatelessWidget {
   final VoidCallback? onSuffixTap;
   final String? Function(String?)? validator;
   final TextInputType keyboardType;
+  final TextInputAction? textInputAction;
+  final Iterable<String>? autofillHints;
+  final ValueChanged<String>? onFieldSubmitted;
+  final String? suffixTooltip;
 
   const AuthInputField({
     super.key,
@@ -22,6 +26,10 @@ class AuthInputField extends StatelessWidget {
     this.onSuffixTap,
     this.validator,
     this.keyboardType = TextInputType.text,
+    this.textInputAction,
+    this.autofillHints,
+    this.onFieldSubmitted,
+    this.suffixTooltip,
   });
 
   @override
@@ -30,12 +38,16 @@ class AuthInputField extends StatelessWidget {
       controller: controller,
       keyboardType: keyboardType,
       obscureText: obscureText,
+      textInputAction: textInputAction,
+      autofillHints: autofillHints,
+      onFieldSubmitted: onFieldSubmitted,
       decoration: InputDecoration(
         labelText: label,
         hintText: hint,
         prefixIcon: Icon(prefixIcon),
         suffixIcon: suffixIcon != null
             ? IconButton(
+                tooltip: suffixTooltip ?? label,
                 icon: Icon(suffixIcon),
                 onPressed: onSuffixTap,
               )

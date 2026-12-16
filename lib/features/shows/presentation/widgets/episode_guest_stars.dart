@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:go_router/go_router.dart';
+import 'package:my_movie/common/widgets/press_scale.dart';
 import 'package:my_movie/core/localization/translations.dart';
+import 'package:my_movie/core/utils/responsive.dart';
 
 class EpisodeGuestStars extends StatelessWidget {
   final List<dynamic> guestStars;
@@ -22,15 +25,16 @@ class EpisodeGuestStars extends StatelessWidget {
         Text(
           t.movie_detail.cast,
           style: theme.textTheme.titleMedium
-              ?.copyWith(fontWeight: FontWeight.w700),
+              ?.copyWith(fontWeight: FontWeight.w800),
         ),
         const SizedBox(height: 12),
         SizedBox(
-          height: 100,
-          child: ListView.separated(
+          height: 100 + MediaQuery.textScalerOf(context).scale(44),
+          child: ListView.builder(
+            clipBehavior: Clip.none,
             scrollDirection: Axis.horizontal,
+            physics: const BouncingScrollPhysics(),
             itemCount: guestStars.length + crew.length,
-            separatorBuilder: (_, __) => const SizedBox(width: 12),
             itemBuilder: (context, index) {
               final isGuest = index < guestStars.length;
               final person = isGuest
@@ -43,42 +47,27 @@ class EpisodeGuestStars extends StatelessWidget {
                   ? (person['character'] as String? ?? '')
                   : (person['job'] as String? ?? '');
 
-              return SizedBox(
-                width: 80,
+              final item = Container(
+                width: AppSizing.wp(context, 22).clamp(80, 130),
+                margin: const EdgeInsetsDirectional.only(end: 10),
                 child: Column(
                   children: [
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(40),
-                      child: profilePath.isNotEmpty
-                          ? CachedNetworkImage(
-                              imageUrl:
-                                  'https://image.tmdb.org/t/p/w185$profilePath',
-                              width: 56,
-                              height: 56,
-                              fit: BoxFit.cover,
-                              placeholder: (_, __) =>
-                                  CircleAvatar(
-                                backgroundColor: theme.colorScheme.surfaceContainer,
-                              ),
-                              errorWidget: (_, __, ___) =>
-                                  CircleAvatar(
-                                backgroundColor: theme.colorScheme.surfaceContainer,
-                                child: Icon(Icons.person,
-                                    size: 24,
-                                    color: theme.hintColor),
-                              ),
-                            )
-                          : CircleAvatar(
-                              backgroundColor: theme.colorScheme.surfaceContainer,
-                              child: Icon(Icons.person,
-                                  size: 24,
-                                  color: theme.hintColor),
-                            ),
+                    CircleAvatar(
+                      radius: 36,
+                      backgroundColor: theme.colorScheme.surfaceContainer,
+                      backgroundImage: profilePath.isNotEmpty
+                          ? CachedNetworkImageProvider(
+                              'https://image.tmdb.org/t/p/w185$profilePath')
+                          : null,
+                      child: profilePath.isEmpty
+                          ? Icon(Icons.person_rounded,
+                              size: 28, color: theme.hintColor)
+                          : null,
                     ),
                     const SizedBox(height: 6),
                     Text(
                       name,
-                      maxLines: 1,
+                      maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       textAlign: TextAlign.center,
                       style: theme.textTheme.labelSmall
@@ -90,15 +79,20 @@ class EpisodeGuestStars extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         textAlign: TextAlign.center,
-                        style: theme.textTheme.labelSmall
-                            ?.copyWith(
-                          color: theme.hintColor,
-                          fontSize: 10,
-                        ),
+                        style: theme.textTheme.labelSmall?.copyWith(
+                            color: theme.hintColor,
+                            fontWeight: FontWeight.w400),
                       ),
                   ],
                 ),
               );
+              if (!isGuest) return item;
+              return PressScale(
+                  child: GestureDetector(
+                onTap: () => context.push('/person/${person['id']}',
+                    extra: {'name': name, 'profilePath': profilePath}),
+                child: item,
+              ));
             },
           ),
         ),

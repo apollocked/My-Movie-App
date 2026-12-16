@@ -51,27 +51,34 @@ class _SwipeCardStackState extends State<SwipeCardStack> with SingleTickerProvid
       fit: StackFit.expand,
       children: [
         if (next != null)
-          Transform.scale(
-            scale: 0.94,
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(28),
-              child: MovieNetworkImage(
-                key: ValueKey(next.id),
-                backdropUrl: next.fullBackdropUrl,
-                posterUrl: next.fullPosterUrl,
-                title: next.title,
+          ExcludeSemantics(
+            child: Transform.scale(
+              scale: 0.94,
+              alignment: Alignment.bottomCenter,
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(28),
+                child: MovieNetworkImage(
+                  key: ValueKey(next.id),
+                  backdropUrl: next.fullBackdropUrl,
+                  posterUrl: next.fullPosterUrl,
+                  title: next.title,
+                ),
               ),
             ),
           ),
         ScaleTransition(
           scale: _scaleAnim,
-          child: MovieSwipeCard(
+          child: Padding(
+            // Leaves a strip so the next card peeks out underneath.
+            padding: const EdgeInsets.only(bottom: 12),
+            child: MovieSwipeCard(
             key: ValueKey(widget.movie.id),
             movie: widget.movie,
             fullOverview: widget.fullOverview,
             onSwipeLeft: widget.onSwipeLeft,
             onSwipeRight: widget.onSwipeRight,
             onTap: widget.onTap,
+            ),
           ),
         ),
       ],

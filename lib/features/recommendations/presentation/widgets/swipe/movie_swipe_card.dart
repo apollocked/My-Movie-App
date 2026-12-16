@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:my_movie/core/localization/translations.dart';
-import 'package:my_movie/core/theme/app_colors.dart';
 import 'package:my_movie/features/movies/domain/entities/movie.dart';
 import '../movie_network_image.dart';
 import 'swipe_card_info_panel.dart';
@@ -73,37 +72,26 @@ class _MovieSwipeCardState extends State<MovieSwipeCard> with SingleTickerProvid
   double get _rotation => _isDragging ? _drag.dx / 900 : 0;
   double get _dragRatio => _isDragging ? (_drag.dx / _threshold).clamp(-1.0, 1.0) : 0.0;
 
-  Color get _borderColor {
-    if (!_isDragging || _dragRatio.abs() < 0.3) return Colors.transparent;
-    return _dragRatio > 0 ? AppColors.successGreen : AppColors.errorRed;
-  }
-
-  double get _borderWidth {
-    if (!_isDragging || _dragRatio.abs() < 0.3) return 0;
-    return (_dragRatio.abs() * 4).clamp(1.0, 4.0);
-  }
-
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: widget.onTap,
-      onPanUpdate: _onPanUpdate,
-      onPanEnd: _onPanEnd,
-      child: Transform.translate(
-        offset: _drag,
-        child: Transform.rotate(angle: _rotation, child: _card()),
+    return Semantics(
+      button: true,
+      label: widget.movie.title,
+      child: GestureDetector(
+        onTap: widget.onTap,
+        onPanUpdate: _onPanUpdate,
+        onPanEnd: _onPanEnd,
+        child: Transform.translate(
+          offset: _drag,
+          child: Transform.rotate(angle: _rotation, child: _card()),
+        ),
       ),
     );
   }
 
   Widget _card() {
-    return Container(
-      decoration: BoxDecoration(
+    return ClipRRect(
         borderRadius: BorderRadius.circular(28),
-        border: Border.all(color: _borderColor, width: _borderWidth),
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(26),
         child: Stack(
           children: [
             Positioned.fill(
@@ -119,36 +107,25 @@ class _MovieSwipeCardState extends State<MovieSwipeCard> with SingleTickerProvid
               bottom: 0,
               child: SwipeCardInfoPanel(movie: widget.movie, fullOverview: widget.fullOverview),
             ),
-            if (_isDragging && _dragRatio.abs() > 0.3) ...[
-              Positioned.fill(
-                child: Container(
-                  color: (_dragRatio > 0 ? AppColors.successGreen : AppColors.errorRed).withValues(alpha: _dragRatio.abs() * 0.1),
-                ),
-              ),
+            if (_isDragging && _dragRatio.abs() > 0.3)
               Center(
-                child: Transform.rotate(
-                  angle: _dragRatio > 0 ? -0.15 : 0.15,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-                    decoration: BoxDecoration(
-                      border: Border.all(color: _dragRatio > 0 ? AppColors.successGreen : AppColors.errorRed, width: 4),
-                      borderRadius: BorderRadius.circular(16),
-                      color: Colors.black54,
-                    ),
-                    child: Text(
-                      _dragRatio > 0 ? t.swipe.save_label : t.swipe.skip_label,
-                      style: Theme.of(context).textTheme.displayLarge?.copyWith(
-                        color: _dragRatio > 0 ? AppColors.successGreen : AppColors.errorRed,
-                        fontWeight: FontWeight.w900, letterSpacing: 4,
-                      ),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(14),
+                    color: Colors.black54,
+                  ),
+                  child: Text(
+                    _dragRatio > 0 ? t.swipe.save_label : t.swipe.skip_label,
+                    style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w800,
                     ),
                   ),
                 ),
               ),
-            ],
           ],
         ),
-      ),
     );
   }
 }

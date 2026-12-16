@@ -4,6 +4,11 @@ import 'package:my_movie/features/movies/presentation/blocs/movie_bloc/movie_blo
 import 'package:my_movie/features/movies/presentation/blocs/movie_bloc/movie_state.dart';
 import 'package:my_movie/features/movies/presentation/widgets/hero_slider.dart';
 import 'package:my_movie/features/movies/presentation/pages/shimmer_pages/hero_shimmer.dart';
+import 'package:my_movie/features/movies/presentation/widgets/empty_state_widget.dart';
+import 'package:my_movie/core/localization/translations.dart';
+import 'package:my_movie/core/utils/locale_utils.dart';
+import 'package:my_movie/features/movies/presentation/blocs/movie_bloc/movie_event.dart';
+import 'package:my_movie/features/movies/presentation/blocs/settings_cubit/settings_cubit.dart';
 
 class HomeHeroSection extends StatelessWidget {
   const HomeHeroSection({super.key});
@@ -22,7 +27,29 @@ class HomeHeroSection extends StatelessWidget {
             autoPlayRoute: (m) => '/movie/${m.id}?autoPlay=true',
           );
         }
-        return const SizedBox.shrink();
+        final top = MediaQuery.paddingOf(context).top + 72;
+        if (state is MovieError) {
+          return Padding(
+            padding: EdgeInsets.only(top: top),
+            child: EmptyStateWidget(
+              icon: Icons.error_outline_rounded,
+              title: t.common.error_title,
+              subtitle: state.message,
+              actionLabel: t.common.retry,
+              onAction: () => context.read<MovieBloc>().add(LoadMoviesByCategory(
+                  'Trending',
+                  language: getTmdbLanguageCode(
+                      context.read<SettingsCubit>().state.locale))),
+            ),
+          );
+        }
+        return Padding(
+          padding: EdgeInsets.only(top: top),
+          child: EmptyStateWidget(
+            icon: Icons.movie_outlined,
+            title: t.common.empty_list,
+          ),
+        );
       },
     );
   }

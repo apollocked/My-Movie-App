@@ -21,7 +21,9 @@ class CastSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (directors.isNotEmpty) ...[
+        if (directors.isNotEmpty) Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           _buildSectionHeader(theme, t.movie_detail.director),
           const SizedBox(height: 12),
           ...directors.map((d) {
@@ -69,13 +71,18 @@ class CastSection extends StatelessWidget {
             ));
           }),
           const SizedBox(height: 20),
-        ],
+        ])),
         if (cast.isNotEmpty) ...[
-          _buildSectionHeader(theme, t.movie_detail.cast),
-          const SizedBox(height: 14),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: _buildSectionHeader(theme, t.movie_detail.cast),
+          ),
+          const SizedBox(height: 12),
           SizedBox(
-            height: 144,
+            // Grows with the text scale so names are not clipped.
+            height: 100 + MediaQuery.textScalerOf(context).scale(44),
             child: ListView.builder(
+              padding: const EdgeInsetsDirectional.only(start: 20),
               clipBehavior: Clip.none,
               scrollDirection: Axis.horizontal,
               physics: const BouncingScrollPhysics(),
@@ -146,7 +153,7 @@ class CastSection extends StatelessWidget {
         Flexible(
             child: Text(title,
                 style: theme.textTheme.titleMedium
-                    ?.copyWith(fontWeight: FontWeight.w700))),
+                    ?.copyWith(fontWeight: FontWeight.w800))),
       ],
     );
   }

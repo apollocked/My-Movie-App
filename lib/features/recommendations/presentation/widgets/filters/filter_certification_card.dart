@@ -17,7 +17,6 @@ class FilterCertificationCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final entries = isTv ? _tvCerts(context) : _movieCerts(context);
 
     final selected = entries.firstWhere(
@@ -32,33 +31,16 @@ class FilterCertificationCard extends StatelessWidget {
           text: t.swipe.age_rating,
           trailing: selectedCert != null ? selected.label : null,
         ),
-        const SizedBox(height: 8),
         Wrap(
           spacing: 8,
           runSpacing: 8,
           children: entries.map((entry) {
             final isSelected = selectedCert == entry.value;
-            return GestureDetector(
-              onTap: () => onChanged(isSelected ? null : entry.value),
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 200),
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                decoration: BoxDecoration(
-                  color: isSelected
-                      ? theme.colorScheme.primary
-                      : theme.colorScheme.surfaceContainerHigh,
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: Text(
-                  entry.label,
-                  style: theme.textTheme.labelSmall?.copyWith(
-                    color: isSelected
-                        ? theme.colorScheme.onPrimary
-                        : theme.colorScheme.onSurface.withValues(alpha: 0.7),
-                    fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-                  ),
-                ),
-              ),
+            return ChoiceChip(
+              label: Text(entry.label),
+              selected: isSelected,
+              showCheckmark: false,
+              onSelected: (_) => onChanged(isSelected ? null : entry.value),
             );
           }).toList(),
         ),

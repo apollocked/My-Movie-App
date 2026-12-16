@@ -329,5 +329,18 @@
   "update_title": "New update available",
   "update_message": "A new version of the app is available. Update now to get the latest features and fixes.",
   "update_now": "Update",
-  "update_later": "Later"
+  "update_later": "Later",
+  "auth_or": "OR",
+  "auth_show_password": "Show password",
+  "auth_hide_password": "Hide password",
+  "auth_errors_password_min_8": "Password must be at least 8 characters",
+  "auth_errors_password_uppercase": "Password needs an uppercase letter",
+  "auth_errors_password_lowercase": "Password needs a lowercase letter",
+  "auth_errors_password_number": "Password needs a number",
+  "auth_errors_too_many_requests": "Too many reset requests. Please wait {minutes} minutes.",
+  "@auth_errors_too_many_requests": {"placeholders": {"minutes": {"type": "int"}}},
+  "common_more": "More",
+  "common_less": "Less",
+  "movie_detail_show_minutes": "{minutes} min",
+  "@movie_detail_show_minutes": {"placeholders": {"minutes": {"type": "int"}}}
 }

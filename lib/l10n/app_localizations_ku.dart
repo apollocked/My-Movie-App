@@ -975,4 +975,45 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get update_later => 'دواتر';
+
+  @override
+  String get auth_or => 'یان';
+
+  @override
+  String get auth_show_password => 'پیشاندانی وشەی نهێنی';
+
+  @override
+  String get auth_hide_password => 'شاردنەوەی وشەی نهێنی';
+
+  @override
+  String get auth_errors_password_min_8 =>
+      'وشەی نهێنی دەبێت کەمتر نەبێت لە ٨ پیت';
+
+  @override
+  String get auth_errors_password_uppercase =>
+      'وشەی نهێنی پێویستی بە پیتێکی گەورە هەیە';
+
+  @override
+  String get auth_errors_password_lowercase =>
+      'وشەی نهێنی پێویستی بە پیتێکی بچووک هەیە';
+
+  @override
+  String get auth_errors_password_number =>
+      'وشەی نهێنی پێویستی بە ژمارەیەک هەیە';
+
+  @override
+  String auth_errors_too_many_requests(int minutes) {
+    return 'داواکاری ڕێکخستنەوەی زۆر. تکایە $minutes خولەک چاوەڕێ بکە.';
+  }
+
+  @override
+  String get common_more => 'زیاتر';
+
+  @override
+  String get common_less => 'کەمتر';
+
+  @override
+  String movie_detail_show_minutes(int minutes) {
+    return '$minutes خولەک';
+  }
 }

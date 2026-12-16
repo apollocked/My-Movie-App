@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:my_movie/common/widgets/animated_button.dart';
 import 'package:my_movie/core/localization/translations.dart';
 
 class ErrorSwipeView extends StatelessWidget {
@@ -11,20 +10,21 @@ class ErrorSwipeView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Center(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.all(32),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.error_outline_rounded, size: 64, color: Theme.of(context).hintColor),
-            const SizedBox(height: 16),
-            Text(t.swipe.error_title, style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
-            const SizedBox(height: 8),
-            Text(message, textAlign: TextAlign.center,
-                style: TextStyle(color: Theme.of(context).hintColor)),
+            Icon(Icons.error_outline_rounded, size: 56,
+                color: Theme.of(context).colorScheme.onSurfaceVariant),
             const SizedBox(height: 24),
-            AnimatedButton(text: t.swipe.retry, onPressed: onRetry,
-                icon: Icons.refresh_rounded),
+            Text(t.swipe.error_title, textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
+            const SizedBox(height: 12),
+            Text(message, textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Theme.of(context).hintColor)),
+            const SizedBox(height: 24),
+            FilledButton(onPressed: onRetry, child: Text(t.swipe.retry)),
           ],
         ),
       ),
@@ -41,19 +41,18 @@ class EmptySwipeView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Center(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.all(32),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.sentiment_dissatisfied_rounded, size: 64,
-                color: Theme.of(context).hintColor),
-            const SizedBox(height: 16),
-            Text(message, textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
+            Icon(Icons.sentiment_dissatisfied_rounded, size: 56,
+                color: Theme.of(context).colorScheme.onSurfaceVariant),
             const SizedBox(height: 24),
-            AnimatedButton(text: t.swipe.change_filters, onPressed: onChangeFilters,
-                icon: Icons.tune_rounded),
+            Text(message, textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
+            const SizedBox(height: 24),
+            FilledButton(onPressed: onChangeFilters, child: Text(t.swipe.change_filters)),
           ],
         ),
       ),
@@ -78,34 +77,28 @@ class AllSwipedView extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Center(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.all(32),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.check_circle_outline_rounded, size: 80,
-                color: theme.colorScheme.onSurface),
-            const SizedBox(height: 20),
-            Text(t.swipe.all_caught_up,
-                style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700)),
-            const SizedBox(height: 8),
+            Icon(Icons.check_circle_outline_rounded, size: 56,
+                color: theme.colorScheme.onSurfaceVariant),
+            const SizedBox(height: 24),
+            Text(t.swipe.all_caught_up, textAlign: TextAlign.center,
+                style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
+            const SizedBox(height: 12),
             Text(count == 0 ? t.swipe.no_movies_added
                 : '$count ${count == 1 ? t.swipe.movie_added : t.swipe.movies_added}',
-                style: TextStyle(color: theme.hintColor)),
-            const SizedBox(height: 40),
-            AnimatedButton(
-              text: t.swipe.change_filters,
-              onPressed: onRefine,
-              icon: Icons.tune_rounded,
-              height: 50,
-            ),
-            const SizedBox(height: 12),
-            AnimatedButton(
-              text: t.swipe.view_watch_later,
+                textAlign: TextAlign.center,
+                style: theme.textTheme.bodyMedium?.copyWith(color: theme.hintColor)),
+            const SizedBox(height: 24),
+            FilledButton(onPressed: onRefine, child: Text(t.swipe.change_filters)),
+            const SizedBox(height: 8),
+            TextButton.icon(
               onPressed: onViewWatchLater,
-              icon: Icons.watch_later_rounded,
-              height: 50,
-              borderColor: theme.colorScheme.outline,
+              icon: const Icon(Icons.bookmark_outline_rounded),
+              label: Text(t.swipe.view_watch_later),
             ),
           ],
         ),

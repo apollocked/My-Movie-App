@@ -21,18 +21,22 @@ class CreditHorizontalList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cardW = AppSizing.scale(context, 120).clamp(100.0, 160.0);
-    final cardH = cardW * 1.5 + 46; // poster plus a two-line title
+    final titleH = MediaQuery.textScalerOf(context).scale(40);
+    final cardH = (cardW - 10) / 0.68 + 6 + titleH; // 0.68 poster plus a two-line title
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SizedBox(height: 28),
-        ActorSectionHeader(title: '$label (${items.length})'),
+        const SizedBox(height: 24),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: ActorSectionHeader(title: '$label (${items.length})'),
+        ),
         const SizedBox(height: 16),
         SizedBox(
           height: cardH,
           child: ListView.builder(
-            clipBehavior: Clip.none,
+            padding: const EdgeInsetsDirectional.only(start: 20, end: 10),
             scrollDirection: Axis.horizontal,
             itemCount: items.length,
             itemBuilder: (context, index) {
@@ -55,14 +59,13 @@ class CreditHorizontalList extends StatelessWidget {
                             child:
                                 MoviePosterCard(movie: movie, fillWidth: true)),
                         const SizedBox(height: 6),
-                        SizedBox(height: 40, child: Text(movie.title,
+                        SizedBox(height: titleH, child: Text(movie.title,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             textAlign: TextAlign.center,
                             style: Theme.of(context)
                                 .textTheme
-                                .labelSmall
-                                ?.copyWith(fontWeight: FontWeight.w500))),
+                                .labelMedium)),
                       ]),
                     ),
                   ),

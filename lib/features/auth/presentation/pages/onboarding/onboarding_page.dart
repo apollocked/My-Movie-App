@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:my_movie/core/localization/translations.dart';
-import 'package:my_movie/core/theme/app_colors.dart';
 import 'package:my_movie/core/utils/responsive.dart';
 import 'package:my_movie/features/auth/presentation/blocs/auth_bloc.dart';
 import 'package:my_movie/features/auth/presentation/blocs/auth_event.dart';
@@ -28,7 +27,7 @@ class OnboardingPage extends StatelessWidget {
         return Scaffold(
           // Pinned, so the way forward is always on screen.
           bottomNavigationBar: SafeArea(
-            minimum: const EdgeInsets.fromLTRB(24, 8, 24, 12),
+            minimum: const EdgeInsets.fromLTRB(20, 8, 20, 12),
             child: OnboardingButtons(
                     isDark: isDark,
                     onGetStarted: () => context.go('/login'),
@@ -45,7 +44,7 @@ class OnboardingPage extends StatelessWidget {
           body: SafeArea(
             child: SingleChildScrollView(
               physics: const BouncingScrollPhysics(),
-              padding: const EdgeInsets.symmetric(horizontal: 24),
+              padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Column(
                 children: [
                   const SizedBox(height: 8),
@@ -75,21 +74,21 @@ class OnboardingPage extends StatelessWidget {
                   const SizedBox(height: 6),
                   FeatureCard(
                     icon: Icons.lightbulb_rounded,
-                    color: AppColors.ratingGold,
+                    color: theme.colorScheme.primary,
                     title: t.onboarding.features.recommend.title,
                     description: t.onboarding.features.recommend.desc,
                   ),
                   const SizedBox(height: 6),
                   FeatureCard(
                     icon: Icons.favorite_rounded,
-                    color: AppColors.favoriteRed,
+                    color: theme.colorScheme.primary,
                     title: t.onboarding.features.favorites.title,
                     description: t.onboarding.features.favorites.desc,
                   ),
                   const SizedBox(height: 6),
                   FeatureCard(
                     icon: Icons.bookmark_rounded,
-                    color: AppColors.watchLaterGreen,
+                    color: theme.colorScheme.primary,
                     title: t.onboarding.features.watch_later.title,
                     description: t.onboarding.features.watch_later.desc,
                   ),

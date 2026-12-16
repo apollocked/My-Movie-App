@@ -19,11 +19,15 @@ class RecommendationsSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionHeader(Theme.of(context)),
-        const SizedBox(height: 16),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: _buildSectionHeader(Theme.of(context)),
+        ),
+        const SizedBox(height: 12),
         SizedBox(
           height: cardH,
           child: ListView.builder(
+            padding: const EdgeInsetsDirectional.only(start: 20),
             scrollDirection: Axis.horizontal,
             clipBehavior: Clip.none,
             itemCount: movies.length,
@@ -48,7 +52,7 @@ class RecommendationsSection extends StatelessWidget {
       children: [
         Flexible(child: Text(t.movie_detail.you_might_also_like,
             style: theme.textTheme.titleMedium
-                ?.copyWith(fontWeight: FontWeight.w700))),
+                ?.copyWith(fontWeight: FontWeight.w800))),
       ],
     );
   }

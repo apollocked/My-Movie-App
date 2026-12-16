@@ -24,14 +24,19 @@ class MovieHorizontalList extends StatelessWidget {
       children: [
         if (title != null)
           Padding(
-            padding:
-                const EdgeInsets.fromLTRB(20, 8, 20, 12),
-            child: Text(
+            padding: const EdgeInsetsDirectional.fromSTEB(20, 4, 8, 4),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 48),
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: Text(
               title!,
               style: Theme.of(context)
                   .textTheme
                   .titleLarge
                   ?.copyWith(fontWeight: FontWeight.w800),
+                ),
+              ),
             ),
           ),
         SizedBox(

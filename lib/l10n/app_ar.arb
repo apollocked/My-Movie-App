@@ -329,5 +329,16 @@
   "update_title": "تحديث جديد متوفر",
   "update_message": "يتوفر إصدار جديد من التطبيق. حدّث الآن للحصول على أحدث الميزات والإصلاحات.",
   "update_now": "تحديث",
-  "update_later": "لاحقاً"
+  "update_later": "لاحقاً",
+  "auth_or": "أو",
+  "auth_show_password": "إظهار كلمة المرور",
+  "auth_hide_password": "إخفاء كلمة المرور",
+  "auth_errors_password_min_8": "يجب أن تكون كلمة المرور 8 أحرف على الأقل",
+  "auth_errors_password_uppercase": "يجب أن تحتوي كلمة المرور على حرف كبير",
+  "auth_errors_password_lowercase": "يجب أن تحتوي كلمة المرور على حرف صغير",
+  "auth_errors_password_number": "يجب أن تحتوي كلمة المرور على رقم",
+  "auth_errors_too_many_requests": "طلبات إعادة تعيين كثيرة جدًا. يرجى الانتظار {minutes} دقيقة.",
+  "common_more": "المزيد",
+  "common_less": "أقل",
+  "movie_detail_show_minutes": "{minutes} دقيقة"
 }

@@ -56,12 +56,9 @@ class ProfileSectionHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Text(
-      title.toUpperCase(),
-      style: theme.textTheme.labelLarge?.copyWith(
-        color: theme.hintColor,
-        letterSpacing: 1.5,
-        fontWeight: FontWeight.bold,
-      ),
+      title,
+      style: theme.textTheme.titleMedium
+          ?.copyWith(fontWeight: FontWeight.w800),
     );
   }
 }

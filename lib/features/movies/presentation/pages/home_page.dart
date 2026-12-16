@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:my_movie/core/di/injection.dart';
+import 'package:my_movie/core/localization/translations.dart';
 import 'package:my_movie/core/network/api_client.dart';
 import 'package:my_movie/core/utils/locale_utils.dart';
 import 'package:my_movie/core/utils/responsive.dart';
@@ -9,6 +10,8 @@ import 'package:my_movie/features/movies/presentation/blocs/settings_cubit/setti
 import 'package:my_movie/features/movies/presentation/blocs/settings_cubit/settings_state.dart';
 import 'package:my_movie/features/movies/presentation/blocs/movie_bloc/movie_bloc.dart';
 import 'package:my_movie/features/movies/presentation/blocs/movie_bloc/movie_event.dart';
+import 'package:my_movie/features/movies/presentation/blocs/movie_bloc/movie_state.dart';
+import 'package:my_movie/features/shows/presentation/blocs/show_bloc/show_state.dart';
 import 'package:my_movie/features/movies/presentation/widgets/watch_later_row.dart';
 import 'package:my_movie/features/movies/presentation/widgets/home/content_toggle.dart';
 import 'package:my_movie/features/movies/presentation/widgets/home/home_hero_section.dart';
@@ -60,6 +63,11 @@ class _MovieHomePageState extends State<MovieHomePage> {
     final locale = context.select((SettingsCubit c) => c.state.locale);
     final contentType = context.watch<ContentTypeCubit>().state;
     final isMovies = contentType == ContentType.movies;
+    final movieHero = context.select((MovieBloc b) =>
+        b.state is MovieLoaded && (b.state as MovieLoaded).movies.isNotEmpty);
+    final showHero = context.select((ShowBloc b) =>
+        b.state is ShowLoaded && (b.state as ShowLoaded).shows.isNotEmpty);
+    final heroShown = isMovies ? movieHero : showHero;
     final padding = MediaQuery.of(context).padding;
 
     return Scaffold(
@@ -108,17 +116,18 @@ class _MovieHomePageState extends State<MovieHomePage> {
                 top: 0,
                 left: 0,
                 right: 0,
-                child: _buildHeader(theme, padding.top)),
+                child: _buildHeader(theme, padding.top, heroShown)),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildHeader(ThemeData theme, double top) {
+  Widget _buildHeader(ThemeData theme, double top, bool heroShown) {
     return ValueListenableBuilder<bool>(
       valueListenable: _solidHeader,
-      builder: (context, solid, _) {
+      builder: (context, scrolled, _) {
+        final solid = scrolled || !heroShown;
         final fg = solid ? theme.colorScheme.onSurface : Colors.white;
         return AnnotatedRegion<SystemUiOverlayStyle>(
           value: solid && theme.brightness == Brightness.light
@@ -141,7 +150,7 @@ class _MovieHomePageState extends State<MovieHomePage> {
               children: [
                 Expanded(
                   child: Text(
-                    'My Movie',
+                    t.common.app_name,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: theme.textTheme.titleLarge?.copyWith(

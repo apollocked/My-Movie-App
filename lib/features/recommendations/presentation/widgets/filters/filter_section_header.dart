@@ -17,26 +17,22 @@ class FilterSectionHeader extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Padding(
-      padding: const EdgeInsets.only(bottom: 4),
+      padding: const EdgeInsets.only(bottom: 8),
       child: Row(
         children: [
-          Icon(icon, size: 13, color: theme.colorScheme.primary),
-          const SizedBox(width: 5),
-          Text(
-            text,
-            style: theme.textTheme.titleSmall
-                ?.copyWith(fontWeight: FontWeight.w700),
+          Expanded(
+            child: Text(
+              text,
+              style: theme.textTheme.titleMedium
+                  ?.copyWith(fontWeight: FontWeight.w800),
+            ),
           ),
-          if (trailing != null) ...[
-            const Spacer(),
+          if (trailing != null)
             Text(
               trailing!,
-              style: theme.textTheme.labelSmall?.copyWith(
-                color: theme.colorScheme.primary,
-                fontWeight: FontWeight.w600,
-              ),
+              style: theme.textTheme.labelMedium
+                  ?.copyWith(color: theme.hintColor),
             ),
-          ],
         ],
       ),
     );

@@ -50,8 +50,6 @@ class GlassNavBar extends StatelessWidget {
         decoration: BoxDecoration(
           color: Theme.of(context).colorScheme.surfaceContainer,
           borderRadius: BorderRadius.circular(40),
-          border: Border.all(
-              color: Theme.of(context).colorScheme.outlineVariant, width: 0.5),
         ),
       ),
     );

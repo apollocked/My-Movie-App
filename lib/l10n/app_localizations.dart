@@ -1953,6 +1953,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Later'**
   String get update_later;
+
+  /// No description provided for @auth_or.
+  ///
+  /// In en, this message translates to:
+  /// **'OR'**
+  String get auth_or;
+
+  /// No description provided for @auth_show_password.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get auth_show_password;
+
+  /// No description provided for @auth_hide_password.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get auth_hide_password;
+
+  /// No description provided for @auth_errors_password_min_8.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must be at least 8 characters'**
+  String get auth_errors_password_min_8;
+
+  /// No description provided for @auth_errors_password_uppercase.
+  ///
+  /// In en, this message translates to:
+  /// **'Password needs an uppercase letter'**
+  String get auth_errors_password_uppercase;
+
+  /// No description provided for @auth_errors_password_lowercase.
+  ///
+  /// In en, this message translates to:
+  /// **'Password needs a lowercase letter'**
+  String get auth_errors_password_lowercase;
+
+  /// No description provided for @auth_errors_password_number.
+  ///
+  /// In en, this message translates to:
+  /// **'Password needs a number'**
+  String get auth_errors_password_number;
+
+  /// No description provided for @auth_errors_too_many_requests.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many reset requests. Please wait {minutes} minutes.'**
+  String auth_errors_too_many_requests(int minutes);
+
+  /// No description provided for @common_more.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get common_more;
+
+  /// No description provided for @common_less.
+  ///
+  /// In en, this message translates to:
+  /// **'Less'**
+  String get common_less;
+
+  /// No description provided for @movie_detail_show_minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String movie_detail_show_minutes(int minutes);
 }
 
 class _AppLocalizationsDelegate

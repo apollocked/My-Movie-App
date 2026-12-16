@@ -4,7 +4,6 @@ import 'package:my_movie/core/di/injection.dart';
 import 'package:my_movie/features/movies/data/services/collection_service.dart';
 import 'package:my_movie/core/localization/translations.dart';
 import 'package:my_movie/features/movies/domain/entities/movie.dart';
-import 'package:my_movie/features/shows/presentation/cubit/content_type_cubit.dart';
 import 'package:my_movie/features/shows/presentation/blocs/show_bloc/show_bloc.dart';
 import 'package:my_movie/features/shows/presentation/blocs/show_bloc/show_event.dart';
 import '../../blocs/movie_bloc/movie_bloc.dart';
@@ -48,8 +47,7 @@ class _MovieDetailBottomActionsState extends State<MovieDetailBottomActions> {
   }
 
   void _toggleWatchLater(BuildContext ctx, Movie movie) {
-    final ct = ctx.read<ContentTypeCubit>().state;
-    if (ct == ContentType.movies) {
+    if (!movie.isShow) {
       ctx.read<MovieBloc>().add(ToggleWatchLater(movie));
     } else {
       ctx.read<ShowBloc>().add(ToggleShowWatchLater(movie));
@@ -70,13 +68,7 @@ class _MovieDetailBottomActionsState extends State<MovieDetailBottomActions> {
                 label: isAdded
                     ? t.movie_detail.saved
                     : t.movie_detail.watch_later,
-                onTap: () => _execAction(
-                  context,
-                  t.movie_detail.actions.add_watch_later,
-                  () {
-                    _toggleWatchLater(context, widget.movie);
-                  },
-                ),
+                onTap: () => _toggleWatchLater(context, widget.movie),
                 icon: isAdded ? Icons.bookmark_rounded : Icons.bookmark_add_outlined,
               );
             },

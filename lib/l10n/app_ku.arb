@@ -329,5 +329,16 @@
   "update_title": "نوێکردنەوەیەکی نوێ بەردەستە",
   "update_message": "وەشانێکی نوێی ئەپەکە بەردەستە. ئێستا نوێی بکەرەوە بۆ وەرگرتنی نوێترین تایبەتمەندی و چاکسازییەکان.",
   "update_now": "نوێکردنەوە",
-  "update_later": "دواتر"
+  "update_later": "دواتر",
+  "auth_or": "یان",
+  "auth_show_password": "پیشاندانی وشەی نهێنی",
+  "auth_hide_password": "شاردنەوەی وشەی نهێنی",
+  "auth_errors_password_min_8": "وشەی نهێنی دەبێت کەمتر نەبێت لە ٨ پیت",
+  "auth_errors_password_uppercase": "وشەی نهێنی پێویستی بە پیتێکی گەورە هەیە",
+  "auth_errors_password_lowercase": "وشەی نهێنی پێویستی بە پیتێکی بچووک هەیە",
+  "auth_errors_password_number": "وشەی نهێنی پێویستی بە ژمارەیەک هەیە",
+  "auth_errors_too_many_requests": "داواکاری ڕێکخستنەوەی زۆر. تکایە {minutes} خولەک چاوەڕێ بکە.",
+  "common_more": "زیاتر",
+  "common_less": "کەمتر",
+  "movie_detail_show_minutes": "{minutes} خولەک"
 }

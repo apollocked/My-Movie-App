@@ -21,23 +21,20 @@ class FeaturedMovieHero extends StatelessWidget {
     final theme = Theme.of(context);
 
     if (movie == null) {
-      return Container(
-          color: theme.cardColor,
-          child: const Center(child: CircularProgressIndicator()));
+      return ColoredBox(color: theme.colorScheme.surfaceContainer);
     }
 
     return Stack(
       fit: StackFit.expand,
       children: [
-        Hero(
-          tag: 'featured_poster_${movie!.id}',
-          child: CachedNetworkImage(
-            imageUrl: movie!.fullPosterUrl,
-            fit: BoxFit.cover,
-            alignment: Alignment.topCenter,
-            placeholder: (_, __) => Container(color: theme.cardColor),
-            errorWidget: (_, __, ___) => Container(color: theme.cardColor),
-          ),
+        CachedNetworkImage(
+          imageUrl: movie!.fullPosterUrl,
+          fit: BoxFit.cover,
+          alignment: Alignment.topCenter,
+          placeholder: (_, __) =>
+              ColoredBox(color: theme.colorScheme.surfaceContainer),
+          errorWidget: (_, __, ___) =>
+              ColoredBox(color: theme.colorScheme.surfaceContainer),
         ),
         const HeroGradientOverlay(),
         _buildContent(context, theme),
@@ -104,7 +101,7 @@ class FeaturedMovieHero extends StatelessWidget {
                 const SizedBox(width: 10),
                 _WatchLaterButton(movie: m),
                 const SizedBox(width: 10),
-                _GlassIconButton(
+                _HeroIconButton(
                   icon: Icons.info_outline_rounded,
                   tooltip: t.cinema.details,
                   onPressed: onInfoPressed,
@@ -118,12 +115,12 @@ class FeaturedMovieHero extends StatelessWidget {
   }
 }
 
-class _GlassIconButton extends StatelessWidget {
+class _HeroIconButton extends StatelessWidget {
   final IconData icon;
   final String tooltip;
   final VoidCallback? onPressed;
 
-  const _GlassIconButton(
+  const _HeroIconButton(
       {required this.icon, required this.tooltip, this.onPressed});
 
   @override
@@ -136,7 +133,6 @@ class _GlassIconButton extends StatelessWidget {
         fixedSize: const Size(48, 48),
         foregroundColor: Colors.white,
         backgroundColor: Colors.white.withValues(alpha: 0.16),
-        side: BorderSide(color: Colors.white.withValues(alpha: 0.24)),
       ),
     );
   }
@@ -162,7 +158,7 @@ class _WatchLaterButtonState extends State<_WatchLaterButton> {
       initialData: false,
       builder: (context, snapshot) {
         final saved = snapshot.data ?? false;
-        return _GlassIconButton(
+        return _HeroIconButton(
           icon: saved ? Icons.bookmark_rounded : Icons.bookmark_add_outlined,
           tooltip:
               saved ? t.cinema.remove_watch_later : t.cinema.add_watch_later,

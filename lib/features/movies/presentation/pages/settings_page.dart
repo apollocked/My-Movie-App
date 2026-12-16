@@ -5,6 +5,7 @@ import 'package:my_movie/features/movies/presentation/blocs/settings_cubit/setti
 import 'package:my_movie/features/movies/presentation/widgets/settings/privacy_policy_card.dart';
 import 'package:my_movie/features/movies/presentation/widgets/settings/settings_glass_card.dart';
 import 'package:my_movie/features/movies/presentation/widgets/settings/settings_section_header.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
@@ -24,43 +25,33 @@ class SettingsPage extends StatelessWidget {
         title: Text(t.settings.title),
       ),
       body: ListView(
-        padding: EdgeInsets.fromLTRB(24, 0, 24, bottom + 120),
+        padding: EdgeInsets.fromLTRB(20, 0, 20, bottom + 24),
         children: [
-          const SizedBox(height: 32),
+          const SizedBox(height: 16),
             SettingsGlassCard(
               child: Column(children: [
               ListTile(
                 leading: const Icon(Icons.translate_rounded, size: 22),
                 title: Text(t.settings.language,
                     style: theme.textTheme.titleMedium),
-                trailing: Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                  decoration: BoxDecoration(
-                    color: theme.colorScheme.surfaceContainerHigh,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: DropdownButton<String>(
-                    value: currentSettings.locale.languageCode,
-                    underline: const SizedBox(),
-                    isDense: true,
-                    icon: Icon(Icons.keyboard_arrow_down_rounded,
-                        color: theme.hintColor, size: 20),
-                    dropdownColor: theme.colorScheme.surfaceContainerHigh,
-                    borderRadius: BorderRadius.circular(14),
-                    items: [
-                      DropdownMenuItem(
-                          value: 'en', child: Text(t.settings.lang_en)),
-                      DropdownMenuItem(
-                          value: 'ku', child: Text(t.settings.lang_ku)),
-                      DropdownMenuItem(
-                          value: 'ar', child: Text(t.settings.lang_ar)),
+                subtitle: Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      for (final (code, label) in [
+                        ('en', t.settings.lang_en),
+                        ('ku', t.settings.lang_ku),
+                        ('ar', t.settings.lang_ar),
+                      ])
+                        ChoiceChip(
+                          label: Text(label),
+                          selected: currentSettings.locale.languageCode == code,
+                          showCheckmark: false,
+                          onSelected: (_) => settingsCubit.changeLanguage(code),
+                        ),
                     ],
-                    onChanged: (value) {
-                      if (value != null) {
-                        settingsCubit.changeLanguage(value);
-                      }
-                    },
                   ),
                 ),
               ),
@@ -78,13 +69,13 @@ class SettingsPage extends StatelessWidget {
               ),
               ]),
             ),
-            const SizedBox(height: 32),
+            const SizedBox(height: 24),
             SettingsSectionHeader(title: t.settings.legal),
-            const SizedBox(height: 16),
+            const SizedBox(height: 8),
             PrivacyPolicyCard(theme: theme),
-            const SizedBox(height: 32),
+            const SizedBox(height: 24),
             SettingsSectionHeader(title: t.settings.support),
-            const SizedBox(height: 16),
+            const SizedBox(height: 8),
             SettingsGlassCard(
               child: ListTile(
                 leading: const Icon(Icons.mail_rounded, size: 22),
@@ -92,7 +83,7 @@ class SettingsPage extends StatelessWidget {
                     style: theme.textTheme.titleMedium),
                 subtitle: Text(t.settings.email,
                     style: theme.textTheme.bodySmall?.copyWith(color: theme.hintColor)),
-                onTap: () {},
+                onTap: () => launchUrl(Uri(scheme: 'mailto', path: t.settings.email)),
               ),
             ),
           ],

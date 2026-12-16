@@ -9,19 +9,13 @@ class NotFoundPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text(t.not_found.title),
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-      ),
-      body: Center(
-        child: EmptyStateWidget(
-          icon: Icons.search_off_rounded,
-          title: t.not_found.title_404,
-          subtitle: t.not_found.subtitle,
-          onAction: () => context.go('/'),
-          actionLabel: t.not_found.return_home,
-        ),
+      appBar: AppBar(title: Text(t.not_found.title)),
+      body: EmptyStateWidget(
+        icon: Icons.search_off_rounded,
+        title: t.not_found.title_404,
+        subtitle: t.not_found.subtitle,
+        onAction: () => context.go('/'),
+        actionLabel: t.not_found.return_home,
       ),
     );
   }

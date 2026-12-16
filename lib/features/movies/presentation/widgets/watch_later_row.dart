@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:my_movie/core/di/injection.dart';
 import 'package:my_movie/features/movies/data/services/collection_service.dart';
 import 'package:my_movie/core/localization/translations.dart';
+import 'package:my_movie/core/utils/responsive.dart';
 import 'package:my_movie/features/movies/domain/entities/movie.dart';
 import 'package:my_movie/features/movies/presentation/widgets/movie_horizontal_list.dart';
 import 'package:my_movie/features/shows/presentation/cubit/content_type_cubit.dart';
@@ -36,7 +37,7 @@ class _WatchLaterRowState extends State<WatchLaterRow> {
             MovieHorizontalList(
               title: t.movie_detail.watch_later,
               movies: movies,
-              cardHeight: 200,
+              cardHeight: AppSizing.hp(context, 22).clamp(170.0, 240.0),
               onMovieTap: (Movie movie) {
                 if (isTv) {
                   context.push('/show/${movie.id}', extra: movie);

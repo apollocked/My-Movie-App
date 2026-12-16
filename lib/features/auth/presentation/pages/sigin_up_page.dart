@@ -31,6 +31,16 @@ class _SignUpPageState extends State<SignUpPage> {
     super.dispose();
   }
 
+  void _handleSignup() {
+    if (_formKey.currentState?.validate() != true) return;
+    context.read<AuthBloc>().add(
+          SignupRequested(
+            _emailController.text.trim(),
+            _passwordController.text,
+          ),
+        );
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -44,17 +54,18 @@ class _SignUpPageState extends State<SignUpPage> {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 content: Text(state.message!),
-                backgroundColor: theme.colorScheme.error,
               ),
             );
           }
         },
         child: SafeArea(
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24.0),
+            padding: const EdgeInsets.symmetric(horizontal: 20.0),
             child: Form(
               key: _formKey,
-              child: SingleChildScrollView(
+              child: AutofillGroup(child: SingleChildScrollView(
+                keyboardDismissBehavior:
+                    ScrollViewKeyboardDismissBehavior.onDrag,
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
@@ -69,6 +80,8 @@ class _SignUpPageState extends State<SignUpPage> {
                       hint: t.auth.email_hint,
                       prefixIcon: Icons.email_outlined,
                       keyboardType: TextInputType.emailAddress,
+                      textInputAction: TextInputAction.next,
+                      autofillHints: const [AutofillHints.email],
                       validator: (value) {
                         if (value?.isEmpty ?? true) return t.auth.errors.email_required;
                         if (!RegExp(r'^[^@]+@[^@]+\.[^@]+').hasMatch(value!)) return t.auth.errors.invalid_email;
@@ -80,18 +93,22 @@ class _SignUpPageState extends State<SignUpPage> {
                       controller: _passwordController,
                       label: t.auth.password,
                       hint: t.auth.password_hint,
-                      prefixIcon: Icons.lock_outline,
+                      prefixIcon: Icons.lock_outline_rounded,
                       obscureText: _obscurePassword,
+                      keyboardType: TextInputType.visiblePassword,
+                      textInputAction: TextInputAction.next,
+                      autofillHints: const [AutofillHints.newPassword],
                       suffixIcon: _obscurePassword
                           ? Icons.visibility_outlined
                           : Icons.visibility_off_outlined,
                       onSuffixTap: () => setState(() => _obscurePassword = !_obscurePassword),
+                      suffixTooltip: _obscurePassword ? t.auth.show_password : t.auth.hide_password,
                       validator: (value) {
                         if (value?.isEmpty ?? true) return t.auth.errors.password_required;
-                        if (value!.length < 8) return 'Password must be at least 8 characters';
-                        if (!RegExp(r'[A-Z]').hasMatch(value)) return 'Password needs an uppercase letter';
-                        if (!RegExp(r'[a-z]').hasMatch(value)) return 'Password needs a lowercase letter';
-                        if (!RegExp(r'[0-9]').hasMatch(value)) return 'Password needs a number';
+                        if (value!.length < 8) return t.auth.errors.password_min_8;
+                        if (!RegExp(r'[A-Z]').hasMatch(value)) return t.auth.errors.password_uppercase;
+                        if (!RegExp(r'[a-z]').hasMatch(value)) return t.auth.errors.password_lowercase;
+                        if (!RegExp(r'[0-9]').hasMatch(value)) return t.auth.errors.password_number;
                         return null;
                       },
                     ),
@@ -100,33 +117,47 @@ class _SignUpPageState extends State<SignUpPage> {
                       controller: _confirmPasswordController,
                       label: t.auth.confirm_password,
                       hint: t.auth.confirm_password_hint,
-                      prefixIcon: Icons.lock_outline,
+                      prefixIcon: Icons.lock_outline_rounded,
                       obscureText: _obscureConfirmPassword,
+                      keyboardType: TextInputType.visiblePassword,
+                      textInputAction: TextInputAction.done,
+                      autofillHints: const [AutofillHints.newPassword],
+                      onFieldSubmitted: (_) => _handleSignup(),
                       suffixIcon: _obscureConfirmPassword
                           ? Icons.visibility_outlined
                           : Icons.visibility_off_outlined,
                       onSuffixTap: () => setState(() => _obscureConfirmPassword = !_obscureConfirmPassword),
+                      suffixTooltip: _obscureConfirmPassword ? t.auth.show_password : t.auth.hide_password,
                       validator: (value) {
                         if (value?.isEmpty ?? true) return t.auth.errors.confirm_password_required;
                         if (value != _passwordController.text) return t.auth.errors.passwords_dont_match;
                         return null;
                       },
                     ),
-                    const SizedBox(height: 28),
+                    const SizedBox(height: 24),
                     BlocBuilder<AuthBloc, AuthState>(
                       builder: (context, state) {
                         return AnimatedButton(
                           text: t.auth.create_account,
                           isLoading: state is AuthLoading,
-                          onPressed: () {
-                            if (_formKey.currentState?.validate() != true) return;
-                            context.read<AuthBloc>().add(
-                                  SignupRequested(
-                                    _emailController.text.trim(),
-                                    _passwordController.text,
-                                  ),
-                            );
-                          },
+                          onPressed: _handleSignup,
+                        );
+                      },
+                    ),
+                    const SizedBox(height: 16),
+                    BlocBuilder<AuthBloc, AuthState>(
+                      builder: (context, state) {
+                        return SizedBox(
+                          width: double.infinity,
+                          child: OutlinedButton.icon(
+                            onPressed: state is AuthLoading
+                                ? null
+                                : () => context
+                                    .read<AuthBloc>()
+                                    .add(const GoogleLoginRequested()),
+                            icon: const Icon(Icons.login_rounded),
+                            label: Text(t.auth.login_with_google),
+                          ),
                         );
                       },
                     ),
@@ -137,7 +168,7 @@ class _SignUpPageState extends State<SignUpPage> {
                     ),
                   ],
                 ),
-              ),
+              )),
             ),
           ),
         ),

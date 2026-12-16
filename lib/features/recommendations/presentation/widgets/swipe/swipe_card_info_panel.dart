@@ -18,11 +18,15 @@ class SwipeCardInfoPanel extends StatelessWidget {
     // Fixed light-on-dark colours: this always sits on a poster image.
     return Container(
       padding: const EdgeInsets.fromLTRB(20, 72, 20, 20),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [Colors.transparent, Color(0xB3000000), Color(0xF2000000)],
+          colors: [
+            Colors.transparent,
+            Colors.black.withValues(alpha: 0.7),
+            Colors.black.withValues(alpha: 0.95),
+          ],
           stops: [0, 0.4, 1],
         ),
       ),

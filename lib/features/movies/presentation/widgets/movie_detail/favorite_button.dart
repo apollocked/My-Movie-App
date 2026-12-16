@@ -4,7 +4,6 @@ import 'package:my_movie/core/di/injection.dart';
 import 'package:my_movie/core/localization/translations.dart';
 import 'package:my_movie/features/movies/data/services/collection_service.dart';
 import 'package:my_movie/features/movies/domain/entities/movie.dart';
-import 'package:my_movie/features/shows/presentation/cubit/content_type_cubit.dart';
 import 'package:my_movie/features/shows/presentation/blocs/show_bloc/show_bloc.dart';
 import 'package:my_movie/features/shows/presentation/blocs/show_bloc/show_event.dart';
 import '../../blocs/movie_bloc/movie_bloc.dart';
@@ -41,8 +40,7 @@ class _FavoriteButtonState extends State<FavoriteButton> {
           icon: isFav ? Icons.favorite_rounded : Icons.favorite_border_rounded,
           label: t.movie_detail.favorite,
           onTap: () {
-              final ct = context.read<ContentTypeCubit>().state;
-              if (ct == ContentType.movies) {
+              if (!widget.movie.isShow) {
                 context.read<MovieBloc>().add(ToggleFavorite(widget.movie));
               } else {
                 context.read<ShowBloc>().add(ToggleShowFavorite(widget.movie));
@@ -51,8 +49,6 @@ class _FavoriteButtonState extends State<FavoriteButton> {
                 content: Text(isFav
                     ? t.movie_detail.removed_from_favorites
                     : t.movie_detail.added_to_favorites),
-                duration: const Duration(seconds: 1),
-                behavior: SnackBarBehavior.floating,
               ));
             },
         );

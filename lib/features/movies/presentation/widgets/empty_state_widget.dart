@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:my_movie/common/widgets/animated_button.dart';
 
 class EmptyStateWidget extends StatelessWidget {
   final IconData icon;
@@ -23,22 +22,15 @@ class EmptyStateWidget extends StatelessWidget {
 
     return Center(
       child: Padding(
-        padding: const EdgeInsets.all(32.0),
+        padding: const EdgeInsets.all(24.0),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Container(
-              padding: const EdgeInsets.all(24),
-              decoration: BoxDecoration(
-                color: theme.colorScheme.surfaceContainer,
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                icon,
-                size: 56,
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
+            Icon(
+              icon,
+              size: 56,
+              color: theme.colorScheme.onSurfaceVariant,
             ),
             const SizedBox(height: 24),
             Text(
@@ -60,12 +52,10 @@ class EmptyStateWidget extends StatelessWidget {
               ),
             ],
             if (onAction != null && actionLabel != null) ...[
-              const SizedBox(height: 32),
-              AnimatedButton(
-                text: actionLabel!,
+              const SizedBox(height: 24),
+              FilledButton(
                 onPressed: onAction,
-                backgroundColor: theme.colorScheme.primary,
-                foregroundColor: theme.colorScheme.onPrimary,
+                child: Text(actionLabel!),
               ),
             ],
           ],

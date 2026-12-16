@@ -968,4 +968,44 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get update_later => 'لاحقاً';
+
+  @override
+  String get auth_or => 'أو';
+
+  @override
+  String get auth_show_password => 'إظهار كلمة المرور';
+
+  @override
+  String get auth_hide_password => 'إخفاء كلمة المرور';
+
+  @override
+  String get auth_errors_password_min_8 =>
+      'يجب أن تكون كلمة المرور 8 أحرف على الأقل';
+
+  @override
+  String get auth_errors_password_uppercase =>
+      'يجب أن تحتوي كلمة المرور على حرف كبير';
+
+  @override
+  String get auth_errors_password_lowercase =>
+      'يجب أن تحتوي كلمة المرور على حرف صغير';
+
+  @override
+  String get auth_errors_password_number => 'يجب أن تحتوي كلمة المرور على رقم';
+
+  @override
+  String auth_errors_too_many_requests(int minutes) {
+    return 'طلبات إعادة تعيين كثيرة جدًا. يرجى الانتظار $minutes دقيقة.';
+  }
+
+  @override
+  String get common_more => 'المزيد';
+
+  @override
+  String get common_less => 'أقل';
+
+  @override
+  String movie_detail_show_minutes(int minutes) {
+    return '$minutes دقيقة';
+  }
 }

@@ -14,7 +14,12 @@ class TrailerFallback extends StatelessWidget {
       placeholder: (_, __) => Container(
         color: Theme.of(context).colorScheme.surfaceContainer,
       ),
-      errorWidget: (_, __, ___) => Container(color: Colors.black),
+      errorWidget: (_, __, ___) => ColoredBox(
+        color: Theme.of(context).colorScheme.surfaceContainer,
+        child: Center(
+          child: Icon(Icons.movie_rounded, color: Theme.of(context).hintColor),
+        ),
+      ),
     );
   }
 }

@@ -28,7 +28,7 @@ class MovieNetworkImage extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Text(title, textAlign: TextAlign.center,
-                  style: TextStyle(color: theme.hintColor)),
+                  style: theme.textTheme.bodyMedium?.copyWith(color: theme.hintColor)),
             ),
           ],
         ),

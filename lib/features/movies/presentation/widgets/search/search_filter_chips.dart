@@ -13,7 +13,7 @@ class SearchFilterChips extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 40,
+      height: 48,
       child: ListView(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -29,7 +29,7 @@ class SearchFilterChips extends StatelessWidget {
           else if (filter == 'Actors') label = t.search.filters.actors;
           return Padding(
             padding: const EdgeInsetsDirectional.only(end: 8),
-            child: FilterChip(
+            child: ChoiceChip(
               label: Text(label),
               selected: isSelected,
               showCheckmark: false,

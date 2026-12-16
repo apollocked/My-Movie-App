@@ -8,6 +8,7 @@ import 'package:my_movie/core/localization/translations.dart';
 import 'package:my_movie/core/utils/responsive.dart';
 import 'package:my_movie/features/movies/data/services/collection_service.dart';
 import 'package:my_movie/features/movies/domain/entities/movie.dart';
+import 'package:my_movie/features/movies/presentation/widgets/empty_state_widget.dart';
 import 'package:my_movie/features/movies/presentation/widgets/home/content_toggle.dart';
 import 'package:my_movie/features/movies/presentation/widgets/movie_poster_card.dart';
 import 'package:my_movie/features/shows/presentation/cubit/content_type_cubit.dart';
@@ -50,7 +51,6 @@ class _LibrarySectionsState extends State<LibrarySections> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final isTv = context.watch<ContentTypeCubit>().state == ContentType.shows;
     if (!widget.showWhenEmpty && _items.values.every((v) => v.isEmpty)) {
       return const SizedBox.shrink();
@@ -68,7 +68,7 @@ class _LibrarySectionsState extends State<LibrarySections> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const ContentToggle(),
-        const SizedBox(height: 14),
+        const SizedBox(height: 12),
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           clipBehavior: Clip.none,
@@ -87,16 +87,15 @@ class _LibrarySectionsState extends State<LibrarySections> {
             ],
           ),
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 12),
         if (movies.isEmpty)
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: 48),
-            child: Center(
-              child: Text(t.common.empty_list,
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.bodyMedium
-                      ?.copyWith(color: theme.hintColor)),
-            ),
+            padding: const EdgeInsets.symmetric(vertical: 24),
+            child: EmptyStateWidget(
+                icon: Icons.bookmark_outline_rounded,
+                title: _tab == 0
+                    ? t.swipe.no_movies_added
+                    : t.common.empty_list),
           )
         else
           GridView.builder(

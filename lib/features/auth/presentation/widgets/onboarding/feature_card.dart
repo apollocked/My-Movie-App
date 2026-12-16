@@ -22,14 +22,9 @@ class FeatureCard extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 10),
       child: Row(
         children: [
-          Container(
-            width: 44,
-            height: 44,
-            decoration: BoxDecoration(
-              color: theme.colorScheme.surfaceContainer,
-              borderRadius: BorderRadius.circular(14),
-            ),
-            child: Icon(icon, size: 22, color: color),
+          SizedBox(
+            width: 32,
+            child: Icon(icon, size: 24, color: theme.colorScheme.onSurfaceVariant),
           ),
           const SizedBox(width: 16),
           Expanded(

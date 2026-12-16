@@ -12,7 +12,7 @@ class ForgotPasswordHeader extends StatelessWidget {
         Center(child: Image.asset('assets/icon.png', height: 85)),
         SizedBox(height: 24),
         Padding(
-          padding: const EdgeInsets.only(left: 20),
+          padding: const EdgeInsetsDirectional.only(start: 4),
           child: Text(t.auth.reset_subtitle,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                   color: Theme.of(context).hintColor)),

@@ -13,7 +13,8 @@ class ActorInfoRow extends StatelessWidget {
       children: [
         Icon(icon, size: 16, color: theme.colorScheme.onSurfaceVariant),
         const SizedBox(width: 6),
-        Flexible(child: Text(text, style: theme.textTheme.bodySmall)),
+        Flexible(child: Text(text,
+            style: theme.textTheme.bodySmall?.copyWith(color: theme.hintColor))),
       ],
     );
   }

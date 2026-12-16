@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:my_movie/core/localization/translations.dart';
 import 'package:my_movie/core/network/api_client.dart';
 import 'package:my_movie/core/utils/locale_utils.dart';
 import 'package:my_movie/core/utils/responsive.dart';
 import 'package:my_movie/features/movies/presentation/blocs/settings_cubit/settings_cubit.dart';
+import 'package:my_movie/features/movies/presentation/widgets/empty_state_widget.dart';
 import '../widgets/episode_hero.dart';
 import '../widgets/episode_info.dart';
 import '../widgets/episode_guest_stars.dart';
@@ -60,10 +62,43 @@ class _EpisodeDetailPageState extends State<EpisodeDetailPage> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    if (_isLoading) {
+    if (_isLoading && widget.episodeData == null) {
+      final block = theme.colorScheme.surfaceContainer;
+      Widget bar(double w, double h) => Container(
+          width: w,
+          height: h,
+          decoration: BoxDecoration(
+              color: block, borderRadius: BorderRadius.circular(14)));
       return Scaffold(
         appBar: AppBar(),
-        body: const Center(child: CircularProgressIndicator()),
+        body: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              bar(double.infinity, 200),
+              const SizedBox(height: 16),
+              bar(220, 24),
+              const SizedBox(height: 12),
+              bar(140, 14),
+            ],
+          ),
+        ),
+      );
+    }
+
+    if (_details == null && widget.episodeData == null) {
+      return Scaffold(
+        appBar: AppBar(),
+        body: EmptyStateWidget(
+          icon: Icons.error_outline_rounded,
+          title: t.common.error_title,
+          actionLabel: t.common.retry,
+          onAction: () {
+            setState(() => _isLoading = true);
+            _fetchData();
+          },
+        ),
       );
     }
 
@@ -89,7 +124,6 @@ class _EpisodeDetailPageState extends State<EpisodeDetailPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const SizedBox(height: 24),
                   EpisodeInfo(
                     seasonNum: seasonNum,
                     epNum: epNum,
@@ -99,21 +133,23 @@ class _EpisodeDetailPageState extends State<EpisodeDetailPage> {
                     airDate: ep['air_date'] as String? ?? '',
                   ),
                   if (overview.isNotEmpty) ...[
-                    const SizedBox(height: 24),
+                    const SizedBox(height: 16),
                     Text(
                       overview,
-                      style: theme.textTheme.bodyLarge
-                          ?.copyWith(height: 1.7, color: theme.hintColor),
+                      style: theme.textTheme.bodyLarge?.copyWith(
+                          height: 1.6,
+                          color: theme.colorScheme.onSurface
+                              .withValues(alpha: 0.8)),
                     ),
                   ],
                   if (guestStars.isNotEmpty || crew.isNotEmpty) ...[
-                    const SizedBox(height: 32),
+                    const SizedBox(height: 24),
                     EpisodeGuestStars(
                       guestStars: guestStars,
                       crew: crew,
                     ),
                   ],
-                  const SizedBox(height: 40),
+                  SizedBox(height: 24 + MediaQuery.paddingOf(context).bottom),
                 ],
               ),
             ),

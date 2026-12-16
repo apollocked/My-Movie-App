@@ -25,7 +25,6 @@ class OnboardingButtons extends StatelessWidget {
         AnimatedButton(
           text: getStartedText,
           onPressed: onGetStarted,
-          height: 56,
         ),
         const SizedBox(height: 12),
         AnimatedButton.text(

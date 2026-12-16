@@ -50,157 +50,128 @@ class _SeasonEpisodeSectionState extends State<SeasonEpisodeSection> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     final validSeasons = widget.seasons
         .where((s) => (s['season_number'] as num?)?.toInt() != 0)
         .toList();
     if (validSeasons.isEmpty) return const SizedBox.shrink();
 
+    final selected = validSeasons.firstWhere(
+      (s) => (s['season_number'] as num?)?.toInt() == _expandedSeason,
+      orElse: () => validSeasons.first,
+    );
+    final sn = (selected['season_number'] as num?)?.toInt() ?? 0;
+    final epCount = (selected['episode_count'] as num?)?.toInt() ?? 0;
+    // Fetch once per season; an attempted season stays in _loadingSeason.
+    if (!_loadingSeason.containsKey(sn)) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _fetchEpisodes(sn);
+      });
+    }
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildHeader(),
-        const SizedBox(height: 16),
-        ...validSeasons.map((s) => _buildSeasonCard(context, s)),
-      ],
-    );
-  }
-
-  Widget _buildHeader() {
-    final theme = Theme.of(context);
-    return Row(
-      children: [
-        Flexible(
-            child: Text(t.movie_detail.show.seasons_and_episodes,
-                style: theme.textTheme.titleMedium
-                    ?.copyWith(fontWeight: FontWeight.w700))),
-      ],
-    );
-  }
-
-  Widget _buildSeasonCard(BuildContext context, Map<String, dynamic> season) {
-    final theme = Theme.of(context);
-    final sn = (season['season_number'] as num?)?.toInt() ?? 0;
-    final name =
-        season['name'] as String? ?? '${t.movie_detail.show.season} $sn';
-    final epCount = (season['episode_count'] as num?)?.toInt() ?? 0;
-    final posterPath = season['poster_path'] as String? ?? '';
-    final isExpanded = _expandedSeason == sn;
-
-    return Column(
-      children: [
-        PressScale(
-          child: GestureDetector(
-            onTap: () {
-              setState(() {
-                _expandedSeason = isExpanded ? null : sn;
-              });
-              if (!isExpanded) _fetchEpisodes(sn);
-            },
-            child: AnimatedContainer(
-              duration: const Duration(milliseconds: 200),
-              margin: const EdgeInsets.only(bottom: 8),
-              padding: const EdgeInsets.fromLTRB(4, 4, 16, 4),
-              decoration: BoxDecoration(
-                color: isExpanded
-                    ? theme.colorScheme.surfaceContainerHigh
-                    : theme.colorScheme.surfaceContainer,
-                borderRadius: BorderRadius.circular(14),
-              ),
-              child: Row(
-                children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(10),
-                    child: SizedBox(
-                      width: 70,
-                      height: 70,
-                      child: CachedNetworkImage(
-                        imageUrl: posterPath.isNotEmpty
-                            ? 'https://image.tmdb.org/t/p/w185$posterPath'
-                            : '',
-                        fit: BoxFit.cover,
-                        placeholder: (_, __) => Container(
-                          color: theme.colorScheme.surfaceContainerHigh,
-                          child: Icon(Icons.tv_rounded,
-                              color: theme.hintColor),
-                        ),
-                        errorWidget: (_, __, ___) => Container(
-                          color: theme.colorScheme.surfaceContainerHigh,
-                          child: Icon(Icons.tv_rounded,
-                              color: theme.hintColor),
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 14),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(name,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: theme.textTheme.titleSmall
-                                ?.copyWith(fontWeight: FontWeight.w600)),
-                        const SizedBox(height: 4),
-                        Text('$epCount ${t.movie_detail.show.episodes}',
-                            style: theme.textTheme.labelSmall?.copyWith(
-                              color: theme.hintColor,
-                            )),
-                      ],
-                    ),
-                  ),
-                  AnimatedRotation(
-                    turns: isExpanded ? 0.5 : 0,
-                    duration: const Duration(milliseconds: 200),
-                    child:
-                        Icon(Icons.expand_more_rounded, color: theme.hintColor),
-                  ),
-                ],
-              ),
-            ),
-          ), // PressScale
+        Text(t.movie_detail.show.seasons_and_episodes,
+            style: theme.textTheme.titleMedium
+                ?.copyWith(fontWeight: FontWeight.w800)),
+        const SizedBox(height: 12),
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          clipBehavior: Clip.none,
+          child: Row(
+            children: validSeasons.map((s) {
+              final n = (s['season_number'] as num?)?.toInt() ?? 0;
+              return Padding(
+                padding: const EdgeInsetsDirectional.only(end: 8),
+                child: ChoiceChip(
+                  label: Text(s['name'] as String? ??
+                      '${t.movie_detail.show.season} $n'),
+                  selected: n == sn,
+                  showCheckmark: false,
+                  onSelected: (_) => setState(() => _expandedSeason = n),
+                ),
+              );
+            }).toList(),
+          ),
         ),
-        AnimatedCrossFade(
-          firstChild: const SizedBox.shrink(),
-          secondChild: _buildEpisodeList(theme, sn),
-          crossFadeState:
-              isExpanded ? CrossFadeState.showSecond : CrossFadeState.showFirst,
-          duration: const Duration(milliseconds: 250),
+        if (epCount > 0) ...[
+          const SizedBox(height: 8),
+          Text('$epCount ${t.movie_detail.show.episodes}',
+              style: theme.textTheme.bodySmall
+                  ?.copyWith(color: theme.hintColor)),
+        ],
+        const SizedBox(height: 8),
+        AnimatedSwitcher(
+          duration: const Duration(milliseconds: 200),
+          child: KeyedSubtree(
+            key: ValueKey('season_$sn'),
+            child: _buildEpisodeList(theme, sn),
+          ),
         ),
       ],
     );
   }
 
   Widget _buildEpisodeList(ThemeData theme, int seasonNumber) {
-    final loading = _loadingSeason[seasonNumber] ?? false;
-    if (loading) {
-      return const Padding(
-        padding: EdgeInsets.symmetric(vertical: 12),
-        child: Center(
-            child: SizedBox(
-                width: 24,
-                height: 24,
-                child: CircularProgressIndicator(strokeWidth: 2))),
-      );
-    }
     final episodes = _episodeCache[seasonNumber];
+    if (episodes == null && _loadingSeason[seasonNumber] != false) {
+      return Column(
+          children: List.generate(3, (_) => _buildSkeletonRow(theme)));
+    }
     if (episodes == null || episodes.isEmpty) {
       return Padding(
-        padding: const EdgeInsets.fromLTRB(16, 8, 0, 12),
+        padding: const EdgeInsets.symmetric(vertical: 12),
         child: Text(t.movie_detail.show.no_episodes,
-            style: theme.textTheme.bodySmall?.copyWith(color: theme.hintColor)),
+            style: theme.textTheme.bodyMedium?.copyWith(color: theme.hintColor)),
       );
     }
+    return Column(
+      children: episodes
+          .map((ep) => _buildEpisodeCard(context, theme, ep, seasonNumber,
+              ValueKey('ep_${seasonNumber}_${ep['episode_number']}')))
+          .toList(),
+    );
+  }
+
+  Widget _buildSkeletonRow(ThemeData theme) {
+    final block = BoxDecoration(
+      color: theme.colorScheme.surfaceContainer,
+      borderRadius: BorderRadius.circular(14),
+    );
     return Padding(
-      padding: const EdgeInsets.only(left: 16, bottom: 12),
-      child: Column(
-        children: episodes
-            .map((ep) => _buildEpisodeCard(context, theme, ep, seasonNumber,
-                ValueKey('ep_${seasonNumber}_${ep['episode_number']}')))
-            .toList(),
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      child: Row(
+        children: [
+          SizedBox(
+            width: _stillWidth(context),
+            child: AspectRatio(
+                aspectRatio: 16 / 9, child: DecoratedBox(decoration: block)),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                FractionallySizedBox(
+                  widthFactor: 0.8,
+                  child: Container(height: 14, decoration: block),
+                ),
+                const SizedBox(height: 8),
+                FractionallySizedBox(
+                  widthFactor: 0.5,
+                  child: Container(height: 10, decoration: block),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
+
+  double _stillWidth(BuildContext context) =>
+      AppSizing.scale(context, 136).clamp(112.0, 180.0);
 
   Widget _buildEpisodeCard(BuildContext context, ThemeData theme,
       Map<String, dynamic> ep, int seasonNumber,
@@ -212,124 +183,93 @@ class _SeasonEpisodeSectionState extends State<SeasonEpisodeSection> {
     final runtime = (ep['runtime'] as num?)?.toInt();
     final rating = (ep['vote_average'] as num?)?.toDouble() ?? 0;
     final airDate = ep['air_date'] as String? ?? '';
+    final meta = theme.textTheme.bodySmall?.copyWith(color: theme.hintColor);
+    final placeholder = ColoredBox(
+      color: theme.colorScheme.surfaceContainer,
+      child: Center(child: Icon(Icons.tv_rounded, color: theme.hintColor)),
+    );
 
-    return PressScale(
-      child: GestureDetector(
+    return Semantics(
+      button: true,
+      child: PressScale(
+        child: GestureDetector(
           key: key,
+          behavior: HitTestBehavior.opaque,
           onTap: () => context.push(
-                '/show/${widget.showId}/season/$seasonNumber/episode/$epNum',
-                extra: ep,
-              ),
-          child: Container(
-            margin: const EdgeInsets.only(top: 8),
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              color: theme.colorScheme.surfaceContainer,
-              borderRadius: BorderRadius.circular(14),
-            ),
-            child: Column(
+            '/show/${widget.showId}/season/$seasonNumber/episode/$epNum',
+            extra: ep,
+          ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    if (stillPath.isNotEmpty)
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(8),
-                        child: SizedBox(
-                          width:
-                              AppSizing.scale(context, 120).clamp(80.0, 160.0),
-                          height:
-                              AppSizing.scale(context, 68).clamp(48.0, 90.0),
-                          child: CachedNetworkImage(
-                            imageUrl:
-                                'https://image.tmdb.org/t/p/w300$stillPath',
-                            fit: BoxFit.cover,
-                            placeholder: (_, __) => Container(
-                              color: theme.disabledColor.withValues(alpha: 0.2),
-                            ),
-                            errorWidget: (_, __, ___) => Container(
-                              color: theme.disabledColor.withValues(alpha: 0.2),
-                              child: Icon(Icons.broken_image_rounded,
-                                  size: 24, color: theme.hintColor),
-                            ),
-                          ),
-                        ),
-                      ),
-                    if (stillPath.isNotEmpty) const SizedBox(width: 12),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                SizedBox(
+                  width: _stillWidth(context),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(14),
+                    child: AspectRatio(
+                      aspectRatio: 16 / 9,
+                      child: stillPath.isNotEmpty
+                          ? CachedNetworkImage(
+                              imageUrl:
+                                  'https://image.tmdb.org/t/p/w300$stillPath',
+                              fit: BoxFit.cover,
+                              placeholder: (_, __) => placeholder,
+                              errorWidget: (_, __, ___) => placeholder,
+                            )
+                          : placeholder,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(title.isEmpty ? '$epNum' : '$epNum. $title',
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.titleSmall
+                              ?.copyWith(fontWeight: FontWeight.w700)),
+                      const SizedBox(height: 4),
+                      Wrap(
+                        spacing: 10,
+                        runSpacing: 2,
+                        crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
-                          Row(
-                            children: [
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 6, vertical: 2),
-                                decoration: BoxDecoration(
-                                  color: theme.colorScheme.surfaceContainerHigh,
-                                  borderRadius: BorderRadius.circular(6),
-                                ),
-                                child: Text('$epNum',
-                                    style: theme.textTheme.labelSmall?.copyWith(
-                                        fontWeight: FontWeight.w700)),
-                              ),
-                              const SizedBox(width: 8),
-                              Expanded(
-                                child: Text(title,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: theme.textTheme.labelLarge?.copyWith(
-                                        fontWeight: FontWeight.w600)),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 6),
-                          Row(
-                            children: [
-                              if (rating > 0) ...[
-                                Icon(Icons.star_rounded,
-                                    size: 12, color: AppColors.ratingGold),
+                          if (rating > 0)
+                            Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                const Icon(Icons.star_rounded,
+                                    size: 14, color: AppColors.ratingGold),
                                 const SizedBox(width: 2),
                                 Text(rating.toStringAsFixed(1),
-                                    style: theme.textTheme.labelSmall),
-                                const SizedBox(width: 12),
+                                    style: meta?.copyWith(
+                                        color: theme.colorScheme.onSurface)),
                               ],
-                              if (runtime != null && runtime > 0) ...[
-                                Icon(Icons.schedule_rounded,
-                                    size: 12, color: theme.hintColor),
-                                const SizedBox(width: 2),
-                                Text('${runtime}m',
-                                    style: theme.textTheme.labelSmall
-                                        ?.copyWith(color: theme.hintColor)),
-                                const SizedBox(width: 12),
-                              ],
-                              if (airDate.isNotEmpty)
-                                Expanded(
-                                  child: Text(airDate,
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: theme.textTheme.labelSmall
-                                          ?.copyWith(color: theme.hintColor)),
-                                ),
-                            ],
-                          ),
+                            ),
+                          if (airDate.isNotEmpty) Text(airDate, style: meta),
+                          if (runtime != null && runtime > 0)
+                            Text(t.movie_detail.show.minutes(runtime), style: meta),
                         ],
                       ),
-                    ),
-                  ],
+                      if (overview.isNotEmpty) ...[
+                        const SizedBox(height: 4),
+                        Text(overview,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: meta),
+                      ],
+                    ],
+                  ),
                 ),
-                if (overview.isNotEmpty) ...[
-                  const SizedBox(height: 8),
-                  Text(overview,
-                      maxLines: 3,
-                      overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.bodySmall
-                          ?.copyWith(height: 1.5, color: theme.hintColor)),
-                ],
               ],
             ),
-          )),
+          ),
+        ),
+      ),
     );
   }
 }

@@ -6,6 +6,9 @@ import 'package:my_movie/features/movies/presentation/widgets/hero_slider.dart';
 import 'package:my_movie/features/movies/presentation/pages/shimmer_pages/hero_shimmer.dart';
 import 'package:my_movie/features/movies/presentation/widgets/empty_state_widget.dart';
 import 'package:my_movie/core/localization/translations.dart';
+import 'package:my_movie/core/utils/locale_utils.dart';
+import 'package:my_movie/features/shows/presentation/blocs/show_bloc/show_event.dart';
+import 'package:my_movie/features/movies/presentation/blocs/settings_cubit/settings_cubit.dart';
 
 class ShowHomeHeroSection extends StatelessWidget {
   const ShowHomeHeroSection({super.key});
@@ -17,13 +20,6 @@ class ShowHomeHeroSection extends StatelessWidget {
         if (state is ShowLoading) {
           return const HeroShimmer();
         }
-        if (state is ShowError) {
-          return EmptyStateWidget(
-            icon: Icons.error_outline,
-            title: t.common.error_title,
-            subtitle: state.message,
-          );
-        }
         if (state is ShowLoaded && state.shows.isNotEmpty) {
           return HeroSlider(
             movies: state.shows.take(6).toList(),
@@ -31,9 +27,28 @@ class ShowHomeHeroSection extends StatelessWidget {
             autoPlayRoute: (m) => '/show/${m.id}?autoPlay=true',
           );
         }
-        return EmptyStateWidget(
-          icon: Icons.tv_off_outlined,
-          title: t.common.empty_list,
+        final top = MediaQuery.paddingOf(context).top + 72;
+        if (state is ShowError) {
+          return Padding(
+            padding: EdgeInsets.only(top: top),
+            child: EmptyStateWidget(
+              icon: Icons.error_outline_rounded,
+              title: t.common.error_title,
+              subtitle: state.message,
+              actionLabel: t.common.retry,
+              onAction: () => context.read<ShowBloc>().add(LoadShowsByCategory(
+                  'Trending',
+                  language: getTmdbLanguageCode(
+                      context.read<SettingsCubit>().state.locale))),
+            ),
+          );
+        }
+        return Padding(
+          padding: EdgeInsets.only(top: top),
+          child: EmptyStateWidget(
+            icon: Icons.tv_off_outlined,
+            title: t.common.empty_list,
+          ),
         );
       },
     );

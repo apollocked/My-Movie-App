@@ -15,6 +15,13 @@ class EpisodeHero extends StatelessWidget {
       expandedHeight: AppSizing.hp(context, 28).clamp(200, 350),
       pinned: true,
       backgroundColor: theme.scaffoldBackgroundColor,
+      leading: Padding(
+        padding: const EdgeInsets.all(4),
+        child: BackButton(
+          style: IconButton.styleFrom(
+              backgroundColor: Colors.black54, foregroundColor: Colors.white),
+        ),
+      ),
       flexibleSpace: FlexibleSpaceBar(
         background: Stack(
           fit: StackFit.expand,

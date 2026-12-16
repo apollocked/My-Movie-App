@@ -20,41 +20,24 @@ class HeroShimmer extends StatelessWidget {
         color: baseColor,
         child: Stack(
           children: [
-            Positioned(
-              bottom: 40,
-              left: 24,
-              right: 24,
+            PositionedDirectional(
+              bottom: 44,
+              start: AppSizing.safeHorizontal(context),
+              end: AppSizing.safeHorizontal(context),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Container(
-                    width: 200,
-                    height: 32,
-                    decoration: BoxDecoration(
-                      color: highlightColor,
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                  ),
-                  const SizedBox(height: 16),
+                  _block(highlightColor, 90, 14),
+                  const SizedBox(height: 8),
+                  _block(highlightColor, 240, 40),
+                  const SizedBox(height: 18),
                   Row(
                     children: [
-                      Container(
-                        width: 100,
-                        height: 40,
-                        decoration: BoxDecoration(
-                          color: highlightColor,
-                          borderRadius: BorderRadius.circular(14),
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Container(
-                        width: 100,
-                        height: 40,
-                        decoration: BoxDecoration(
-                          color: highlightColor,
-                          borderRadius: BorderRadius.circular(14),
-                        ),
-                      ),
+                      _block(highlightColor, 120, 48),
+                      const SizedBox(width: 10),
+                      _block(highlightColor, 48, 48, circle: true),
+                      const SizedBox(width: 10),
+                      _block(highlightColor, 48, 48, circle: true),
                     ],
                   ),
                 ],
@@ -65,4 +48,16 @@ class HeroShimmer extends StatelessWidget {
       ),
     );
   }
+
+  Widget _block(Color color, double width, double height,
+          {bool circle = false}) =>
+      Container(
+        width: width,
+        height: height,
+        decoration: BoxDecoration(
+          color: color,
+          shape: circle ? BoxShape.circle : BoxShape.rectangle,
+          borderRadius: circle ? null : BorderRadius.circular(14),
+        ),
+      );
 }

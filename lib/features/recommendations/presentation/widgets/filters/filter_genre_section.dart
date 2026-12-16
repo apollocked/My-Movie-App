@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:my_movie/core/localization/translations.dart';
+import 'package:my_movie/features/recommendations/presentation/widgets/filters/filter_card.dart';
+import 'package:my_movie/features/recommendations/presentation/widgets/filters/filter_section_header.dart';
 import 'package:my_movie/features/recommendations/presentation/widgets/genre_chip.dart';
 
 class FilterGenreSection extends StatelessWidget {
@@ -89,43 +91,26 @@ class FilterGenreSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
+    return FilterCard(
       children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 6),
-          child: Row(
-            children: [
-              Icon(Icons.category_rounded,
-                  size: 16, color: theme.colorScheme.primary),
-              const SizedBox(width: 6),
-              Text(t.swipe.genres,
-                  style: theme.textTheme.titleSmall
-                      ?.copyWith(fontWeight: FontWeight.w700)),
-              const Spacer(),
-              Text('${selectedGenreIds.length} ${t.swipe.selected}',
-                  style: theme.textTheme.labelSmall?.copyWith(
-                      color: theme.colorScheme.primary)),
-            ],
-          ),
+        FilterSectionHeader(
+          icon: Icons.category_rounded,
+          text: t.swipe.genres,
+          trailing: selectedGenreIds.isEmpty
+              ? null
+              : '${selectedGenreIds.length} ${t.swipe.selected}',
         ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 14),
-          child: Wrap(
-              spacing: 4,
-              runSpacing: 4,
-              children: _genres
-                  .map((g) => GenreChip(
-                        label: _genreLabel(g),
-                        icon: g.$3,
-                        isSelected: selectedGenreIds.contains(g.$1),
-                        onTap: () => onGenreToggled(g.$1),
-                      ))
-                  .toList(),
-            ),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: _genres
+              .map((g) => GenreChip(
+                    label: _genreLabel(g),
+                    icon: g.$3,
+                    isSelected: selectedGenreIds.contains(g.$1),
+                    onTap: () => onGenreToggled(g.$1),
+                  ))
+              .toList(),
         ),
       ],
     );

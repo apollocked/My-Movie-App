@@ -24,28 +24,20 @@ class FilterRatingCard extends StatelessWidget {
         FilterSectionHeader(
           icon: Icons.star_rounded,
           text: t.swipe.minimum_rating,
-          trailing: '${minRating.toStringAsFixed(0)} - ${maxRating.toStringAsFixed(0)}',
         ),
         const SizedBox(height: 2),
-        SliderTheme(
-          data: SliderTheme.of(context).copyWith(
-            trackHeight: 3,
-            thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 6),
-            overlayShape: const RoundSliderOverlayShape(overlayRadius: 12),
+        RangeSlider(
+          values: RangeValues(minRating, maxRating),
+          min: 0,
+          max: 10,
+          divisions: 10,
+          activeColor: theme.colorScheme.primary,
+          inactiveColor: theme.colorScheme.outline,
+          labels: RangeLabels(
+            minRating.toStringAsFixed(0),
+            maxRating.toStringAsFixed(0),
           ),
-          child: RangeSlider(
-            values: RangeValues(minRating, maxRating),
-            min: 0,
-            max: 10,
-            divisions: 10,
-            activeColor: theme.colorScheme.primary,
-            inactiveColor: theme.colorScheme.outline,
-            labels: RangeLabels(
-              minRating.toStringAsFixed(0),
-              maxRating.toStringAsFixed(0),
-            ),
-            onChanged: onChanged,
-          ),
+          onChanged: onChanged,
         ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 4),

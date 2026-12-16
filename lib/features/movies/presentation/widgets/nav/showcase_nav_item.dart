@@ -44,6 +44,14 @@ class ShowcaseNavItem extends StatelessWidget {
       2 => t.onboarding.tooltips.recommend.desc,
       _ => t.onboarding.tooltips.profile.desc,
     };
-    return Showcase(key: showcaseKey!, title: item.label, description: desc, child: navItem);
+    final scheme = Theme.of(context).colorScheme;
+    return Showcase(
+      key: showcaseKey!,
+      title: item.label,
+      description: desc,
+      tooltipBackgroundColor: scheme.surface,
+      textColor: scheme.onSurface,
+      child: navItem,
+    );
   }
 }

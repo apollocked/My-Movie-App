@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:my_movie/core/utils/responsive.dart';
 
 class PersonProfileHeader extends StatelessWidget {
   final String name;
@@ -20,16 +21,9 @@ class PersonProfileHeader extends StatelessWidget {
     return Column(
       children: [
         Center(
-          child: Container(
-            padding: const EdgeInsets.all(4),
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              border: Border.all(
-                  color: theme.dividerColor.withValues(alpha: 0.5), width: 2),
-            ),
             child: CircleAvatar(
               radius: 56,
-              backgroundColor: theme.cardColor,
+              backgroundColor: theme.colorScheme.surfaceContainer,
               backgroundImage: profilePath.isNotEmpty
                   ? CachedNetworkImageProvider(
                       'https://image.tmdb.org/t/p/w185$profilePath')
@@ -38,7 +32,6 @@ class PersonProfileHeader extends StatelessWidget {
                   ? Icon(Icons.person_rounded, size: 46, color: theme.hintColor)
                   : null,
             ),
-          ),
         ),
         const SizedBox(height: 20),
         Text(name,
@@ -47,18 +40,51 @@ class PersonProfileHeader extends StatelessWidget {
                 ?.copyWith(fontWeight: FontWeight.w800)),
         if (knownFor.isNotEmpty) ...[
           const SizedBox(height: 6),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
-            decoration: BoxDecoration(
-              color: theme.colorScheme.surfaceContainer,
-              borderRadius: BorderRadius.circular(20),
-            ),
-            child: Text(knownFor,
-                style: theme.textTheme.labelSmall?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
-                    fontWeight: FontWeight.w600)),
-          ),
+          Text(knownFor,
+              style: theme.textTheme.labelMedium
+                  ?.copyWith(color: theme.hintColor)),
         ],
+      ],
+    );
+  }
+}
+
+class PersonDetailSkeleton extends StatelessWidget {
+  const PersonDetailSkeleton({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final color = Theme.of(context).colorScheme.surfaceContainer;
+    final cardW = AppSizing.scale(context, 120).clamp(100.0, 160.0);
+    Widget block(double w, double h) => Container(
+        width: w,
+        height: h,
+        decoration: BoxDecoration(
+            color: color, borderRadius: BorderRadius.circular(14)));
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const SizedBox(height: 24),
+        block(160, 14),
+        const SizedBox(height: 8),
+        block(200, 14),
+        const SizedBox(height: 24),
+        for (var i = 0; i < 5; i++) ...[
+          block(double.infinity, 14),
+          const SizedBox(height: 8),
+        ],
+        const SizedBox(height: 16),
+        SizedBox(
+          height: (cardW - 10) / 0.68,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            physics: const NeverScrollableScrollPhysics(),
+            itemCount: 4,
+            separatorBuilder: (_, __) => const SizedBox(width: 10),
+            itemBuilder: (_, __) => block(cardW - 10, (cardW - 10) / 0.68),
+          ),
+        ),
       ],
     );
   }

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:my_movie/common/widgets/animated_button.dart';
 import 'package:my_movie/core/localization/translations.dart';
-import 'package:my_movie/features/auth/presentation/widgets/feature_item.dart';
 
 class GuestProfileView extends StatelessWidget {
   const GuestProfileView({super.key});
@@ -12,19 +11,15 @@ class GuestProfileView extends StatelessWidget {
     final theme = Theme.of(context);
     final bottom = MediaQuery.of(context).padding.bottom;
 
-    return SingleChildScrollView(
-      child: Padding(
-        padding: EdgeInsets.only(left: 24, right: 24, bottom: bottom + 120),
-        child: Column(
-          children: [
-            const SizedBox(height: 24),
-            _buildHeader(theme),
-            const SizedBox(height: 32),
-            _buildFeaturesList(theme),
-            const SizedBox(height: 32),
-            _buildAuthButtons(context, theme),
-          ],
-        ),
+    return Padding(
+      padding: EdgeInsets.only(left: 20, right: 20, bottom: bottom + 120),
+      child: Column(
+        children: [
+          const SizedBox(height: 24),
+          _buildHeader(theme),
+          const SizedBox(height: 24),
+          _buildAuthButtons(context, theme),
+        ],
       ),
     );
   }
@@ -32,18 +27,12 @@ class GuestProfileView extends StatelessWidget {
   Widget _buildHeader(ThemeData theme) {
     return Column(
       children: [
-        Container(
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: theme.colorScheme.surfaceContainer,
-          ),
-          child: Icon(Icons.account_circle_outlined,
-              size: 48, color: theme.colorScheme.onSurface),
-        ),
-        const SizedBox(height: 24),
+        Icon(Icons.account_circle_outlined,
+            size: 48, color: theme.colorScheme.onSurfaceVariant),
+        const SizedBox(height: 16),
         Text(
           t.auth.join_community,
+          textAlign: TextAlign.center,
           style: theme.textTheme.headlineSmall
               ?.copyWith(fontWeight: FontWeight.w800),
         ),
@@ -58,50 +47,20 @@ class GuestProfileView extends StatelessWidget {
     );
   }
 
-  Widget _buildFeaturesList(ThemeData theme) {
-    return Column(
-      children: [
-        FeatureItem(
-          icon: Icons.favorite_rounded,
-          title: t.guest_features.favorites.title,
-          description: t.guest_features.favorites.desc,
-        ),
-        const SizedBox(height: 16),
-        FeatureItem(
-          icon: Icons.star_rounded,
-          title: t.guest_features.rate.title,
-          description: t.guest_features.rate.desc,
-        ),
-        const SizedBox(height: 16),
-        FeatureItem(
-          icon: Icons.bookmark_rounded,
-          title: t.guest_features.watch_later.title,
-          description: t.guest_features.watch_later.desc,
-        ),
-        const SizedBox(height: 16),
-        FeatureItem(
-          icon: Icons.cloud_sync_rounded,
-          title: t.guest_features.sync.title,
-          description: t.guest_features.sync.desc,
-        ),
-      ],
-    );
-  }
-
   Widget _buildAuthButtons(BuildContext context, ThemeData theme) {
     return Column(
       children: [
         AnimatedButton(
           text: t.auth.login,
           onPressed: () => context.go('/login'),
-          height: 56,
         ),
-        const SizedBox(height: 16),
-        AnimatedButton(
-          text: t.auth.create_account,
-          onPressed: () => context.go('/signup'),
-          borderColor: theme.dividerColor,
-          height: 56,
+        const SizedBox(height: 12),
+        SizedBox(
+          width: double.infinity,
+          child: OutlinedButton(
+            onPressed: () => context.go('/signup'),
+            child: Text(t.auth.create_account),
+          ),
         ),
       ],
     );

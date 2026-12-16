@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:my_movie/common/widgets/animated_button.dart';
 import 'package:my_movie/core/localization/translations.dart';
 
 class AuthPromptSheet extends StatelessWidget {
@@ -12,40 +11,49 @@ class AuthPromptSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    return Padding(
-      padding: const EdgeInsets.all(24),
+    return SafeArea(
+      child: Padding(
+      padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.lock_person_rounded,
-              size: 64, color: theme.colorScheme.onSurface),
-          const SizedBox(height: 16),
           Text(t.movie_detail.prompts.login_required,
-              style: theme.textTheme.headlineSmall
-                  ?.copyWith(fontWeight: FontWeight.bold)),
+              textAlign: TextAlign.center,
+              style: theme.textTheme.titleLarge
+                  ?.copyWith(fontWeight: FontWeight.w800)),
           const SizedBox(height: 8),
           Text('${t.movie_detail.prompts.please_sign_in} $actionMsg.',
-              textAlign: TextAlign.center),
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodyMedium
+                  ?.copyWith(color: theme.hintColor)),
           const SizedBox(height: 24),
-          AnimatedButton(
-            text: t.movie_detail.prompts.go_to_login,
-            onPressed: () {
-              Navigator.pop(context);
-              context.go('/login');
-            },
-            height: 56,
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton(
+              onPressed: () {
+                Navigator.pop(context);
+                context.go('/login');
+              },
+              child: Text(t.movie_detail.prompts.go_to_login),
+            ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 8),
+          SizedBox(
+            width: double.infinity,
+            child: TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: Text(t.common.cancel),
+            ),
+          ),
         ],
       ),
-    );
+    ));
   }
 
   static void show(BuildContext context, String msg) {
     showModalBottomSheet(
       context: context,
-      shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
+      showDragHandle: true,
       builder: (ctx) => AuthPromptSheet(actionMsg: msg),
     );
   }

@@ -7,6 +7,8 @@ import 'package:my_movie/features/movies/presentation/widgets/trailer_feedback.d
 import 'package:youtube_player_iframe/youtube_player_iframe.dart';
 import 'package:my_movie/core/network/api_client.dart';
 import 'package:my_movie/core/utils/locale_utils.dart';
+import 'package:my_movie/core/localization/translations.dart';
+import 'package:my_movie/features/movies/presentation/widgets/empty_state_widget.dart';
 import 'package:my_movie/features/movies/presentation/blocs/settings_cubit/settings_cubit.dart';
 import 'package:my_movie/features/movies/domain/entities/movie.dart';
 import '../widgets/movie_detail/movie_detail_info.dart';
@@ -51,6 +53,9 @@ class _MovieDetailPageState extends State<MovieDetailPage> {
       }
       if (trailerKey != null) {
         _trailerKey = trailerKey;
+        _trailerBlocked = false;
+        _ytController?.close();
+        _ytSubscription?.cancel();
         _ytController = YoutubePlayerController(
             params: const YoutubePlayerParams(showControls: true, showFullscreenButton: true, mute: false));
         _ytController!.loadVideoById(videoId: trailerKey);
@@ -101,7 +106,22 @@ class _MovieDetailPageState extends State<MovieDetailPage> {
     final theme = Theme.of(context);
     final uid = FirebaseAuth.instance.currentUser?.uid;
     // A title we already know shows at once; details fill in.
-    if (_isLoading && widget.movie == null) return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    if (_isLoading && widget.movie == null) {
+      Widget bar(double w, double h) => Container(width: w, height: h, decoration: BoxDecoration(
+          color: theme.colorScheme.surfaceContainer, borderRadius: BorderRadius.circular(14)));
+      return Scaffold(appBar: AppBar(), body: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 20),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          bar(double.infinity, 220), const SizedBox(height: 16), bar(240, 32), const SizedBox(height: 12), bar(160, 14),
+        ]),
+      ));
+    }
+    if (widget.movie == null && _details == null) {
+      return Scaffold(appBar: AppBar(), body: EmptyStateWidget(
+        icon: Icons.error_outline_rounded, title: t.common.error_title, subtitle: t.errors.load_failed, actionLabel: t.common.retry,
+        onAction: () { setState(() => _isLoading = true); _fetchData(); },
+      ));
+    }
     final currentMovie = widget.movie ?? Movie(
       id: widget.movieId, title: _details?['title'] as String? ?? '',
       overview: _details?['overview'] as String? ?? '', posterPath: _details?['poster_path'] as String? ?? '',
@@ -119,6 +139,8 @@ class _MovieDetailPageState extends State<MovieDetailPage> {
             SliverAppBar(
               expandedHeight: AppSizing.hp(context, 34).clamp(240, 420), pinned: true,
               backgroundColor: theme.scaffoldBackgroundColor,
+              // A dark disc keeps the arrow readable on the photo and on the collapsed bar.
+              leading: Padding(padding: const EdgeInsets.all(4), child: BackButton(style: IconButton.styleFrom(backgroundColor: Colors.black54, foregroundColor: Colors.white))),
               flexibleSpace: FlexibleSpaceBar(
                 background: Stack(fit: StackFit.expand, children: [
                   _hasTrailer && !_trailerBlocked && _ytController != null
@@ -133,16 +155,17 @@ class _MovieDetailPageState extends State<MovieDetailPage> {
             ),
             SliverToBoxAdapter(
               child: Padding(
-                padding: EdgeInsets.fromLTRB(AppSizing.safeHorizontal(context), 8, AppSizing.safeHorizontal(context), 0),
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  MovieDetailInfo(movie: currentMovie, uid: uid, overview: _details?['overview'], trailerKey: _hasTrailer ? _trailerKey : null),
-                  const SizedBox(height: 28),
-                  CastSection(cast: _cast, crew: _crew),
-                  const SizedBox(height: 32),
-                  RecommendationsSection(movies: _recommendations),
-                  const SizedBox(height: 40),
-                ]),
+                padding: EdgeInsets.fromLTRB(AppSizing.safeHorizontal(context), 8, AppSizing.safeHorizontal(context), 24),
+                child: MovieDetailInfo(movie: currentMovie, uid: uid, overview: _details?['overview'], trailerKey: _hasTrailer ? _trailerKey : null),
               ),
+            ),
+            SliverToBoxAdapter(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                CastSection(cast: _cast, crew: _crew),
+                const SizedBox(height: 24),
+                RecommendationsSection(movies: _recommendations),
+                SizedBox(height: 24 + MediaQuery.paddingOf(context).bottom),
+              ]),
             ),
           ],
         ),

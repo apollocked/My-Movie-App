@@ -5,6 +5,7 @@ import 'package:my_movie/features/shows/presentation/cubit/content_type_cubit.da
 import 'filters/filter_certification_card.dart';
 import 'filters/filter_genre_section.dart';
 import 'filters/filter_rating_card.dart';
+import 'filters/filter_section_header.dart';
 import 'filters/filter_year_card.dart';
 
 /// The starting filter for the Tonight deck (same defaults the old setup form used).
@@ -37,9 +38,6 @@ Future<RecommendationFilter?> showPickFiltersSheet(
     isScrollControlled: true,
     useRootNavigator: true,
     showDragHandle: true,
-    backgroundColor: Theme.of(context).colorScheme.surface,
-    shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
     builder: (_) => FractionallySizedBox(
       heightFactor: 0.9,
       child: PickFiltersSheet(initial: current),
@@ -100,12 +98,13 @@ class _PickFiltersSheetState extends State<PickFiltersSheet> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final bottom = MediaQuery.of(context).padding.bottom;
 
-    return Column(
+    return SafeArea(
+      top: false,
+      child: Column(
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(20, 0, 12, 8),
+          padding: const EdgeInsetsDirectional.fromSTEB(20, 0, 12, 8),
           child: Row(
             children: [
               Expanded(
@@ -138,14 +137,14 @@ class _PickFiltersSheetState extends State<PickFiltersSheet> {
                     onSelectionChanged: (s) => _setType(s.first),
                   ),
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: 24),
                 FilterGenreSection(
                   selectedGenreIds: _genreIds,
                   onGenreToggled: (id) => setState(() =>
                       _genreIds.contains(id) ? _genreIds.remove(id) : _genreIds.add(id)),
                   isTv: _isTv,
                 ),
-                const SizedBox(height: 15),
+                const SizedBox(height: 24),
                 FilterRatingCard(
                   minRating: _minRating,
                   maxRating: _maxRating,
@@ -154,18 +153,18 @@ class _PickFiltersSheetState extends State<PickFiltersSheet> {
                     _maxRating = v.end;
                   }),
                 ),
-                const SizedBox(height: 15),
+                const SizedBox(height: 24),
                 FilterCertificationCard(
                   selectedCert: _certification,
                   onChanged: (v) => setState(() => _certification = v),
                   isTv: _isTv,
                 ),
-                const SizedBox(height: 15),
+                const SizedBox(height: 24),
                 _LanguageSelector(
                   selected: _language,
                   onChanged: (v) => setState(() => _language = v),
                 ),
-                const SizedBox(height: 15),
+                const SizedBox(height: 24),
                 FilterYearCard(
                   yearFrom: _yearFrom,
                   yearTo: _yearTo,
@@ -179,23 +178,17 @@ class _PickFiltersSheetState extends State<PickFiltersSheet> {
           ),
         ),
         Padding(
-          padding: EdgeInsets.fromLTRB(20, 8, 20, bottom + 16),
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
           child: SizedBox(
             width: double.infinity,
-            height: 56,
             child: FilledButton(
-              style: FilledButton.styleFrom(
-                backgroundColor: theme.colorScheme.onSurface,
-                foregroundColor: theme.colorScheme.surface,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-                textStyle: theme.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700),
-              ),
               onPressed: () => Navigator.of(context).pop(_result),
               child: Text(t.cinema.show_results),
             ),
           ),
         ),
       ],
+      ),
     );
   }
 }
@@ -207,7 +200,7 @@ class _LanguageSelector extends StatelessWidget {
   const _LanguageSelector({required this.selected, required this.onChanged});
 
   static const _languages = [
-    (null, 'Any'),
+    (null, ''),
     ('en', 'English'),
     ('ko', '한국어'),
     ('ja', '日本語'),
@@ -223,30 +216,25 @@ class _LanguageSelector extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(t.search.filters.language,
-              style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600)),
-          const SizedBox(height: 8),
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: Row(
-              children: _languages.map((lang) {
-                final isSelected = selected == lang.$1;
-                return Padding(
-                  padding: const EdgeInsetsDirectional.only(end: 8),
-                  child: FilterChip(
-                    label: Text(lang.$2),
-                    selected: isSelected,
-                    onSelected: (_) => onChanged(isSelected ? null : lang.$1),
-                  ),
-                );
-              }).toList(),
-            ),
+          FilterSectionHeader(
+              icon: Icons.translate_rounded, text: t.search.filters.language),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: _languages.map((lang) {
+              final isSelected = selected == lang.$1;
+              return ChoiceChip(
+                label: Text(lang.$1 == null ? t.search.filters.all : lang.$2),
+                selected: isSelected,
+                showCheckmark: false,
+                onSelected: (_) => onChanged(isSelected ? null : lang.$1),
+              );
+            }).toList(),
           ),
         ],
       ),

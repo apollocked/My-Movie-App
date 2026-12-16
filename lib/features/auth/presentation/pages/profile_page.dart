@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:my_movie/common/widgets/animated_button.dart';
 import 'package:my_movie/features/auth/presentation/blocs/auth_bloc.dart';
 import 'package:my_movie/features/auth/presentation/blocs/auth_event.dart';
 import 'package:my_movie/features/auth/presentation/blocs/auth_state.dart';
@@ -36,11 +35,12 @@ class ProfilePage extends StatelessWidget {
         ],
       ),
       body: SafeArea(
+        bottom: false,
         child: SingleChildScrollView(
           child: BlocBuilder<AuthBloc, AuthState>(
             builder: (context, state) {
               if (state is AuthLoading) {
-                return const Center(child: CircularProgressIndicator());
+                return const SizedBox.shrink();
               }
               // Guests save on the device, so show that before the sign-in pitch.
               if (state is AuthGuest) {
@@ -75,20 +75,22 @@ class ProfilePage extends StatelessWidget {
                             title: Text(t.profile.logout),
                             content: Text(t.profile.logout_confirm),
                             actions: [
-                              AnimatedButton.text(
-                                text: t.common.cancel,
+                              TextButton(
                                 onPressed: () => Navigator.of(ctx).pop(),
-                                foregroundColor: theme.hintColor,
+                                child: Text(t.common.cancel),
                               ),
-                              AnimatedButton(
-                                text: t.profile.logout,
+                              FilledButton(
+                                style: FilledButton.styleFrom(
+                                  backgroundColor: theme.colorScheme.error,
+                                  foregroundColor: theme.colorScheme.onError,
+                                ),
                                 onPressed: () {
                                   Navigator.of(ctx).pop();
                                   context
                                       .read<AuthBloc>()
                                       .add(const LogoutRequested());
                                 },
-                                height: 40,
+                                child: Text(t.profile.logout),
                               ),
                             ],
                           ),
