@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:my_movie/core/localization/translations.dart';
-import 'package:my_movie/core/theme/app_colors.dart';
 
 class EpisodeGuestStars extends StatelessWidget {
   final List<dynamic> guestStars;
@@ -20,15 +19,6 @@ class EpisodeGuestStars extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Container(
-          width: 4,
-          height: 18,
-          decoration: BoxDecoration(
-            gradient: AppColors.primaryGradient,
-            borderRadius: BorderRadius.circular(2),
-          ),
-        ),
-        const SizedBox(height: 16),
         Text(
           t.movie_detail.cast,
           style: theme.textTheme.titleMedium
@@ -68,24 +58,18 @@ class EpisodeGuestStars extends StatelessWidget {
                               fit: BoxFit.cover,
                               placeholder: (_, __) =>
                                   CircleAvatar(
-                                backgroundColor: theme
-                                    .disabledColor
-                                    .withValues(alpha: 0.2),
+                                backgroundColor: theme.colorScheme.surfaceContainer,
                               ),
                               errorWidget: (_, __, ___) =>
                                   CircleAvatar(
-                                backgroundColor: theme
-                                    .disabledColor
-                                    .withValues(alpha: 0.2),
+                                backgroundColor: theme.colorScheme.surfaceContainer,
                                 child: Icon(Icons.person,
                                     size: 24,
                                     color: theme.hintColor),
                               ),
                             )
                           : CircleAvatar(
-                              backgroundColor: theme
-                                  .disabledColor
-                                  .withValues(alpha: 0.2),
+                              backgroundColor: theme.colorScheme.surfaceContainer,
                               child: Icon(Icons.person,
                                   size: 24,
                                   color: theme.hintColor),

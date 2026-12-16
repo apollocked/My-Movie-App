@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:my_movie/core/network/api_client.dart';
-import 'package:my_movie/core/theme/app_colors.dart';
 import 'package:my_movie/core/utils/locale_utils.dart';
 import 'package:my_movie/core/utils/responsive.dart';
 import 'package:my_movie/features/movies/presentation/blocs/settings_cubit/settings_cubit.dart';
@@ -101,15 +100,6 @@ class _EpisodeDetailPageState extends State<EpisodeDetailPage> {
                   ),
                   if (overview.isNotEmpty) ...[
                     const SizedBox(height: 24),
-                    Container(
-                      width: 4,
-                      height: 18,
-                      decoration: BoxDecoration(
-                        gradient: AppColors.primaryGradient,
-                        borderRadius: BorderRadius.circular(2),
-                      ),
-                    ),
-                    const SizedBox(height: 12),
                     Text(
                       overview,
                       style: theme.textTheme.bodyLarge

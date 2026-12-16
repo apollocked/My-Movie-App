@@ -25,16 +25,19 @@ class MovieHorizontalList extends StatelessWidget {
         if (title != null)
           Padding(
             padding:
-                const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+                const EdgeInsets.fromLTRB(20, 8, 20, 12),
             child: Text(
               title!,
-              style: Theme.of(context).textTheme.titleLarge,
+              style: Theme.of(context)
+                  .textTheme
+                  .titleLarge
+                  ?.copyWith(fontWeight: FontWeight.w800),
             ),
           ),
         SizedBox(
           height: cardHeight,
           child: ListView.builder(
-            padding: const EdgeInsetsDirectional.only(start: 16.0),
+            padding: const EdgeInsetsDirectional.only(start: 20.0),
             scrollDirection: Axis.horizontal,
             physics: const BouncingScrollPhysics(),
             itemCount: movies.isEmpty ? 5 : movies.length,

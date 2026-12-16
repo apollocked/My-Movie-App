@@ -35,6 +35,26 @@ class Translations {
   late final _NotFound not_found = _NotFound(_l);
   late final _WhatToWatchDialog what_to_watch_dialog = _WhatToWatchDialog(_l);
   late final _Swipe swipe = _Swipe(_l);
+  late final _Cinema cinema = _Cinema(_l);
+}
+
+class _Cinema {
+  final AppLocalizations _l;
+  _Cinema(this._l);
+  String get nav_home => _l.cinema_nav_home;
+  String get nav_tonight => _l.cinema_nav_tonight;
+  String get nav_library => _l.cinema_nav_library;
+  String get filters => _l.cinema_filters;
+  String get show_results => _l.cinema_show_results;
+  String get reset => _l.cinema_reset;
+  String get undo => _l.cinema_undo;
+  String get anything => _l.cinema_anything;
+  String get details => _l.cinema_details;
+  String get trailer => _l.cinema_trailer;
+  String get add_favorite => _l.cinema_add_favorite;
+  String get remove_favorite => _l.cinema_remove_favorite;
+  String get add_watch_later => _l.cinema_add_watch_later;
+  String get remove_watch_later => _l.cinema_remove_watch_later;
 }
 
 extension BuildContextTranslations on BuildContext {

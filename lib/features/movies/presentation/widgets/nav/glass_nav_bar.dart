@@ -1,6 +1,4 @@
-import 'dart:ui';
 import 'package:flutter/material.dart';
-import 'package:my_movie/core/theme/app_colors.dart';
 import 'package:my_movie/core/utils/responsive.dart';
 import 'nav_item_data.dart';
 import 'showcase_nav_item.dart';
@@ -8,27 +6,18 @@ import 'showcase_nav_item.dart';
 class GlassNavBar extends StatelessWidget {
   final int currentIndex;
   final ValueChanged<int> onItemTapped;
-  final GlobalKey? homeKey;
-  final GlobalKey? searchKey;
-  final GlobalKey? recommendKey;
-  final GlobalKey? profileKey;
-  final GlobalKey? settingsKey;
+  final List<GlobalKey> showcaseKeys;
 
   const GlassNavBar({
     super.key,
     required this.currentIndex,
     required this.onItemTapped,
-    this.homeKey,
-    this.searchKey,
-    this.recommendKey,
-    this.profileKey,
-    this.settingsKey,
+    this.showcaseKeys = const [],
   });
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
 
     return Align(
       alignment: Alignment.bottomCenter,
@@ -44,8 +33,8 @@ class GlassNavBar extends StatelessWidget {
             clipBehavior: Clip.none,
             alignment: Alignment.bottomCenter,
             children: [
-              _buildGlassBackground(context, isDark),
-              _buildNavItemsRow(context, theme, isDark),
+              _buildGlassBackground(context),
+              _buildNavItemsRow(theme),
             ],
           ),
         ),
@@ -53,43 +42,25 @@ class GlassNavBar extends StatelessWidget {
     );
   }
 
-  Widget _buildGlassBackground(BuildContext context, bool isDark) {
+  Widget _buildGlassBackground(BuildContext context) {
+    // Solid tint instead of BackdropFilter: a live blur re-renders the
+    // scrolling content behind the bar on every frame.
     return Positioned.fill(
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(40),
-        child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 15, sigmaY: 5),
-          child: Container(
-            decoration: BoxDecoration(
-              color: isDark
-                  ? Colors.black.withValues(alpha: 0.25)
-                  : Colors.white.withValues(alpha: 0.20),
-              borderRadius: BorderRadius.circular(40),
-              border: Border.all(
-                color: isDark
-                    ? Colors.white.withValues(alpha: 0.15)
-                    : Colors.black.withValues(alpha: 0.1),
-                width: 1,
-              ),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: isDark ? 0.4 : 0.15),
-                  blurRadius: 20,
-                  offset: const Offset(0, 8),
-                ),
-              ],
-            ),
-          ),
+      child: Container(
+        decoration: BoxDecoration(
+          color: Theme.of(context).colorScheme.surfaceContainer,
+          borderRadius: BorderRadius.circular(40),
+          border: Border.all(
+              color: Theme.of(context).colorScheme.outlineVariant, width: 0.5),
         ),
       ),
     );
   }
 
-  Widget _buildNavItemsRow(BuildContext context, ThemeData theme, bool isDark) {
-    final inactiveColor =
-        isDark ? AppColors.textTertiaryDark : AppColors.textTertiaryLight;
-    final activeColor = theme.colorScheme.primary;
-    final keys = [homeKey, searchKey, recommendKey, profileKey, settingsKey];
+  Widget _buildNavItemsRow(ThemeData theme) {
+    final inactiveColor = theme.colorScheme.onSurfaceVariant;
+    // Cinema design: the active tab is white (ink in light mode); brand red is kept for accents.
+    final activeColor = theme.colorScheme.onSurface;
 
     return Positioned.fill(
       child: Padding(
@@ -97,15 +68,15 @@ class GlassNavBar extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
-          children: List.generate(5, (index) {
+          children: List.generate(NavItemData.count, (index) {
             return ShowcaseNavItem(
               index: index,
               currentIndex: currentIndex,
               item: NavItemData.forIndex(index),
               activeColor: activeColor,
               inactiveColor: inactiveColor,
-              isDark: isDark,
-              showcaseKey: keys[index],
+              showcaseKey:
+                  index < showcaseKeys.length ? showcaseKeys[index] : null,
               onTap: onItemTapped,
             );
           }),

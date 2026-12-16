@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:my_movie/core/theme/app_colors.dart';
 import 'package:my_movie/core/localization/translations.dart';
 
 class ForgotPasswordHeader extends StatelessWidget {
   const ForgotPasswordHeader({super.key});
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -17,9 +15,7 @@ class ForgotPasswordHeader extends StatelessWidget {
           padding: const EdgeInsets.only(left: 20),
           child: Text(t.auth.reset_subtitle,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: isDark
-                      ? AppColors.textSecondaryDark
-                      : AppColors.textSecondaryLight)),
+                  color: Theme.of(context).hintColor)),
         ),
       ],
     );

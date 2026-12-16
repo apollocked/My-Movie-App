@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:my_movie/core/localization/translations.dart';
-import 'package:my_movie/core/theme/app_colors.dart';
 import 'package:my_movie/features/recommendations/presentation/widgets/filters/filter_card.dart';
 import 'package:my_movie/features/recommendations/presentation/widgets/filters/filter_section_header.dart';
 
@@ -19,7 +18,6 @@ class FilterCertificationCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
     final entries = isTv ? _tvCerts(context) : _movieCerts(context);
 
     final selected = entries.firstWhere(
@@ -48,19 +46,14 @@ class FilterCertificationCard extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: isSelected
                       ? theme.colorScheme.primary
-                      : isDark ? AppColors.darkSurface : AppColors.lightSurface,
+                      : theme.colorScheme.surfaceContainerHigh,
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(
-                    color: isSelected
-                        ? theme.colorScheme.primary
-                        : theme.dividerColor,
-                  ),
                 ),
                 child: Text(
                   entry.label,
                   style: theme.textTheme.labelSmall?.copyWith(
                     color: isSelected
-                        ? Colors.white
+                        ? theme.colorScheme.onPrimary
                         : theme.colorScheme.onSurface.withValues(alpha: 0.7),
                     fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
                   ),

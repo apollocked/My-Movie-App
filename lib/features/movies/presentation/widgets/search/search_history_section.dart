@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:my_movie/common/widgets/animated_button.dart';
 import 'package:my_movie/core/localization/translations.dart';
-import 'package:my_movie/core/theme/app_colors.dart';
 
 class SearchHistorySection extends StatelessWidget {
   final List<String> history;
@@ -20,6 +19,7 @@ class SearchHistorySection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final muted = theme.colorScheme.onSurfaceVariant;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -31,24 +31,16 @@ class SearchHistorySection extends StatelessWidget {
               Flexible(
                 child: Row(
                   children: [
-                    Container(
-                      width: 4,
-                      height: 18,
-                      decoration: BoxDecoration(
-                          gradient: AppColors.primaryGradient,
-                          borderRadius: BorderRadius.circular(2)),
-                    ),
-                    const SizedBox(width: 10),
                     Flexible(child: Text(t.search.recent_searches,
                         style: theme.textTheme.titleMedium
-                            ?.copyWith(fontWeight: FontWeight.w600))),
+                            ?.copyWith(fontWeight: FontWeight.w800))),
                   ],
                 ),
               ),
               AnimatedButton.text(
                 text: t.search.clear,
                 onPressed: onClear,
-                foregroundColor: AppColors.textTertiaryDark,
+                foregroundColor: muted,
               ),
             ],
           ),
@@ -62,14 +54,13 @@ class SearchHistorySection extends StatelessWidget {
               final query = history[index];
               return ListTile(
                 contentPadding: const EdgeInsets.symmetric(horizontal: 16),
-                leading: Icon(Icons.history_rounded,
-                    color: AppColors.textTertiaryDark, size: 20),
+                leading: Icon(Icons.history_rounded, color: muted, size: 20),
                 title: Text(query,
                     style: theme.textTheme.bodyMedium
                         ?.copyWith(color: theme.textTheme.bodyLarge?.color)),
                 trailing: IconButton(
                   icon: const Icon(Icons.close, size: 16),
-                  color: AppColors.textTertiaryDark,
+                  color: muted,
                   onPressed: () => onRemove(query),
                 ),
                 onTap: () => onTap(query),

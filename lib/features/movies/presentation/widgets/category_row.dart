@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:my_movie/common/widgets/animated_button.dart';
 import 'package:my_movie/core/localization/translations.dart';
 import 'package:my_movie/core/network/api_client.dart';
-import 'package:my_movie/core/theme/app_colors.dart';
 import 'package:my_movie/core/utils/locale_utils.dart';
 import 'package:my_movie/core/utils/responsive.dart';
 import 'package:my_movie/features/movies/domain/entities/movie.dart';
@@ -88,7 +86,7 @@ class _CategoryRowState extends State<CategoryRow> {
 
   Widget _buildContent(BuildContext context) {
     final theme = Theme.of(context);
-    final cardH = AppSizing.hp(context, 30).clamp(180.0, 320.0);
+    final cardH = AppSizing.hp(context, 22).clamp(170.0, 240.0);
 
     if (_isLoading) {
       return Column(
@@ -125,29 +123,16 @@ class _CategoryRowState extends State<CategoryRow> {
 
   Widget _buildHeader(ThemeData theme, int variant) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
+      padding: const EdgeInsetsDirectional.fromSTEB(20, 4, 8, 4),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-              Expanded(
-                child: Row(
-                  children: [
-                    Container(
-                      width: 4,
-                      height: 22,
-                      decoration: BoxDecoration(
-                        gradient: AppColors.primaryGradient,
-                        borderRadius: BorderRadius.circular(2),
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    Flexible(child: Text(widget.title,
-                        style: theme.textTheme.titleLarge)),
-                  ],
-                ),
-              ),
-          AnimatedButton.text(
-            text: t.common.see_all,
+          Expanded(
+            child: Text(widget.title,
+                style: theme.textTheme.titleLarge
+                    ?.copyWith(fontWeight: FontWeight.w800)),
+          ),
+          TextButton(
             onPressed: () {
               final encoded = Uri.encodeComponent(widget.endpoint);
               final isMovies = context.read<ContentTypeCubit>().state == ContentType.movies;
@@ -157,8 +142,8 @@ class _CategoryRowState extends State<CategoryRow> {
                 context.push('/see-all-shows/$encoded', extra: widget.title);
               }
             },
-            foregroundColor: theme.primaryColor,
-            icon: Icons.arrow_forward_ios_rounded,
+            style: TextButton.styleFrom(foregroundColor: theme.hintColor),
+            child: Text(t.common.see_all),
           ),
         ],
       ),

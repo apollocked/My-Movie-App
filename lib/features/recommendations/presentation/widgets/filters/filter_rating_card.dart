@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:my_movie/core/localization/translations.dart';
-import 'package:my_movie/core/theme/app_colors.dart';
 import 'package:my_movie/features/recommendations/presentation/widgets/filters/filter_card.dart';
 import 'package:my_movie/features/recommendations/presentation/widgets/filters/filter_section_header.dart';
 
@@ -19,7 +18,6 @@ class FilterRatingCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
 
     return FilterCard(
       children: [
@@ -40,8 +38,8 @@ class FilterRatingCard extends StatelessWidget {
             min: 0,
             max: 10,
             divisions: 10,
-            activeColor: AppColors.ratingGold,
-            inactiveColor: isDark ? AppColors.darkBorder : AppColors.lightBorder,
+            activeColor: theme.colorScheme.primary,
+            inactiveColor: theme.colorScheme.outline,
             labels: RangeLabels(
               minRating.toStringAsFixed(0),
               maxRating.toStringAsFixed(0),
@@ -56,18 +54,14 @@ class FilterRatingCard extends StatelessWidget {
             children: [
               Text('0',
                   style: theme.textTheme.labelSmall?.copyWith(
-                      color: isDark
-                          ? AppColors.textTertiaryDark
-                          : AppColors.textTertiaryLight)),
+                      color: theme.hintColor)),
               Text('${minRating.toStringAsFixed(0)} - ${maxRating.toStringAsFixed(0)}',
                   style: theme.textTheme.labelSmall?.copyWith(
                       fontWeight: FontWeight.w600,
                       color: theme.colorScheme.primary)),
               Text('10',
                   style: theme.textTheme.labelSmall?.copyWith(
-                      color: isDark
-                          ? AppColors.textTertiaryDark
-                          : AppColors.textTertiaryLight)),
+                      color: theme.hintColor)),
             ],
           ),
         ),

@@ -8,12 +8,10 @@ class WhatToWatchDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
 
     return Dialog(
-      backgroundColor:
-          isDark ? const Color(0xFF1A1A2E) : const Color(0xFFF8F9FA),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
+      backgroundColor: theme.colorScheme.surface,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       child: Padding(
         padding: const EdgeInsets.fromLTRB(28, 32, 28, 24),
         child: Column(
@@ -75,13 +73,12 @@ class _StepIndicator extends StatelessWidget {
           height: 28,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            gradient: LinearGradient(
-                colors: [theme.primaryColor, theme.colorScheme.secondary]),
+            color: theme.colorScheme.primary,
           ),
           child: Center(
             child: Text(number,
                 style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                    color: Colors.white, fontWeight: FontWeight.w800)),
+                    color: theme.colorScheme.onPrimary, fontWeight: FontWeight.w800)),
           ),
         ),
         const SizedBox(width: 14),

@@ -37,11 +37,14 @@ class ShowHomeCategoriesSection extends StatelessWidget {
       '/discover/tv?with_genres=16',
       '/discover/tv?with_genres=10764',
     ];
-    return Column(
-      children: List.generate(
-          titles.length,
-          (i) => CategoryRow(
-              apiClient: apiClient, title: titles[i], endpoint: endpoints[i])),
+    // Sliver: rows build (and fetch) only when scrolled near the screen.
+    return SliverList.builder(
+      itemCount: titles.length,
+      itemBuilder: (_, i) => CategoryRow(
+          key: ValueKey(endpoints[i]),
+          apiClient: apiClient,
+          title: titles[i],
+          endpoint: endpoints[i]),
     );
   }
 }

@@ -1,7 +1,6 @@
 // ignore_for_file: curly_braces_in_flow_control_structures
 
 import 'package:flutter/material.dart';
-import 'package:my_movie/core/theme/app_colors.dart';
 import 'package:my_movie/core/localization/translations.dart';
 
 class SearchFilterChips extends StatelessWidget {
@@ -13,8 +12,6 @@ class SearchFilterChips extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
     return SizedBox(
       height: 40,
       child: ListView(
@@ -33,25 +30,9 @@ class SearchFilterChips extends StatelessWidget {
           return Padding(
             padding: const EdgeInsetsDirectional.only(end: 8),
             child: FilterChip(
-              label: Text(label,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: isSelected
-                        ? theme.primaryColor
-                        : theme.textTheme.bodySmall?.color,
-                  )),
+              label: Text(label),
               selected: isSelected,
-              selectedColor: AppColors.primaryRed.withValues(alpha: 0.15),
-              checkmarkColor: theme.primaryColor,
-              backgroundColor: Colors.transparent,
-              side: BorderSide(
-                  color: isSelected
-                      ? AppColors.primaryRed.withValues(alpha: 0.5)
-                      : (isDark
-                          ? AppColors.darkBorder
-                          : AppColors.lightBorder)),
-              labelStyle: TextStyle(
-                  color: isSelected ? theme.primaryColor : theme.hintColor,
-                  fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500),
+              showCheckmark: false,
               onSelected: (_) => onFilterChanged(filter),
             ),
           );

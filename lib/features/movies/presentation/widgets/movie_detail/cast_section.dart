@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:go_router/go_router.dart';
 import 'package:my_movie/common/widgets/press_scale.dart';
 import 'package:my_movie/core/localization/translations.dart';
-import 'package:my_movie/core/theme/app_colors.dart';
 import 'package:my_movie/core/utils/responsive.dart';
 
 class CastSection extends StatelessWidget {
@@ -15,15 +15,16 @@ class CastSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    if (cast.isEmpty && crew.isEmpty) return const SizedBox.shrink();
+    final directors = crew.where((c) => c['job'] == 'Director').toList();
+    if (cast.isEmpty && directors.isEmpty) return const SizedBox.shrink();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (crew.isNotEmpty) ...[
+        if (directors.isNotEmpty) ...[
           _buildSectionHeader(theme, t.movie_detail.director),
           const SizedBox(height: 12),
-          ...crew.where((c) => c['job'] == 'Director').map((d) {
+          ...directors.map((d) {
             final name = d['name'] as String? ?? '';
             final personId = (d['id'] as num?)?.toInt() ?? 0;
             final profilePath = d['profile_path'] as String? ?? '';
@@ -36,10 +37,8 @@ class CastSection extends StatelessWidget {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                 decoration: BoxDecoration(
-                  color: theme.cardColor,
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(
-                      color: theme.dividerColor.withValues(alpha: 0.5)),
+                  color: theme.colorScheme.surfaceContainer,
+                  borderRadius: BorderRadius.circular(14),
                 ),
                 child: Row(
                   children: [
@@ -48,7 +47,7 @@ class CastSection extends StatelessWidget {
                       backgroundColor:
                           theme.disabledColor.withValues(alpha: 0.2),
                       backgroundImage: profilePath.isNotEmpty
-                          ? NetworkImage(
+                          ? CachedNetworkImageProvider(
                               'https://image.tmdb.org/t/p/w185$profilePath')
                           : null,
                       child: profilePath.isEmpty
@@ -75,8 +74,9 @@ class CastSection extends StatelessWidget {
           _buildSectionHeader(theme, t.movie_detail.cast),
           const SizedBox(height: 14),
           SizedBox(
-            height: AppSizing.hp(context, 20).clamp(140, 220),
+            height: 144,
             child: ListView.builder(
+              clipBehavior: Clip.none,
               scrollDirection: Axis.horizontal,
               physics: const BouncingScrollPhysics(),
               itemCount: cast.length > 10 ? 10 : cast.length,
@@ -93,29 +93,20 @@ class CastSection extends StatelessWidget {
                       extra: {'name': name, 'profilePath': profilePath}),
                   child: Container(
                     width: AppSizing.wp(context, 22).clamp(80, 130),
-                    margin: const EdgeInsets.only(right: 14),
+                    margin: const EdgeInsetsDirectional.only(end: 10),
                     child: Column(
                       children: [
-                        Container(
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            border: Border.all(
-                                color:
-                                    AppColors.darkBorder.withValues(alpha: 0.3),
-                                width: 2),
-                          ),
-                          child: CircleAvatar(
-                            radius: 34,
-                            backgroundColor: theme.cardColor,
-                            backgroundImage: profilePath.isNotEmpty
-                                ? NetworkImage(
-                                    'https://image.tmdb.org/t/p/w185$profilePath')
-                                : null,
-                            child: profilePath.isEmpty
-                                ? Icon(Icons.person_rounded,
-                                    size: 28, color: theme.hintColor)
-                                : null,
-                          ),
+                        CircleAvatar(
+                          radius: 36,
+                          backgroundColor: theme.colorScheme.surfaceContainer,
+                          backgroundImage: profilePath.isNotEmpty
+                              ? CachedNetworkImageProvider(
+                                  'https://image.tmdb.org/t/p/w185$profilePath')
+                              : null,
+                          child: profilePath.isEmpty
+                              ? Icon(Icons.person_rounded,
+                                  size: 28, color: theme.hintColor)
+                              : null,
                         ),
                         const SizedBox(height: 6),
                         Text(name,
@@ -152,15 +143,6 @@ class CastSection extends StatelessWidget {
   Widget _buildSectionHeader(ThemeData theme, String title) {
     return Row(
       children: [
-        Container(
-          width: 4,
-          height: 18,
-          decoration: BoxDecoration(
-            gradient: AppColors.primaryGradient,
-            borderRadius: BorderRadius.circular(2),
-          ),
-        ),
-        const SizedBox(width: 10),
         Flexible(
             child: Text(title,
                 style: theme.textTheme.titleMedium

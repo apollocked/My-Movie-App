@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
-import 'package:my_movie/core/theme/app_colors.dart';
 
 class MovieShimmerList extends StatelessWidget {
   final double cardHeight;
@@ -9,11 +8,8 @@ class MovieShimmerList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-    final baseColor = isDark
-        ? theme.colorScheme.surfaceContainer
-        : AppColors.lightSurfaceVariant;
-    final highlightColor = isDark ? theme.cardColor : AppColors.lightSurface;
+    final baseColor = theme.colorScheme.surfaceContainer;
+    final highlightColor = theme.colorScheme.surfaceContainerHigh;
 
     return SizedBox(
       height: cardHeight,
@@ -37,7 +33,7 @@ class MovieShimmerList extends StatelessWidget {
                     child: Container(
                       decoration: BoxDecoration(
                         color: baseColor,
-                        borderRadius: BorderRadius.circular(20),
+                        borderRadius: BorderRadius.circular(14),
                       ),
                     ),
                   ),

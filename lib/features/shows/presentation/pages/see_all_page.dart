@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:my_movie/common/widgets/press_scale.dart';
 import 'package:my_movie/core/network/api_client.dart';
-import 'package:my_movie/core/theme/app_colors.dart';
 import 'package:my_movie/core/utils/responsive.dart';
 import 'package:my_movie/features/movies/domain/entities/movie.dart';
 import 'package:my_movie/features/movies/presentation/widgets/movie_poster_card.dart';
@@ -114,19 +113,7 @@ class _ShowSeeAllPageState extends State<ShowSeeAllPage> {
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
       appBar: AppBar(
-        title: Row(
-          children: [
-            Container(
-              width: 6, height: 24,
-              decoration: BoxDecoration(
-                gradient: AppColors.primaryGradient,
-                borderRadius: BorderRadius.circular(3),
-              ),
-            ),
-            const SizedBox(width: 12),
-            Text(widget.title, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
-          ],
-        ),
+        title: Text(widget.title),
       ),
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
@@ -135,10 +122,10 @@ class _ShowSeeAllPageState extends State<ShowSeeAllPage> {
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
               gridDelegate:
                   SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: AppSizing.gridColumns(context, mobile: 2, tablet: 3, desktop: 4).toInt(),
-                childAspectRatio: 0.65,
-                crossAxisSpacing: 16,
-                mainAxisSpacing: 16,
+                crossAxisCount: AppSizing.gridColumns(context, mobile: 3, tablet: 4, desktop: 6).toInt(),
+                childAspectRatio: 0.67,
+                crossAxisSpacing: 10,
+                mainAxisSpacing: 10,
               ),
               itemCount: _shows.length + (_isLoadingMore ? 1 : 0),
               itemBuilder: (context, index) {
@@ -156,8 +143,8 @@ class _ShowSeeAllPageState extends State<ShowSeeAllPage> {
                     key: ValueKey('show_${show.id}'),
                     onTap: () =>
                         context.push('/show/${show.id}', extra: show),
-                    borderRadius: BorderRadius.circular(20),
-                    child: MoviePosterCard(movie: show),
+                    borderRadius: BorderRadius.circular(14),
+                    child: MoviePosterCard(movie: show, fillWidth: true),
                   ),
                 );
               },

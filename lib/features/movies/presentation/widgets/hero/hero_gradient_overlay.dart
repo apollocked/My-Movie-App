@@ -5,18 +5,20 @@ class HeroGradientOverlay extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: const BoxDecoration(
+    // Top scrim keeps the overlay header legible; bottom keeps the title legible.
+    return const DecoratedBox(
+      decoration: BoxDecoration(
         gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
+              Color(0x99000000),
               Colors.transparent,
               Colors.transparent,
               Color(0xB007090F),
               Color(0xFF07090F),
             ],
-            stops: [0.0, 0.3, 0.75, 1.0]),
+            stops: [0.0, 0.22, 0.4, 0.75, 1.0]),
       ),
     );
   }

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:my_movie/core/theme/app_colors.dart';
 import 'package:my_movie/core/utils/responsive.dart';
 
 class EpisodeHero extends StatelessWidget {
@@ -11,7 +10,6 @@ class EpisodeHero extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
 
     return SliverAppBar(
       expandedHeight: AppSizing.hp(context, 28).clamp(200, 350),
@@ -26,23 +24,17 @@ class EpisodeHero extends StatelessWidget {
                 imageUrl: 'https://image.tmdb.org/t/p/w780$stillPath',
                 fit: BoxFit.cover,
                 placeholder: (_, __) => Container(
-                  color: isDark
-                      ? AppColors.darkSurfaceVariant
-                      : AppColors.lightSurfaceVariant,
+                  color: theme.colorScheme.surfaceContainer,
                 ),
                 errorWidget: (_, __, ___) => Container(
-                  color: isDark
-                      ? AppColors.darkSurfaceVariant
-                      : AppColors.lightSurfaceVariant,
+                  color: theme.colorScheme.surfaceContainer,
                   child: Icon(Icons.tv_rounded,
                       size: 48, color: theme.hintColor),
                 ),
               )
             else
               Container(
-                color: isDark
-                    ? AppColors.darkSurfaceVariant
-                    : AppColors.lightSurfaceVariant,
+                color: theme.colorScheme.surfaceContainer,
                 child: Icon(Icons.tv_rounded,
                     size: 64, color: theme.hintColor),
               ),
@@ -54,10 +46,8 @@ class EpisodeHero extends StatelessWidget {
                     end: Alignment.bottomCenter,
                     colors: [
                       Colors.transparent,
-                      isDark
-                          ? const Color(0xB007090F)
-                          : Colors.white.withValues(alpha: 0.95),
-                      isDark ? const Color(0xFF07090F) : Colors.white,
+                      theme.scaffoldBackgroundColor.withValues(alpha: 0.7),
+                      theme.scaffoldBackgroundColor,
                     ],
                     stops: const [0.0, 0.5, 1.0],
                   ),

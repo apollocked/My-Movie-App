@@ -22,6 +22,7 @@ import 'package:my_movie/features/auth/presentation/blocs/auth_event.dart';
 import 'package:my_movie/features/recommendations/presentation/blocs/recommendation_bloc.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:my_movie/common/widgets/offline_wrapper.dart';
+import 'package:my_movie/core/utils/update_checker.dart';
 import 'package:my_movie/features/shows/presentation/blocs/show_bloc/show_bloc.dart';
 import 'package:my_movie/features/shows/presentation/blocs/search_bloc/search_bloc.dart'
     as show_search;
@@ -29,11 +30,12 @@ import 'package:my_movie/features/shows/presentation/cubit/content_type_cubit.da
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await dotenv.load(fileName: ".env");
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
-  await configureDependencies();
+  // Independent of each other: run in parallel (API/Firebase users are lazy singletons).
+  await Future.wait([
+    dotenv.load(fileName: ".env"),
+    Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform),
+    configureDependencies(),
+  ]);
   FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
   runApp(const MyApp());
 }
@@ -87,6 +89,8 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
         _localeRefreshNotifier.notify();
       }
     });
+    WidgetsBinding.instance
+        .addPostFrameCallback((_) => checkForUpdate(_rootNavigatorKey));
   }
 
   @override
@@ -129,7 +133,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
               onPressed: () => Navigator.of(ctx).pop(false),
               child: Text(loc?.common_cancel ?? 'Cancel'),
             ),
-            TextButton(
+            FilledButton(
               onPressed: () => Navigator.of(ctx).pop(true),
               child: Text(loc?.common_exit_app ?? 'Exit'),
             ),

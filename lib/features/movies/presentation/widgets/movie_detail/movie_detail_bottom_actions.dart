@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:my_movie/common/widgets/animated_button.dart';
 import 'package:my_movie/core/di/injection.dart';
 import 'package:my_movie/features/movies/data/services/collection_service.dart';
 import 'package:my_movie/core/localization/translations.dart';
-import 'package:my_movie/core/theme/app_colors.dart';
 import 'package:my_movie/features/movies/domain/entities/movie.dart';
 import 'package:my_movie/features/shows/presentation/cubit/content_type_cubit.dart';
 import 'package:my_movie/features/shows/presentation/blocs/show_bloc/show_bloc.dart';
 import 'package:my_movie/features/shows/presentation/blocs/show_bloc/show_event.dart';
 import '../../blocs/movie_bloc/movie_bloc.dart';
 import '../../blocs/movie_bloc/movie_event.dart';
+import 'detail_action.dart';
+import 'favorite_button.dart';
 import 'rating_dialog.dart';
 import 'auth_prompt_sheet.dart';
 import 'package:my_movie/features/auth/presentation/blocs/auth_bloc.dart';
@@ -58,8 +58,6 @@ class _MovieDetailBottomActionsState extends State<MovieDetailBottomActions> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
     return Row(
       children: [
         Expanded(
@@ -68,26 +66,23 @@ class _MovieDetailBottomActionsState extends State<MovieDetailBottomActions> {
             initialData: false,
             builder: (context, snapshot) {
               final isAdded = snapshot.data ?? false;
-              return AnimatedButton(
-                text: isAdded
+              return DetailAction(
+                label: isAdded
                     ? t.movie_detail.saved
                     : t.movie_detail.watch_later,
-                onPressed: () => _execAction(
+                onTap: () => _execAction(
                   context,
                   t.movie_detail.actions.add_watch_later,
                   () {
                     _toggleWatchLater(context, widget.movie);
                   },
                 ),
-                icon: isAdded ? Icons.check_circle : Icons.add_circle_outline,
-                backgroundColor:
-                    isAdded ? AppColors.watchLaterGreen : theme.primaryColor,
-                foregroundColor: Colors.white,
+                icon: isAdded ? Icons.bookmark_rounded : Icons.bookmark_add_outlined,
               );
             },
           ),
         ),
-        const SizedBox(width: 16),
+        Expanded(child: FavoriteButton(movie: widget.movie)),
         Expanded(
           child: StreamBuilder<Map<String, dynamic>?>(
             stream: _ratingStream,
@@ -98,20 +93,18 @@ class _MovieDetailBottomActionsState extends State<MovieDetailBottomActions> {
               final rating = hasRated
                   ? (data['rating'] as num?)?.toDouble()
                   : null;
-              return AnimatedButton(
-                text: hasRated && rating != null
+              return DetailAction(
+                label: hasRated && rating != null
                     ? '${rating.toInt()}/10'
                     : t.movie_detail.rate_movie,
-                onPressed: () => _execAction(
+                onTap: () => _execAction(
                   context,
                   t.movie_detail.actions.rate_movies,
                   () {
                     RatingDialog.show(context, widget.movie);
                   },
                 ),
-                icon: hasRated ? Icons.star : Icons.star_border,
-                foregroundColor: Colors.amber,
-                borderColor: theme.dividerColor,
+                icon: hasRated ? Icons.star_rounded : Icons.star_border_rounded,
               );
             },
           ),

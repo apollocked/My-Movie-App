@@ -11,73 +11,66 @@ class MovieSwipeCard extends StatefulWidget {
   final String? fullOverview;
   final VoidCallback? onSwipeLeft;
   final VoidCallback? onSwipeRight;
+  final VoidCallback? onTap;
 
-  const MovieSwipeCard({super.key, required this.movie, this.fullOverview, this.onSwipeLeft, this.onSwipeRight});
+  const MovieSwipeCard({super.key, required this.movie, this.fullOverview, this.onSwipeLeft, this.onSwipeRight, this.onTap});
 
   @override
   State<MovieSwipeCard> createState() => _MovieSwipeCardState();
 }
 
 class _MovieSwipeCardState extends State<MovieSwipeCard> with SingleTickerProviderStateMixin {
-  Offset _drag = Offset.zero;
-  bool _isDragging = false;
-  late AnimationController _snapCtrl;
+  Offset _drag = Offset.zero, _from = Offset.zero, _to = Offset.zero;
+  VoidCallback? _onArrive;
+  late final AnimationController _snapCtrl;
 
   static const _threshold = 120.0;
 
   @override
   void initState() {
     super.initState();
-    _snapCtrl = AnimationController(vsync: this, duration: const Duration(milliseconds: 250));
+    _snapCtrl = AnimationController(vsync: this, duration: const Duration(milliseconds: 220))
+      ..addListener(() => setState(() =>
+          _drag = Offset.lerp(_from, _to, Curves.easeOut.transform(_snapCtrl.value))!))
+      ..addStatusListener((s) {
+        if (s != AnimationStatus.completed) return;
+        final done = _onArrive;
+        _onArrive = null;
+        done?.call();
+      });
+  }
+
+  void _animateTo(Offset target, [VoidCallback? onArrive]) {
+    _from = _drag;
+    _to = target;
+    _onArrive = onArrive;
+    _snapCtrl.forward(from: 0);
   }
 
   void _onPanUpdate(DragUpdateDetails d) {
     if (_snapCtrl.isAnimating) return;
-    setState(() { _drag += d.delta; _isDragging = true; });
+    setState(() => _drag += d.delta);
   }
 
   void _onPanEnd(DragEndDetails _) {
-    if (_drag.dx > _threshold) { widget.onSwipeRight?.call(); _reset(); return; }
-    if (_drag.dx < -_threshold) { widget.onSwipeLeft?.call(); _reset(); return; }
-    _animateBack();
-  }
-
-  void _animateBack() {
-    final begin = _drag;
-    void listener() {
-      if (mounted) setState(() => _drag = Offset.lerp(begin, Offset.zero, _snapCtrl.value)!);
-    }
-    _snapCtrl.addListener(listener);
-    _snapCtrl.forward(from: 0);
-    _snapCtrl.addStatusListener(_onAnimComplete);
-    _animListener = listener;
-  }
-
-  VoidCallback? _animListener;
-
-  void _onAnimComplete(AnimationStatus s) {
-    if (s == AnimationStatus.completed && _animListener != null) {
-      _snapCtrl.removeListener(_animListener!);
-      _animListener = null;
-      if (mounted) setState(() { _drag = Offset.zero; _isDragging = false; });
-    }
+    if (_snapCtrl.isAnimating) return;
+    if (_drag.dx.abs() <= _threshold) return _animateTo(Offset.zero);
+    final right = _drag.dx > 0;
+    final width = MediaQuery.sizeOf(context).width;
+    // Fly off first; the parent then swaps in the next title.
+    _animateTo(Offset(right ? width * 1.3 : -width * 1.3, _drag.dy), () {
+      right ? widget.onSwipeRight?.call() : widget.onSwipeLeft?.call();
+    });
   }
 
   @override
   void dispose() {
-    if (_animListener != null) {
-      _snapCtrl.removeListener(_animListener!);
-      _animListener = null;
-    }
     _snapCtrl.dispose();
     super.dispose();
   }
 
-  void _reset() {
-    setState(() { _drag = Offset.zero; _isDragging = false; });
-  }
-
-  double get _rotation => _isDragging ? _drag.dx / 500 : 0;
+  bool get _isDragging => _drag != Offset.zero;
+  double get _rotation => _isDragging ? _drag.dx / 900 : 0;
   double get _dragRatio => _isDragging ? (_drag.dx / _threshold).clamp(-1.0, 1.0) : 0.0;
 
   Color get _borderColor {
@@ -93,14 +86,12 @@ class _MovieSwipeCardState extends State<MovieSwipeCard> with SingleTickerProvid
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
+      onTap: widget.onTap,
       onPanUpdate: _onPanUpdate,
       onPanEnd: _onPanEnd,
       child: Transform.translate(
-        offset: _isDragging ? _drag : Offset.zero,
-        child: Opacity(
-          opacity: _isDragging ? 1.0 - (_dragRatio.abs() * 0.25) : 1.0,
-          child: Transform.rotate(angle: _rotation, child: _card()),
-        ),
+        offset: _drag,
+        child: Transform.rotate(angle: _rotation, child: _card()),
       ),
     );
   }
@@ -108,25 +99,25 @@ class _MovieSwipeCardState extends State<MovieSwipeCard> with SingleTickerProvid
   Widget _card() {
     return Container(
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(28),
         border: Border.all(color: _borderColor, width: _borderWidth),
-        boxShadow: [
-          BoxShadow(color: _borderColor.withValues(alpha: _borderWidth / 6), blurRadius: 24, spreadRadius: 2),
-          BoxShadow(color: Colors.black.withValues(alpha: 0.15), blurRadius: 20, offset: const Offset(0, 8)),
-        ],
       ),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(26),
         child: Stack(
           children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Expanded(flex: 2, child: MovieNetworkImage(
-                  backdropUrl: widget.movie.fullBackdropUrl, posterUrl: widget.movie.fullPosterUrl, title: widget.movie.title,
-                )),
-                Expanded(flex: 3, child: SwipeCardInfoPanel(movie: widget.movie, fullOverview: widget.fullOverview)),
-              ],
+            Positioned.fill(
+              child: MovieNetworkImage(
+                backdropUrl: widget.movie.fullBackdropUrl,
+                posterUrl: widget.movie.fullPosterUrl,
+                title: widget.movie.title,
+              ),
+            ),
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 0,
+              child: SwipeCardInfoPanel(movie: widget.movie, fullOverview: widget.fullOverview),
             ),
             if (_isDragging && _dragRatio.abs() > 0.3) ...[
               Positioned.fill(

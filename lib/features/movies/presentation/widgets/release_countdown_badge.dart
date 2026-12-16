@@ -32,10 +32,8 @@ class ReleaseCountdownBadge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
-        color: AppColors.darkElevated.withValues(alpha: 0.85),
+        color: Colors.black.withValues(alpha: 0.6),
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(
-            color: AppColors.ratingGold.withValues(alpha: 0.35), width: 1),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -46,8 +44,8 @@ class ReleaseCountdownBadge extends StatelessWidget {
           Text(
             '${t.home.upcoming} · ${days == 0 ? t.movie_detail.release_today : days == 1 ? t.movie_detail.release_1_day : '$days ${t.movie_detail.release_days}'}',
             style: Theme.of(context).textTheme.labelSmall?.copyWith(
-              color: AppColors.ratingGold,
-              fontWeight: FontWeight.w800,
+              color: Colors.white,
+              fontWeight: FontWeight.w700,
               letterSpacing: 0.3,
             ),
           ),

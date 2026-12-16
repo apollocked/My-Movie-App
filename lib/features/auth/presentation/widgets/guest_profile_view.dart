@@ -17,11 +17,11 @@ class GuestProfileView extends StatelessWidget {
         padding: EdgeInsets.only(left: 24, right: 24, bottom: bottom + 120),
         child: Column(
           children: [
-            const SizedBox(height: 40),
+            const SizedBox(height: 24),
             _buildHeader(theme),
-            const SizedBox(height: 48),
+            const SizedBox(height: 32),
             _buildFeaturesList(theme),
-            const SizedBox(height: 48),
+            const SizedBox(height: 32),
             _buildAuthButtons(context, theme),
           ],
         ),
@@ -33,19 +33,19 @@ class GuestProfileView extends StatelessWidget {
     return Column(
       children: [
         Container(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: theme.primaryColor.withValues(alpha: 0.1),
+            color: theme.colorScheme.surfaceContainer,
           ),
           child: Icon(Icons.account_circle_outlined,
-              size: 80, color: theme.primaryColor),
+              size: 48, color: theme.colorScheme.onSurface),
         ),
         const SizedBox(height: 24),
         Text(
           t.auth.join_community,
           style: theme.textTheme.headlineSmall
-              ?.copyWith(fontWeight: FontWeight.bold),
+              ?.copyWith(fontWeight: FontWeight.w800),
         ),
         const SizedBox(height: 12),
         Text(
@@ -66,19 +66,19 @@ class GuestProfileView extends StatelessWidget {
           title: t.guest_features.favorites.title,
           description: t.guest_features.favorites.desc,
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 16),
         FeatureItem(
           icon: Icons.star_rounded,
           title: t.guest_features.rate.title,
           description: t.guest_features.rate.desc,
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 16),
         FeatureItem(
           icon: Icons.bookmark_rounded,
           title: t.guest_features.watch_later.title,
           description: t.guest_features.watch_later.desc,
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 16),
         FeatureItem(
           icon: Icons.cloud_sync_rounded,
           title: t.guest_features.sync.title,
@@ -100,8 +100,7 @@ class GuestProfileView extends StatelessWidget {
         AnimatedButton(
           text: t.auth.create_account,
           onPressed: () => context.go('/signup'),
-          foregroundColor: theme.primaryColor,
-          borderColor: theme.primaryColor.withValues(alpha: 0.5),
+          borderColor: theme.dividerColor,
           height: 56,
         ),
       ],

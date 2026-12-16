@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:my_movie/common/widgets/animated_button.dart';
 import 'package:my_movie/core/localization/translations.dart';
-import 'package:my_movie/core/theme/app_colors.dart';
 
 class AuthPromptSheet extends StatelessWidget {
   final String actionMsg;
@@ -19,7 +18,7 @@ class AuthPromptSheet extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(Icons.lock_person_rounded,
-              size: 64, color: AppColors.warningAmber),
+              size: 64, color: theme.colorScheme.onSurface),
           const SizedBox(height: 16),
           Text(t.movie_detail.prompts.login_required,
               style: theme.textTheme.headlineSmall

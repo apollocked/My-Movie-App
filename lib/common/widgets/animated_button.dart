@@ -3,8 +3,9 @@ import 'package:flutter/material.dart';
 class AnimatedButton extends StatefulWidget {
   final String text;
   final VoidCallback? onPressed;
-  final Color backgroundColor;
-  final Color foregroundColor;
+  // null = theme: ink fill (onSurface) with surface-coloured text.
+  final Color? backgroundColor;
+  final Color? foregroundColor;
   final Color? borderColor;
   final double? width;
   final double height;
@@ -17,8 +18,8 @@ class AnimatedButton extends StatefulWidget {
     super.key,
     required this.text,
     required this.onPressed,
-    this.backgroundColor = const Color(0xFFE53935),
-    this.foregroundColor = Colors.white,
+    this.backgroundColor,
+    this.foregroundColor,
     this.borderColor,
     this.width,
     this.height = 54,
@@ -32,7 +33,7 @@ class AnimatedButton extends StatefulWidget {
     super.key,
     required this.text,
     required this.onPressed,
-    this.foregroundColor = Colors.white,
+    this.foregroundColor,
     this.width,
     this.height = 44,
     this.borderRadius = 16,
@@ -72,12 +73,17 @@ class _AnimatedButtonState extends State<AnimatedButton>
   @override
   Widget build(BuildContext context) {
     final hasBorder = widget.borderColor != null;
+    final scheme = Theme.of(context).colorScheme;
+    final bg = widget.backgroundColor ?? scheme.onSurface;
+    final isFilled = !hasBorder && bg.a > 0;
+    final fg = widget.foregroundColor ??
+        (isFilled ? scheme.surface : scheme.onSurface);
 
     final button = SizedBox(
       width: widget.width,
       height: widget.height,
       child: Material(
-        color: hasBorder ? Colors.transparent : widget.backgroundColor,
+        color: hasBorder ? Colors.transparent : bg,
         borderRadius: BorderRadius.circular(widget.borderRadius),
         child: InkWell(
           borderRadius: BorderRadius.circular(widget.borderRadius),
@@ -100,20 +106,20 @@ class _AnimatedButtonState extends State<AnimatedButton>
                     child: CircularProgressIndicator(
                       strokeWidth: 2,
                       valueColor: AlwaysStoppedAnimation<Color>(
-                          widget.foregroundColor),
+                          fg),
                     ),
                   )
                 : Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       if (widget.icon != null) ...[
-                        Icon(widget.icon, color: widget.foregroundColor, size: 20),
+                        Icon(widget.icon, color: fg, size: 20),
                         const SizedBox(width: 8),
                       ],
                       Text(
                         widget.text,
                         style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                          color: widget.foregroundColor,
+                          color: fg,
                           fontSize: widget.fontSize,
                           fontWeight: FontWeight.bold,
                         ),

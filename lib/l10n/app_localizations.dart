@@ -361,7 +361,7 @@ abstract class AppLocalizations {
   /// No description provided for @settings_title.
   ///
   /// In en, this message translates to:
-  /// **'Setup'**
+  /// **'Settings'**
   String get settings_title;
 
   /// No description provided for @settings_language.
@@ -1549,7 +1549,7 @@ abstract class AppLocalizations {
   /// No description provided for @what_to_watch_dialog_title.
   ///
   /// In en, this message translates to:
-  /// **'Welcome to What to Watch'**
+  /// **'Welcome to Tonight'**
   String get what_to_watch_dialog_title;
 
   /// No description provided for @what_to_watch_dialog_step1_title.
@@ -1561,7 +1561,7 @@ abstract class AppLocalizations {
   /// No description provided for @what_to_watch_dialog_step1_desc.
   ///
   /// In en, this message translates to:
-  /// **'Choose genres, rating range, release year, and sort order to find exactly what you\'re in the mood for.'**
+  /// **'Choose genres, rating range and release year to find exactly what you\'re in the mood for.'**
   String get what_to_watch_dialog_step1_desc;
 
   /// No description provided for @what_to_watch_dialog_step2_title.
@@ -1585,7 +1585,7 @@ abstract class AppLocalizations {
   /// No description provided for @what_to_watch_dialog_step3_desc.
   ///
   /// In en, this message translates to:
-  /// **'All saved movies appear in your profile under Watch Later.'**
+  /// **'All saved movies appear in your Library under Watch Later.'**
   String get what_to_watch_dialog_step3_desc;
 
   /// No description provided for @what_to_watch_dialog_got_it.
@@ -1845,6 +1845,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Are you sure you want to leave?'**
   String get common_exit_confirmation;
+
+  /// No description provided for @cinema_nav_home.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get cinema_nav_home;
+
+  /// No description provided for @cinema_nav_tonight.
+  ///
+  /// In en, this message translates to:
+  /// **'Tonight'**
+  String get cinema_nav_tonight;
+
+  /// No description provided for @cinema_nav_library.
+  ///
+  /// In en, this message translates to:
+  /// **'Library'**
+  String get cinema_nav_library;
+
+  /// No description provided for @cinema_filters.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get cinema_filters;
+
+  /// No description provided for @cinema_show_results.
+  ///
+  /// In en, this message translates to:
+  /// **'Show results'**
+  String get cinema_show_results;
+
+  /// No description provided for @cinema_reset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get cinema_reset;
+
+  /// No description provided for @cinema_undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get cinema_undo;
+
+  /// No description provided for @cinema_anything.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything'**
+  String get cinema_anything;
+
+  /// No description provided for @cinema_details.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get cinema_details;
+
+  /// No description provided for @cinema_trailer.
+  ///
+  /// In en, this message translates to:
+  /// **'Trailer'**
+  String get cinema_trailer;
+
+  /// No description provided for @cinema_add_favorite.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to favorites'**
+  String get cinema_add_favorite;
+
+  /// No description provided for @cinema_remove_favorite.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from favorites'**
+  String get cinema_remove_favorite;
+
+  /// No description provided for @cinema_add_watch_later.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to Watch Later'**
+  String get cinema_add_watch_later;
+
+  /// No description provided for @cinema_remove_watch_later.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from Watch Later'**
+  String get cinema_remove_watch_later;
+
+  /// No description provided for @update_title.
+  ///
+  /// In en, this message translates to:
+  /// **'New update available'**
+  String get update_title;
+
+  /// No description provided for @update_message.
+  ///
+  /// In en, this message translates to:
+  /// **'A new version of the app is available. Update now to get the latest features and fixes.'**
+  String get update_message;
+
+  /// No description provided for @update_now.
+  ///
+  /// In en, this message translates to:
+  /// **'Update'**
+  String get update_now;
+
+  /// No description provided for @update_later.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get update_later;
 }
 
 class _AppLocalizationsDelegate

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:my_movie/core/theme/app_colors.dart';
 
 class ActorInfoRow extends StatelessWidget {
   final IconData icon;
@@ -12,7 +11,7 @@ class ActorInfoRow extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Icon(icon, size: 16, color: AppColors.textTertiaryDark),
+        Icon(icon, size: 16, color: theme.colorScheme.onSurfaceVariant),
         const SizedBox(width: 6),
         Flexible(child: Text(text, style: theme.textTheme.bodySmall)),
       ],

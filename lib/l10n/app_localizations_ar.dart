@@ -762,14 +762,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get not_found_return_home => 'العودة إلى الرئيسية';
 
   @override
-  String get what_to_watch_dialog_title => 'مرحباً بك في ماذا أشاهد';
+  String get what_to_watch_dialog_title => 'مرحباً بك في الليلة';
 
   @override
   String get what_to_watch_dialog_step1_title => 'حدد تفضيلاتك';
 
   @override
   String get what_to_watch_dialog_step1_desc =>
-      'اختر التصنيفات، نطاق التقييم، سنة الإصدار، وترتيب العرض للعثور على ما يناسب مزاجك.';
+      'اختر التصنيفات، نطاق التقييم، وسنة الإصدار للعثور على ما يناسب مزاجك.';
 
   @override
   String get what_to_watch_dialog_step2_title => 'تصفح الأفلام';
@@ -783,7 +783,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get what_to_watch_dialog_step3_desc =>
-      'جميع الأفلام المحفوظة تظهر في ملفك الشخصي تحت المشاهدة لاحقاً.';
+      'جميع الأفلام المحفوظة تظهر في مكتبتك تحت المشاهدة لاحقاً.';
 
   @override
   String get what_to_watch_dialog_got_it => 'حسناً!';
@@ -913,4 +913,59 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get common_exit_confirmation => 'هل أنت متأكد أنك تريد المغادرة؟';
+
+  @override
+  String get cinema_nav_home => 'الرئيسية';
+
+  @override
+  String get cinema_nav_tonight => 'الليلة';
+
+  @override
+  String get cinema_nav_library => 'مكتبتي';
+
+  @override
+  String get cinema_filters => 'الفلاتر';
+
+  @override
+  String get cinema_show_results => 'عرض النتائج';
+
+  @override
+  String get cinema_reset => 'إعادة تعيين';
+
+  @override
+  String get cinema_undo => 'تراجع';
+
+  @override
+  String get cinema_anything => 'أي شيء';
+
+  @override
+  String get cinema_details => 'التفاصيل';
+
+  @override
+  String get cinema_trailer => 'الإعلان';
+
+  @override
+  String get cinema_add_favorite => 'أضف إلى المفضلة';
+
+  @override
+  String get cinema_remove_favorite => 'إزالة من المفضلة';
+
+  @override
+  String get cinema_add_watch_later => 'أضف إلى المشاهدة لاحقاً';
+
+  @override
+  String get cinema_remove_watch_later => 'إزالة من المشاهدة لاحقاً';
+
+  @override
+  String get update_title => 'تحديث جديد متوفر';
+
+  @override
+  String get update_message =>
+      'يتوفر إصدار جديد من التطبيق. حدّث الآن للحصول على أحدث الميزات والإصلاحات.';
+
+  @override
+  String get update_now => 'تحديث';
+
+  @override
+  String get update_later => 'لاحقاً';
 }

@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:my_movie/common/widgets/animated_button.dart';
 import 'package:my_movie/core/network/connectivity_cubit/connectivity_cubit.dart';
-import 'package:my_movie/core/theme/app_colors.dart';
 import 'package:my_movie/core/localization/translations.dart';
 import 'package:my_movie/common/ui/no_internet_tips_card.dart';
 import 'package:my_movie/common/ui/no_internet_retry_section.dart';
@@ -13,7 +12,8 @@ class NoInternetPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
+    final theme = Theme.of(context);
+    final isDarkMode = theme.brightness == Brightness.dark;
 
     return Scaffold(
       body: BlocListener<ConnectivityCubit, ConnectivityState>(
@@ -34,34 +34,30 @@ class NoInternetPage extends StatelessWidget {
                     width: 120,
                     height: 120,
                     decoration: BoxDecoration(
-                      color: AppColors.getOfflineBgColor(isDarkMode),
+                      color: theme.colorScheme.surfaceContainer,
                       shape: BoxShape.circle,
                     ),
                     child: Icon(
                       Icons.wifi_off_rounded,
-                      size: 60,
-                      color: AppColors.errorRed,
+                      size: 56,
+                      color: theme.colorScheme.onSurface,
                     ),
                   ),
                   const SizedBox(height: 32),
                   Text(
                     t.connectivity.title,
                     textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                          fontWeight: FontWeight.bold,
-                          color: isDarkMode
-                              ? AppColors.textPrimaryDark
-                              : AppColors.textPrimaryLight,
+                    style: theme.textTheme.headlineSmall?.copyWith(
+                          fontWeight: FontWeight.w800,
+                          color: theme.colorScheme.onSurface,
                         ),
                   ),
                   const SizedBox(height: 16),
                   Text(
                     t.connectivity.description,
                     textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                          color: isDarkMode
-                              ? AppColors.textSecondaryDark
-                              : AppColors.textSecondaryLight,
+                    style: theme.textTheme.bodyLarge?.copyWith(
+                          color: theme.hintColor,
                           height: 1.5,
                         ),
                   ),
@@ -72,8 +68,7 @@ class NoInternetPage extends StatelessWidget {
                     text: t.connectivity.browse_watch_later,
                     onPressed: () => context.go('/collection/watch_later'),
                     icon: Icons.bookmark_outline_rounded,
-                    foregroundColor: AppColors.infoCyan,
-                    borderColor: AppColors.infoCyan.withValues(alpha: 0.5),
+                    borderColor: theme.dividerColor,
                     borderRadius: 14,
                   ),
                   const SizedBox(height: 16),

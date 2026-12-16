@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
-import 'package:my_movie/core/theme/app_colors.dart';
+import 'package:my_movie/core/utils/responsive.dart';
 
 class HeroShimmer extends StatelessWidget {
   const HeroShimmer({super.key});
@@ -8,17 +8,14 @@ class HeroShimmer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-    final baseColor = isDark
-        ? theme.colorScheme.surfaceContainer
-        : AppColors.lightSurfaceVariant;
-    final highlightColor = isDark ? theme.cardColor : AppColors.lightSurface;
+    final baseColor = theme.colorScheme.surfaceContainer;
+    final highlightColor = theme.colorScheme.surfaceContainerHigh;
 
     return Shimmer.fromColors(
       baseColor: baseColor,
       highlightColor: highlightColor,
       child: Container(
-        height: 500,
+        height: AppSizing.hp(context, 72).clamp(460.0, 680.0),
         width: double.infinity,
         color: baseColor,
         child: Stack(
@@ -46,7 +43,7 @@ class HeroShimmer extends StatelessWidget {
                         height: 40,
                         decoration: BoxDecoration(
                           color: highlightColor,
-                          borderRadius: BorderRadius.circular(20),
+                          borderRadius: BorderRadius.circular(14),
                         ),
                       ),
                       const SizedBox(width: 12),
@@ -55,7 +52,7 @@ class HeroShimmer extends StatelessWidget {
                         height: 40,
                         decoration: BoxDecoration(
                           color: highlightColor,
-                          borderRadius: BorderRadius.circular(20),
+                          borderRadius: BorderRadius.circular(14),
                         ),
                       ),
                     ],

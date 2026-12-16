@@ -61,8 +61,6 @@ class _ForgotPasswordFormState extends State<ForgotPasswordForm> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
     return SingleChildScrollView(
       child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -77,7 +75,6 @@ class _ForgotPasswordFormState extends State<ForgotPasswordForm> {
             labelText: t.auth.email,
             hintText: t.auth.email_hint,
             prefixIcon: const Icon(Icons.email_outlined),
-            border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
           ),
           validator: (value) {
             if (value?.isEmpty ?? true) return t.auth.errors.email_required;
@@ -103,7 +100,6 @@ class _ForgotPasswordFormState extends State<ForgotPasswordForm> {
           child: AnimatedButton.text(
             text: t.auth.back_to_login,
             onPressed: () => context.pop(),
-            foregroundColor: theme.primaryColor,
           ),
         ),
       ],

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:my_movie/core/localization/translations.dart';
 import 'package:my_movie/core/network/api_client.dart';
-import 'package:my_movie/core/theme/app_colors.dart';
 import 'package:my_movie/features/movies/domain/entities/movie.dart';
 import 'package:my_movie/features/shows/data/models/show_model.dart';
 import '../widgets/person/person_profile_header.dart';
@@ -81,19 +80,7 @@ class _DirectorDetailPageState extends State<DirectorDetailPage> {
     if (_isLoading) {
       return Scaffold(
           appBar: AppBar(
-            title: Row(
-              children: [
-                Container(
-                  width: 6, height: 24,
-                  decoration: BoxDecoration(
-                    gradient: AppColors.primaryGradient,
-                    borderRadius: BorderRadius.circular(3),
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Text('...', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
-              ],
-            ),
+            title: Text('...'),
           ),
           body: const Center(child: CircularProgressIndicator()));
     }
@@ -109,19 +96,7 @@ class _DirectorDetailPageState extends State<DirectorDetailPage> {
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
       appBar: AppBar(
-        title: Row(
-          children: [
-            Container(
-              width: 6, height: 24,
-              decoration: BoxDecoration(
-                gradient: AppColors.primaryGradient,
-                borderRadius: BorderRadius.circular(3),
-              ),
-            ),
-            const SizedBox(width: 12),
-            Text(name, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
-          ],
-        ),
+        title: Text(name),
       ),
       body: RefreshIndicator(
         onRefresh: _fetchData,

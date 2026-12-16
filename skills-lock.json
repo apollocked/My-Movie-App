@@ -1,0 +1,40 @@
+{
+  "skills": {
+    "flutter-expert": {
+      "commit": "06f89ecb6b66044e720cc2d8c082546ee1c1e038",
+      "computedHash": "57f7388fe88cfa626a61b5aaf6bec4dcd1815cacb360080d65cbebd045dfb348",
+      "skillPath": "plugin/skills/flutter-expert/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "frontend-design": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "mobile-android-design": {
+      "commit": "ec7a90c03fcb6a453bf79e14de611b23d04c1c53",
+      "computedHash": "55efd53301a7dedb208b426587aa66672e3450449c59f4729340f5fa1b96f7ff",
+      "skillPath": "plugins/ui-design/skills/mobile-android-design/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "mobile-app-ui-design": {
+      "commit": "0ad61f025fc647417d4b8fb0ca786cb493c5156a",
+      "computedHash": "a7f5257845f24d24195d41dd2be378dc30843e5a50536ad0e96ebd2c65021341",
+      "skillPath": "SKILL.md",
+      "source": "ceorkm/mobile-app-ui-design",
+      "sourceType": "github"
+    },
+    "mobile-ios-design": {
+      "commit": "ec7a90c03fcb6a453bf79e14de611b23d04c1c53",
+      "computedHash": "5570323b61733522a95d857151be5114391694884c50ede155bdad620e018f20",
+      "skillPath": "plugins/ui-design/skills/mobile-ios-design/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

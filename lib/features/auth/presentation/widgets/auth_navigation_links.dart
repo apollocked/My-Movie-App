@@ -53,7 +53,6 @@ class AuthNavigationLinks extends StatelessWidget {
               context.read<AuthBloc>().add(const ContinueAsGuestRequested());
               Future.microtask(() => context.go('/'));
             },
-            foregroundColor: theme.primaryColor,
             borderColor: theme.dividerColor,
             icon: Icons.arrow_back,
           ),

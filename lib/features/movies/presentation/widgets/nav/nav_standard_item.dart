@@ -48,7 +48,7 @@ class NavStandardItem extends StatelessWidget {
                       height: isSelected ? 36 : 0,
                       decoration: BoxDecoration(
                         color: activeColor.withValues(
-                            alpha: isSelected ? 0.2 : 0.0),
+                            alpha: isSelected ? 0.12 : 0.0),
                         borderRadius: BorderRadius.circular(18),
                       ),
                     ),
@@ -73,7 +73,7 @@ class NavStandardItem extends StatelessWidget {
                   style: (Theme.of(context).textTheme.labelSmall ??
                           const TextStyle())
                       .copyWith(
-                    fontSize: isSelected ? 16 : 14,
+                    fontSize: 12,
                     fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
                     color: isSelected ? activeColor : inactiveColor,
                     letterSpacing: 0.1,

@@ -25,6 +25,10 @@ class SwipeMovieRight extends RecommendationEvent {
   const SwipeMovieRight(this.movieId);
 }
 
+class UndoSwipe extends RecommendationEvent {
+  const UndoSwipe();
+}
+
 class ResetRecommendations extends RecommendationEvent {
   const ResetRecommendations();
 }

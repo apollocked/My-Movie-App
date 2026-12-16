@@ -1,0 +1,135 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:my_movie/core/localization/translations.dart';
+import 'package:my_movie/core/utils/responsive.dart';
+import 'package:my_movie/features/movies/presentation/widgets/home/content_toggle.dart';
+import 'package:my_movie/features/movies/presentation/widgets/search/category_data.dart';
+import 'package:my_movie/features/shows/presentation/cubit/content_type_cubit.dart';
+
+/// Every category, right on the Explore page.
+class CategoryBrowser extends StatelessWidget {
+  const CategoryBrowser({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isMovies = context.watch<ContentTypeCubit>().state == ContentType.movies;
+
+    final movieCats = [
+      CategoryData(t.home.top_rated, '/movie/top_rated',
+          Icons.trending_up_rounded),
+      CategoryData(t.home.now_playing, '/movie/now_playing',
+          Icons.play_circle_outline_rounded),
+      CategoryData(t.home.popular, '/movie/popular', Icons.whatshot_rounded),
+      CategoryData(t.home.upcoming, '/movie/upcoming',
+          Icons.calendar_month_rounded),
+      CategoryData(t.home.action, '/discover/movie?with_genres=28',
+          Icons.flash_on_rounded),
+      CategoryData(t.home.sci_fi, '/discover/movie?with_genres=878',
+          Icons.rocket_launch_rounded),
+      CategoryData(t.home.horror, '/discover/movie?with_genres=27',
+          Icons.dangerous_rounded),
+      CategoryData(t.home.drama, '/discover/movie?with_genres=18',
+          Icons.theater_comedy_rounded),
+      CategoryData(t.home.comedy, '/discover/movie?with_genres=35',
+          Icons.sentiment_satisfied_rounded),
+      CategoryData(t.home.romance, '/discover/movie?with_genres=10749',
+          Icons.favorite_rounded),
+      CategoryData(t.home.thriller, '/discover/movie?with_genres=53',
+          Icons.visibility_rounded),
+      CategoryData(t.home.animation, '/discover/movie?with_genres=16',
+          Icons.animation_rounded),
+      CategoryData(t.home.mystery, '/discover/movie?with_genres=9648',
+          Icons.search_outlined),
+    ];
+
+    final tvCats = [
+      CategoryData(t.tv.popular, '/tv/popular', Icons.whatshot_rounded),
+      CategoryData(t.tv.top_rated, '/tv/top_rated', Icons.trending_up_rounded),
+      CategoryData(t.tv.airing_today, '/tv/airing_today', Icons.today_rounded),
+      CategoryData(t.tv.on_the_air, '/tv/on_the_air', Icons.live_tv_rounded),
+      CategoryData(t.tv.action, '/discover/tv?with_genres=10759',
+          Icons.flash_on_rounded),
+      CategoryData(t.tv.comedy, '/discover/tv?with_genres=35',
+          Icons.sentiment_satisfied_rounded),
+      CategoryData(t.tv.drama, '/discover/tv?with_genres=18',
+          Icons.theater_comedy_rounded),
+      CategoryData(t.tv.sci_fi_fantasy, '/discover/tv?with_genres=10765',
+          Icons.rocket_launch_rounded),
+    ];
+
+    final items = isMovies ? movieCats : tvCats;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(t.search.browse_all,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.titleLarge
+                        ?.copyWith(fontWeight: FontWeight.w800)),
+              ),
+              const ContentToggle(),
+            ],
+          ),
+          const SizedBox(height: 14),
+          GridView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            padding: EdgeInsets.zero,
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: AppSizing.gridColumns(context).toInt(),
+              mainAxisExtent: 64,
+              crossAxisSpacing: 10,
+              mainAxisSpacing: 10,
+            ),
+            itemCount: items.length,
+            itemBuilder: (_, i) => _CategoryTile(items[i]),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _CategoryTile extends StatelessWidget {
+  final CategoryData category;
+  const _CategoryTile(this.category);
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Material(
+      color: theme.colorScheme.surfaceContainer,
+      borderRadius: BorderRadius.circular(14),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () => context.push(
+            '/see-all/${Uri.encodeComponent(category.endpoint)}',
+            extra: category.title),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14),
+          child: Row(
+            children: [
+              Icon(category.icon, size: 22, color: theme.colorScheme.onSurface),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(category.title,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.labelMedium?.copyWith(
+                        color: theme.colorScheme.onSurface,
+                        fontWeight: FontWeight.w700,
+                        height: 1.25)),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

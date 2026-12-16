@@ -16,7 +16,7 @@ import '../../features/movies/presentation/pages/director_detail_page.dart';
 import '../../features/movies/presentation/pages/see_all_page.dart';
 import '../../features/auth/presentation/pages/forgot_password_page.dart';
 import '../../common/ui/no_internet_page.dart';
-import '../../features/recommendations/presentation/pages/filter_setup_page.dart';
+import '../../features/recommendations/presentation/pages/pick_page.dart';
 import '../../features/shows/presentation/pages/show_detail_page.dart';
 import '../../features/shows/presentation/pages/episode_detail_page.dart';
 import '../../features/shows/presentation/pages/see_all_page.dart' as show_see_all;
@@ -71,7 +71,7 @@ List<RouteBase> getAppRoutes(GlobalKey<NavigatorState> rootNavigatorKey) {
             GoRoute(
               path: '/discover',
               name: 'discover',
-              builder: (context, state) => FilterSetupPage(),
+              builder: (context, state) => const PickPage(),
             ),
           ],
         ),
@@ -84,16 +84,13 @@ List<RouteBase> getAppRoutes(GlobalKey<NavigatorState> rootNavigatorKey) {
             ),
           ],
         ),
-        StatefulShellBranch(
-          routes: [
-            GoRoute(
-              path: '/settings',
-              name: 'settings',
-              builder: (context, state) => SettingsPage(),
-            ),
-          ],
-        ),
       ],
+    ),
+    GoRoute(
+      path: '/settings',
+      name: 'settings',
+      parentNavigatorKey: rootNavigatorKey,
+      builder: (context, state) => SettingsPage(),
     ),
     GoRoute(
       path: '/movie/:id',

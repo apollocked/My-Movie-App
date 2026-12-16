@@ -8,25 +8,15 @@ class PrivacyPolicyCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: theme.cardColor,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: theme.dividerColor.withValues(alpha: 0.5)),
-      ),
-      child: Material(
-        color: Colors.transparent,
-        borderRadius: BorderRadius.circular(20),
+    return Material(
+        color: theme.colorScheme.surfaceContainer,
+        borderRadius: BorderRadius.circular(14),
+        clipBehavior: Clip.antiAlias,
         child: ExpansionTile(
-          leading: Container(
-            padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(
-              color: theme.primaryColor.withValues(alpha: 0.1),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Icon(Icons.privacy_tip_rounded,
-                color: theme.primaryColor, size: 22),
-          ),
+          shape: const Border(),
+          collapsedShape: const Border(),
+          leading: Icon(Icons.privacy_tip_rounded,
+              color: theme.colorScheme.onSurfaceVariant, size: 22),
           title: Text(t.settings.privacy_policy,
               style: theme.textTheme.titleMedium),
           iconColor: theme.hintColor,
@@ -59,7 +49,6 @@ class PrivacyPolicyCard extends StatelessWidget {
             ),
           ],
         ),
-      ),
     );
   }
 

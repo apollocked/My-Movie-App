@@ -20,10 +20,10 @@ class FeatureItem extends StatelessWidget {
         Container(
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-            color: theme.primaryColor.withValues(alpha: 0.1),
-            borderRadius: BorderRadius.circular(12),
+            color: theme.colorScheme.surfaceContainer,
+            borderRadius: BorderRadius.circular(14),
           ),
-          child: Icon(icon, color: theme.primaryColor, size: 24),
+          child: Icon(icon, color: theme.colorScheme.onSurface, size: 24),
         ),
         const SizedBox(width: 20),
         Expanded(
@@ -33,7 +33,7 @@ class FeatureItem extends StatelessWidget {
               Text(
                 title,
                 style: theme.textTheme.titleMedium
-                    ?.copyWith(fontWeight: FontWeight.bold),
+                    ?.copyWith(fontWeight: FontWeight.w700),
               ),
               const SizedBox(height: 4),
               Text(

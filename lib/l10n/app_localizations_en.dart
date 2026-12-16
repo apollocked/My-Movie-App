@@ -139,7 +139,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profile_default_name => 'Movie Lover';
 
   @override
-  String get settings_title => 'Setup';
+  String get settings_title => 'Settings';
 
   @override
   String get settings_language => 'Language';
@@ -762,14 +762,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get not_found_return_home => 'Return to Home';
 
   @override
-  String get what_to_watch_dialog_title => 'Welcome to What to Watch';
+  String get what_to_watch_dialog_title => 'Welcome to Tonight';
 
   @override
   String get what_to_watch_dialog_step1_title => 'Set Your Preferences';
 
   @override
   String get what_to_watch_dialog_step1_desc =>
-      'Choose genres, rating range, release year, and sort order to find exactly what you\'re in the mood for.';
+      'Choose genres, rating range and release year to find exactly what you\'re in the mood for.';
 
   @override
   String get what_to_watch_dialog_step2_title => 'Swipe Through Movies';
@@ -783,7 +783,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get what_to_watch_dialog_step3_desc =>
-      'All saved movies appear in your profile under Watch Later.';
+      'All saved movies appear in your Library under Watch Later.';
 
   @override
   String get what_to_watch_dialog_got_it => 'Got it!';
@@ -913,4 +913,59 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get common_exit_confirmation => 'Are you sure you want to leave?';
+
+  @override
+  String get cinema_nav_home => 'Home';
+
+  @override
+  String get cinema_nav_tonight => 'Tonight';
+
+  @override
+  String get cinema_nav_library => 'Library';
+
+  @override
+  String get cinema_filters => 'Filters';
+
+  @override
+  String get cinema_show_results => 'Show results';
+
+  @override
+  String get cinema_reset => 'Reset';
+
+  @override
+  String get cinema_undo => 'Undo';
+
+  @override
+  String get cinema_anything => 'Anything';
+
+  @override
+  String get cinema_details => 'Details';
+
+  @override
+  String get cinema_trailer => 'Trailer';
+
+  @override
+  String get cinema_add_favorite => 'Add to favorites';
+
+  @override
+  String get cinema_remove_favorite => 'Remove from favorites';
+
+  @override
+  String get cinema_add_watch_later => 'Add to Watch Later';
+
+  @override
+  String get cinema_remove_watch_later => 'Remove from Watch Later';
+
+  @override
+  String get update_title => 'New update available';
+
+  @override
+  String get update_message =>
+      'A new version of the app is available. Update now to get the latest features and fixes.';
+
+  @override
+  String get update_now => 'Update';
+
+  @override
+  String get update_later => 'Later';
 }

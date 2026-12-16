@@ -8,6 +8,8 @@ class Movie {
   final double voteAverage;
   final String originalLanguage;
   final bool isShow;
+  /// Search results only: this entry is a person, not a title.
+  final bool isPerson;
 
   const Movie({
     required this.id,
@@ -19,6 +21,7 @@ class Movie {
     required this.voteAverage,
     this.originalLanguage = '',
     this.isShow = false,
+    this.isPerson = false,
   });
 
   String get fullPosterUrl => 'https://image.tmdb.org/t/p/w500$posterPath';

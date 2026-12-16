@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
-import 'package:my_movie/core/theme/app_colors.dart';
 
 class SearchShimmer extends StatelessWidget {
   const SearchShimmer({super.key});
@@ -8,11 +7,8 @@ class SearchShimmer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-    final baseColor = isDark
-        ? theme.colorScheme.surfaceContainer
-        : AppColors.lightSurfaceVariant;
-    final highlightColor = isDark ? theme.cardColor : AppColors.lightSurface;
+    final baseColor = theme.colorScheme.surfaceContainer;
+    final highlightColor = theme.colorScheme.surfaceContainerHigh;
 
     return GridView.builder(
       padding: const EdgeInsets.all(16),
@@ -36,7 +32,7 @@ class SearchShimmer extends StatelessWidget {
                 child: Container(
                   decoration: BoxDecoration(
                     color: baseColor,
-                    borderRadius: BorderRadius.circular(20),
+                    borderRadius: BorderRadius.circular(14),
                   ),
                 ),
               ),

@@ -10,11 +10,13 @@ class RecommendationLoaded extends RecommendationState {
   final List<Movie> movies;
   final int currentIndex;
   final Set<int> watchLaterIds;
+  final bool canUndo;
 
   RecommendationLoaded({
     required this.movies,
     this.currentIndex = 0,
     this.watchLaterIds = const {},
+    this.canUndo = false,
   });
 
   bool get hasMore => currentIndex < movies.length - 1;
@@ -24,11 +26,13 @@ class RecommendationLoaded extends RecommendationState {
     List<Movie>? movies,
     int? currentIndex,
     Set<int>? watchLaterIds,
+    bool? canUndo,
   }) {
     return RecommendationLoaded(
       movies: movies ?? this.movies,
       currentIndex: currentIndex ?? this.currentIndex,
       watchLaterIds: watchLaterIds ?? this.watchLaterIds,
+      canUndo: canUndo ?? this.canUndo,
     );
   }
 }

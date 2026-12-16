@@ -52,6 +52,9 @@ class SearchBloc extends Bloc<SearchEvent, SearchState> {
                     json['release_date'] ?? json['first_air_date'] ?? '',
                 originalLanguage: json['original_language'] as String? ?? '',
                 voteAverage: (json['vote_average'] as num?)?.toDouble() ?? 0.0,
+                // Only /search/multi sends media_type.
+                isShow: event.filter == 'TV Shows' || json['media_type'] == 'tv',
+                isPerson: event.filter == 'Actors' || json['media_type'] == 'person',
               ))
           .toList();
 

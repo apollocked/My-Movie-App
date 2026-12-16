@@ -10,10 +10,8 @@ class ActorBiographyCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: theme.cardColor,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-            color: theme.dividerColor.withValues(alpha: 0.3)),
+        color: theme.colorScheme.surfaceContainer,
+        borderRadius: BorderRadius.circular(14),
       ),
       child: Text(biography,
           style: theme.textTheme.bodyMedium

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:my_movie/common/widgets/animated_button.dart';
-import 'package:my_movie/core/theme/app_colors.dart';
 
 class OnboardingButtons extends StatelessWidget {
   final VoidCallback? onGetStarted;
@@ -26,20 +25,14 @@ class OnboardingButtons extends StatelessWidget {
         AnimatedButton(
           text: getStartedText,
           onPressed: onGetStarted,
-          backgroundColor: AppColors.primaryRed,
-          foregroundColor: Colors.white,
           height: 56,
-          borderRadius: 28,
         ),
         const SizedBox(height: 12),
         AnimatedButton.text(
           text: continueGuestText,
           onPressed: onContinueAsGuest,
-          foregroundColor: isDark
-              ? AppColors.textSecondaryDark
-              : AppColors.textSecondaryLight,
+          foregroundColor: Theme.of(context).hintColor,
           height: 44,
-          borderRadius: 22,
         ),
       ],
     );

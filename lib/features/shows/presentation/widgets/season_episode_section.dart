@@ -69,15 +69,6 @@ class _SeasonEpisodeSectionState extends State<SeasonEpisodeSection> {
     final theme = Theme.of(context);
     return Row(
       children: [
-        Container(
-          width: 4,
-          height: 18,
-          decoration: BoxDecoration(
-            gradient: AppColors.primaryGradient,
-            borderRadius: BorderRadius.circular(2),
-          ),
-        ),
-        const SizedBox(width: 10),
         Flexible(
             child: Text(t.movie_detail.show.seasons_and_episodes,
                 style: theme.textTheme.titleMedium
@@ -111,14 +102,9 @@ class _SeasonEpisodeSectionState extends State<SeasonEpisodeSection> {
               padding: const EdgeInsets.fromLTRB(4, 4, 16, 4),
               decoration: BoxDecoration(
                 color: isExpanded
-                    ? theme.colorScheme.primary.withValues(alpha: 0.08)
-                    : theme.cardColor,
+                    ? theme.colorScheme.surfaceContainerHigh
+                    : theme.colorScheme.surfaceContainer,
                 borderRadius: BorderRadius.circular(14),
-                border: Border.all(
-                  color: isExpanded
-                      ? theme.colorScheme.primary.withValues(alpha: 0.3)
-                      : theme.dividerColor.withValues(alpha: 0.5),
-                ),
               ),
               child: Row(
                 children: [
@@ -133,14 +119,14 @@ class _SeasonEpisodeSectionState extends State<SeasonEpisodeSection> {
                             : '',
                         fit: BoxFit.cover,
                         placeholder: (_, __) => Container(
-                          color: theme.cardColor,
-                          child: const Icon(Icons.tv_rounded,
-                              color: Colors.white24),
+                          color: theme.colorScheme.surfaceContainerHigh,
+                          child: Icon(Icons.tv_rounded,
+                              color: theme.hintColor),
                         ),
                         errorWidget: (_, __, ___) => Container(
-                          color: theme.cardColor,
-                          child: const Icon(Icons.tv_rounded,
-                              color: Colors.white24),
+                          color: theme.colorScheme.surfaceContainerHigh,
+                          child: Icon(Icons.tv_rounded,
+                              color: theme.hintColor),
                         ),
                       ),
                     ),
@@ -238,10 +224,8 @@ class _SeasonEpisodeSectionState extends State<SeasonEpisodeSection> {
             margin: const EdgeInsets.only(top: 8),
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: theme.cardColor.withValues(alpha: 0.6),
-              borderRadius: BorderRadius.circular(12),
-              border:
-                  Border.all(color: theme.dividerColor.withValues(alpha: 0.3)),
+              color: theme.colorScheme.surfaceContainer,
+              borderRadius: BorderRadius.circular(14),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -266,8 +250,8 @@ class _SeasonEpisodeSectionState extends State<SeasonEpisodeSection> {
                             ),
                             errorWidget: (_, __, ___) => Container(
                               color: theme.disabledColor.withValues(alpha: 0.2),
-                              child: const Icon(Icons.broken_image_rounded,
-                                  size: 24, color: Colors.white24),
+                              child: Icon(Icons.broken_image_rounded,
+                                  size: 24, color: theme.hintColor),
                             ),
                           ),
                         ),
@@ -283,13 +267,11 @@ class _SeasonEpisodeSectionState extends State<SeasonEpisodeSection> {
                                 padding: const EdgeInsets.symmetric(
                                     horizontal: 6, vertical: 2),
                                 decoration: BoxDecoration(
-                                  color: theme.colorScheme.primary
-                                      .withValues(alpha: 0.15),
-                                  borderRadius: BorderRadius.circular(4),
+                                  color: theme.colorScheme.surfaceContainerHigh,
+                                  borderRadius: BorderRadius.circular(6),
                                 ),
                                 child: Text('$epNum',
                                     style: theme.textTheme.labelSmall?.copyWith(
-                                        color: theme.colorScheme.primary,
                                         fontWeight: FontWeight.w700)),
                               ),
                               const SizedBox(width: 8),
@@ -310,8 +292,7 @@ class _SeasonEpisodeSectionState extends State<SeasonEpisodeSection> {
                                     size: 12, color: AppColors.ratingGold),
                                 const SizedBox(width: 2),
                                 Text(rating.toStringAsFixed(1),
-                                    style: theme.textTheme.labelSmall?.copyWith(
-                                        color: AppColors.ratingGold)),
+                                    style: theme.textTheme.labelSmall),
                                 const SizedBox(width: 12),
                               ],
                               if (runtime != null && runtime > 0) ...[

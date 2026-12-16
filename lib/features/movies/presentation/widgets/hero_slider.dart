@@ -1,11 +1,10 @@
-import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:my_movie/core/theme/app_colors.dart';
 import 'package:my_movie/core/utils/responsive.dart';
 import 'package:my_movie/features/movies/domain/entities/movie.dart';
 import 'featured_movie_hero.dart';
 
+/// Full-bleed hero with story-style progress bars that auto-advance.
 class HeroSlider extends StatefulWidget {
   final List<Movie> movies;
   final String Function(Movie movie) route;
@@ -17,52 +16,63 @@ class HeroSlider extends StatefulWidget {
     required this.movies,
     required this.route,
     required this.autoPlayRoute,
-    this.autoSwitchInterval = const Duration(seconds: 5),
+    this.autoSwitchInterval = const Duration(seconds: 6),
   });
 
   @override
   State<HeroSlider> createState() => _HeroSliderState();
 }
 
-class _HeroSliderState extends State<HeroSlider> {
-  late final PageController _pageController;
-  final ValueNotifier<int> _currentPage = ValueNotifier(0);
-  Timer? _timer;
+class _HeroSliderState extends State<HeroSlider>
+    with SingleTickerProviderStateMixin {
+  final _pageController = PageController();
+  final _currentPage = ValueNotifier(0);
+  late final AnimationController _progress =
+      AnimationController(vsync: this, duration: widget.autoSwitchInterval)
+        ..addStatusListener((status) {
+          if (status == AnimationStatus.completed) _goTo(_currentPage.value + 1);
+        });
+
+  bool get _autoPlay =>
+      widget.movies.length > 1 && !MediaQuery.of(context).disableAnimations;
 
   @override
-  void initState() {
-    super.initState();
-    _pageController = PageController();
-    _startTimer();
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_autoPlay && !_progress.isAnimating) _progress.forward(from: 0);
   }
 
   @override
   void didUpdateWidget(HeroSlider oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.movies.length != widget.movies.length ||
-        (widget.movies.isNotEmpty && oldWidget.movies.isNotEmpty &&
+        (widget.movies.isNotEmpty &&
+            oldWidget.movies.isNotEmpty &&
             oldWidget.movies.first.id != widget.movies.first.id)) {
       _currentPage.value = 0;
-      _pageController.jumpToPage(0);
+      if (_pageController.hasClients) _pageController.jumpToPage(0);
+      _restart();
     }
   }
 
-  void _startTimer() {
-    _timer?.cancel();
-    if (widget.movies.length <= 1) return;
-    _timer = Timer.periodic(widget.autoSwitchInterval, (_) {
-      if (!mounted || !_pageController.hasClients) return;
-      final raw = _pageController.page;
-      if (raw == null || (raw - raw.round()).abs() > 0.01) return;
-      final next = (_currentPage.value + 1) % widget.movies.length;
-      _pageController.animateToPage(next,
-          duration: const Duration(milliseconds: 400), curve: Curves.easeInOut);
-    });
+  void _goTo(int index) {
+    if (!mounted || !_pageController.hasClients || widget.movies.isEmpty) return;
+    _pageController.animateToPage(index % widget.movies.length,
+        duration: const Duration(milliseconds: 450),
+        curve: Curves.easeOutCubic);
+  }
+
+  void _restart() {
+    if (_autoPlay) {
+      _progress.forward(from: 0);
+    } else {
+      _progress.stop();
+    }
   }
 
   @override
   void dispose() {
-    _timer?.cancel();
+    _progress.dispose();
     _currentPage.dispose();
     _pageController.dispose();
     super.dispose();
@@ -70,16 +80,27 @@ class _HeroSliderState extends State<HeroSlider> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        SizedBox(
-          height: AppSizing.hp(context, 60).clamp(380, 600),
-          child: ClipRect(
+    return SizedBox(
+      height: AppSizing.hp(context, 72).clamp(460.0, 680.0),
+      child: Stack(
+        children: [
+          NotificationListener<ScrollNotification>(
+            onNotification: (n) {
+              // Hold the timer while the user is swiping.
+              if (n is ScrollStartNotification && n.dragDetails != null) {
+                _progress.stop();
+              } else if (n is ScrollEndNotification && !_progress.isAnimating) {
+                _restart();
+              }
+              return false;
+            },
             child: PageView.builder(
               controller: _pageController,
               itemCount: widget.movies.length,
-              onPageChanged: (i) => _currentPage.value = i,
+              onPageChanged: (i) {
+                _currentPage.value = i;
+                _restart();
+              },
               itemBuilder: (context, index) {
                 final m = widget.movies[index];
                 return RepaintBoundary(
@@ -94,35 +115,46 @@ class _HeroSliderState extends State<HeroSlider> {
               },
             ),
           ),
-        ),
-        if (widget.movies.length > 1)
-          Padding(
-            padding: const EdgeInsets.only(top: 8),
-            child: _buildDots(context),
-          ),
-      ],
+          if (widget.movies.length > 1)
+            PositionedDirectional(
+              start: AppSizing.safeHorizontal(context),
+              end: AppSizing.safeHorizontal(context),
+              bottom: 8,
+              child: _buildBars(),
+            ),
+        ],
+      ),
     );
   }
 
-  Widget _buildDots(BuildContext context) {
-    return ValueListenableBuilder<int>(
-      valueListenable: _currentPage,
-      builder: (_, current, __) {
-        final theme = Theme.of(context);
+  Widget _buildBars() {
+    return AnimatedBuilder(
+      animation: Listenable.merge([_progress, _currentPage]),
+      builder: (context, _) {
+        final current = _currentPage.value;
         return Row(
-          mainAxisAlignment: MainAxisAlignment.center,
           children: List.generate(widget.movies.length, (i) {
-            final isActive = i == current;
-            return AnimatedContainer(
-              duration: const Duration(milliseconds: 200),
-              margin: const EdgeInsets.symmetric(horizontal: 3),
-              width: isActive ? 20 : 8,
-              height: 8,
-              decoration: BoxDecoration(
-                color: isActive
-                    ? theme.colorScheme.primary
-                    : AppColors.textTertiaryDark.withValues(alpha: 0.4),
-                borderRadius: BorderRadius.circular(4),
+            final fill = i < current
+                ? 1.0
+                : i == current
+                    ? (_autoPlay ? _progress.value : 1.0)
+                    : 0.0;
+            return Expanded(
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => _goTo(i),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 12),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(2),
+                    child: LinearProgressIndicator(
+                      value: fill,
+                      minHeight: 3,
+                      color: Colors.white,
+                      backgroundColor: Colors.white.withValues(alpha: 0.28),
+                    ),
+                  ),
+                ),
               ),
             );
           }),

@@ -36,7 +36,7 @@ class _WatchLaterRowState extends State<WatchLaterRow> {
             MovieHorizontalList(
               title: t.movie_detail.watch_later,
               movies: movies,
-              cardHeight: 220,
+              cardHeight: 200,
               onMovieTap: (Movie movie) {
                 if (isTv) {
                   context.push('/show/${movie.id}', extra: movie);

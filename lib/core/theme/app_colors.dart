@@ -8,12 +8,12 @@ class AppColors {
   static const Color darkBorder = Color(0xFF1F2535);
   static const Color darkElevated = Color(0xFF1C2335);
 
-  // Light theme surfaces — cool white tones
-  static const Color lightBackground = Color.fromARGB(255, 248, 240, 240);
-  static const Color lightSurface = Color.fromARGB(255, 252, 247, 245);
-  static const Color lightSurfaceVariant = Color.fromARGB(255, 244, 232, 232);
-  static const Color lightBorder = Color.fromARGB(255, 230, 213, 213);
-  static const Color lightElevated = Color.fromARGB(255, 253, 250, 250);
+  // Light theme surfaces — neutral, so posters carry the colour
+  static const Color lightBackground = Color(0xFFF5F5F7);
+  static const Color lightSurface = Color(0xFFFFFFFF);
+  static const Color lightSurfaceVariant = Color(0xFFECECF0);
+  static const Color lightBorder = Color(0xFFE0E0E6);
+  static const Color lightElevated = Color(0xFFFFFFFF);
 
   // Brand — cinematic red as hero accent + gradient companion
   static const Color primaryRed = Color(0xFFE8445A);
@@ -52,7 +52,7 @@ class AppColors {
   // Light text scale
   static const Color textPrimaryLight = Color(0xFF0D0F18);
   static const Color textSecondaryLight = Color(0xFF5A6175);
-  static const Color textTertiaryLight = Color.fromARGB(255, 33, 34, 36);
+  static const Color textTertiaryLight = Color(0xFF6E7383);
 
   // Glow shadows
   static List<BoxShadow> glowShadow(Color color, {double radius = 12}) => [

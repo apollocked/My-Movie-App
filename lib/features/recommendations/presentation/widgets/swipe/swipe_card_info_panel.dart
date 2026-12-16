@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:my_movie/core/theme/app_colors.dart';
 import 'package:my_movie/features/movies/domain/entities/movie.dart';
 
+/// Title, rating and a short overview on top of the full-bleed poster.
 class SwipeCardInfoPanel extends StatelessWidget {
   final Movie movie;
   final String? fullOverview;
@@ -10,57 +11,52 @@ class SwipeCardInfoPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final text = Theme.of(context).textTheme;
+    final full = fullOverview ?? '';
+    final overview = full.isNotEmpty ? full : movie.overview;
 
+    // Fixed light-on-dark colours: this always sits on a poster image.
     return Container(
-      padding: const EdgeInsets.all(16),
-      color: isDark ? AppColors.darkSurface : AppColors.lightSurface,
+      padding: const EdgeInsets.fromLTRB(20, 72, 20, 20),
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Colors.transparent, Color(0xB3000000), Color(0xF2000000)],
+          stops: [0, 0.4, 1],
+        ),
+      ),
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(movie.title,
-              style: theme.textTheme.titleLarge?.copyWith(
-                color: isDark
-                    ? AppColors.textPrimaryDark
-                    : AppColors.textPrimaryLight,
-                fontWeight: FontWeight.w700,
-              ),
-              maxLines: 1,
+              style: text.headlineLarge
+                  ?.copyWith(color: Colors.white, fontWeight: FontWeight.w800),
+              maxLines: 2,
               overflow: TextOverflow.ellipsis),
           const SizedBox(height: 6),
           Row(
             children: [
               if (movie.voteAverage > 0) ...[
-                Icon(Icons.star_rounded, color: AppColors.ratingGold, size: 18),
+                const Icon(Icons.star_rounded, color: AppColors.ratingGold, size: 18),
                 const SizedBox(width: 4),
                 Text(movie.voteAverage.toStringAsFixed(1),
-                    style: theme.textTheme.titleSmall?.copyWith(
-                      color: AppColors.ratingGold,
-                      fontWeight: FontWeight.w700,
-                    )),
+                    style: text.labelLarge?.copyWith(color: Colors.white)),
                 const SizedBox(width: 12),
               ],
               if (movie.releaseDate.length >= 4)
                 Text(movie.releaseDate.substring(0, 4),
-                    style: theme.textTheme.titleSmall?.copyWith(
-                      color: isDark
-                          ? AppColors.textSecondaryDark
-                          : AppColors.textSecondaryLight,
-                      fontWeight: FontWeight.w500,
-                    )),
+                    style: text.labelLarge?.copyWith(color: Colors.white70)),
             ],
           ),
-          const SizedBox(height: 8),
-          Expanded(
-            child: SingleChildScrollView(
-              child: Text(
-                fullOverview ?? movie.overview,
-                style: theme.textTheme.bodyLarge
-                    ?.copyWith(height: 1.7, color: theme.hintColor),
-              ),
-            ),
-          ),
+          if (overview.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            Text(overview,
+                maxLines: 3,
+                overflow: TextOverflow.ellipsis,
+                style: text.bodyMedium?.copyWith(color: Colors.white70)),
+          ],
         ],
       ),
     );

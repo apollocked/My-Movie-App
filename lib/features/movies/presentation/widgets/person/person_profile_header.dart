@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 
 class PersonProfileHeader extends StatelessWidget {
   final String name;
@@ -30,7 +31,7 @@ class PersonProfileHeader extends StatelessWidget {
               radius: 56,
               backgroundColor: theme.cardColor,
               backgroundImage: profilePath.isNotEmpty
-                  ? NetworkImage(
+                  ? CachedNetworkImageProvider(
                       'https://image.tmdb.org/t/p/w185$profilePath')
                   : null,
               child: profilePath.isEmpty
@@ -49,12 +50,12 @@ class PersonProfileHeader extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
             decoration: BoxDecoration(
-              color: theme.colorScheme.secondary.withValues(alpha: 0.15),
+              color: theme.colorScheme.surfaceContainer,
               borderRadius: BorderRadius.circular(20),
             ),
             child: Text(knownFor,
                 style: theme.textTheme.labelSmall?.copyWith(
-                    color: theme.colorScheme.secondary,
+                    color: theme.colorScheme.onSurfaceVariant,
                     fontWeight: FontWeight.w600)),
           ),
         ],

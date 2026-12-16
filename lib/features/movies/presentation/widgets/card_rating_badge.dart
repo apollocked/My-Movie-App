@@ -31,7 +31,6 @@ class _CardRatingBadgeState extends State<CardRatingBadge> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
 
     return Positioned(
       top: 12,
@@ -46,16 +45,11 @@ class _CardRatingBadgeState extends State<CardRatingBadge> {
               ? (data['rating'] as num?)?.toStringAsFixed(1) ?? widget.rating
               : widget.rating;
           return Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+            // Sits on the poster image, so a dark scrim works in both modes.
             decoration: BoxDecoration(
-              color: isDark
-                  ? AppColors.darkElevated.withValues(alpha: 0.85)
-                  : AppColors.lightSurface.withValues(alpha: 0.85),
-              borderRadius: BorderRadius.circular(10),
-              border: Border.all(
-                color: hasRated ? AppColors.ratingGold : theme.dividerColor,
-                width: hasRated ? 1.5 : 0.5,
-              ),
+              color: Colors.black.withValues(alpha: 0.6),
+              borderRadius: BorderRadius.circular(8),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
@@ -69,7 +63,7 @@ class _CardRatingBadgeState extends State<CardRatingBadge> {
                 Text(
                   displayRating,
                   style: theme.textTheme.labelSmall?.copyWith(
-                    color: theme.colorScheme.onSurface,
+                    color: Colors.white,
                     fontWeight: FontWeight.bold,
                   ),
                 ),

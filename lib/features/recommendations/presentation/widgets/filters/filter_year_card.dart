@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:my_movie/core/localization/translations.dart';
-import 'package:my_movie/core/theme/app_colors.dart';
 import 'package:my_movie/features/recommendations/presentation/widgets/filters/filter_card.dart';
 import 'package:my_movie/features/recommendations/presentation/widgets/filters/filter_section_header.dart';
 
@@ -19,7 +18,6 @@ class FilterYearCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
     final currentYear = DateTime.now().year.toDouble();
 
     return FilterCard(
@@ -35,7 +33,7 @@ class FilterYearCard extends StatelessWidget {
           max: currentYear,
           divisions: (currentYear - 1900).toInt(),
           activeColor: theme.colorScheme.primary,
-          inactiveColor: isDark ? AppColors.darkBorder : AppColors.lightBorder,
+          inactiveColor: theme.colorScheme.outline,
           labels: RangeLabels('${yearFrom.round()}', '${yearTo.round()}'),
           onChanged: onChanged,
         ),
@@ -46,18 +44,14 @@ class FilterYearCard extends StatelessWidget {
             children: [
               Text('1900',
                   style: theme.textTheme.labelSmall?.copyWith(
-                      color: isDark
-                          ? AppColors.textTertiaryDark
-                          : AppColors.textTertiaryLight)),
+                      color: theme.hintColor)),
               Text('${yearFrom.round()} - ${yearTo.round()}',
                   style: theme.textTheme.labelSmall?.copyWith(
                       fontWeight: FontWeight.w600,
                       color: theme.colorScheme.primary)),
               Text('${currentYear.round()}',
                   style: theme.textTheme.labelSmall?.copyWith(
-                      color: isDark
-                          ? AppColors.textTertiaryDark
-                          : AppColors.textTertiaryLight)),
+                      color: theme.hintColor)),
             ],
           ),
         ),

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:my_movie/core/theme/app_colors.dart';
 
 class GenreChip extends StatelessWidget {
   final String label;
@@ -18,7 +17,6 @@ class GenreChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
 
     return GestureDetector(
       onTap: onTap,
@@ -27,24 +25,18 @@ class GenreChip extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
         decoration: BoxDecoration(
           color: isSelected
-              ? theme.colorScheme.primary.withValues(alpha: 0.2)
-              : (isDark ? AppColors.darkSurface : AppColors.lightSurface),
-          borderRadius: BorderRadius.circular(8),
-          border: Border.all(
-            color: isSelected
-                ? theme.colorScheme.primary
-                : (isDark ? AppColors.darkBorder : AppColors.lightBorder),
-            width: isSelected ? 1.5 : 1,
-          ),
+              ? theme.colorScheme.primary
+              : theme.colorScheme.surfaceContainer,
+          borderRadius: BorderRadius.circular(10),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(icon, size: 12,
-                color: isSelected ? theme.colorScheme.primary : (isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight)),
+                color: isSelected ? theme.colorScheme.onPrimary : theme.hintColor),
             const SizedBox(width: 3),
             Text(label, style: Theme.of(context).textTheme.labelSmall?.copyWith(
-              color: isSelected ? theme.colorScheme.primary : (isDark ? AppColors.textPrimaryDark : AppColors.textPrimaryLight),
+              color: isSelected ? theme.colorScheme.onPrimary : theme.colorScheme.onSurface,
               fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
             )),
           ],

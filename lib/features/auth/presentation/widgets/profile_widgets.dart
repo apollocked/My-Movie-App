@@ -24,18 +24,17 @@ class ProfileTile extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       decoration: BoxDecoration(
-        color: theme.cardColor,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: theme.dividerColor),
+        color: theme.colorScheme.surfaceContainer,
+        borderRadius: BorderRadius.circular(14),
       ),
       child: Material(
         color: Colors.transparent,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(14),
         child: ListTile(
           onTap: onTap,
           leading: Icon(icon,
               color:
-                  isDestructive ? theme.colorScheme.error : theme.primaryColor),
+                  isDestructive ? theme.colorScheme.error : theme.colorScheme.onSurface),
           title: Text(
             title,
             style: Theme.of(context).textTheme.titleMedium?.copyWith(

@@ -26,7 +26,7 @@ class ShowHomeHeroSection extends StatelessWidget {
         }
         if (state is ShowLoaded && state.shows.isNotEmpty) {
           return HeroSlider(
-            movies: state.shows,
+            movies: state.shows.take(6).toList(),
             route: (m) => '/show/${m.id}',
             autoPlayRoute: (m) => '/show/${m.id}?autoPlay=true',
           );

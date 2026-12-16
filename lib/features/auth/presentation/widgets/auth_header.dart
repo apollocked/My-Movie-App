@@ -22,7 +22,7 @@ class AuthHeader extends StatelessWidget {
         Text(
           title,
           style: theme.textTheme.headlineMedium
-              ?.copyWith(fontWeight: FontWeight.bold),
+              ?.copyWith(fontWeight: FontWeight.w800),
         ),
         const SizedBox(height: 8),
         Text(

@@ -767,14 +767,14 @@ class AppLocalizationsKu extends AppLocalizations {
   String get not_found_return_home => 'بگەڕێوە بۆ سەرەتا';
 
   @override
-  String get what_to_watch_dialog_title => 'بەخێربێیت بۆ چی سەیر بکەم';
+  String get what_to_watch_dialog_title => 'بەخێربێیت بۆ ئەمشەو';
 
   @override
   String get what_to_watch_dialog_step1_title => 'ڕێکخستنەکانت دیاری بکە';
 
   @override
   String get what_to_watch_dialog_step1_desc =>
-      'جۆر، مەودای نمرە، ساڵی بڵاوکردنەوە، و ڕێکخستنی ڕیزکردن هەڵبژێرە بۆ دۆزینەوەی ئەوەی کە حەزت پێیەتی.';
+      'جۆر، مەودای نمرە و ساڵی بڵاوکردنەوە هەڵبژێرە بۆ دۆزینەوەی ئەوەی کە حەزت پێیەتی.';
 
   @override
   String get what_to_watch_dialog_step2_title => 'بەناو فیلمەکاندا سوایپ بکە';
@@ -788,7 +788,7 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get what_to_watch_dialog_step3_desc =>
-      'هەموو فیلمە پاشەکەوتکراوەکان لە پڕۆفایلەکەتدا دەردەکەون لەژێر سەیرکردنی دواتر.';
+      'هەموو فیلمە پاشەکەوتکراوەکان لە کتێبخانەکەتدا دەردەکەون لەژێر سەیرکردنی دواتر.';
 
   @override
   String get what_to_watch_dialog_got_it => 'باشە!';
@@ -920,4 +920,59 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get common_exit_confirmation => 'دڵنیایت کە دەتەوێت بڕۆیت؟';
+
+  @override
+  String get cinema_nav_home => 'سەرەکی';
+
+  @override
+  String get cinema_nav_tonight => 'ئەمشەو';
+
+  @override
+  String get cinema_nav_library => 'کتێبخانە';
+
+  @override
+  String get cinema_filters => 'فلتەرەکان';
+
+  @override
+  String get cinema_show_results => 'پیشاندانی ئەنجامەکان';
+
+  @override
+  String get cinema_reset => 'ڕێکخستنەوە';
+
+  @override
+  String get cinema_undo => 'گەڕاندنەوە';
+
+  @override
+  String get cinema_anything => 'هەر شتێک';
+
+  @override
+  String get cinema_details => 'وردەکاری';
+
+  @override
+  String get cinema_trailer => 'تریلەر';
+
+  @override
+  String get cinema_add_favorite => 'زیادکردن بۆ دڵخوازەکان';
+
+  @override
+  String get cinema_remove_favorite => 'لابردن لە دڵخوازەکان';
+
+  @override
+  String get cinema_add_watch_later => 'زیادکردن بۆ سەیرکردنی دواتر';
+
+  @override
+  String get cinema_remove_watch_later => 'لابردن لە سەیرکردنی دواتر';
+
+  @override
+  String get update_title => 'نوێکردنەوەیەکی نوێ بەردەستە';
+
+  @override
+  String get update_message =>
+      'وەشانێکی نوێی ئەپەکە بەردەستە. ئێستا نوێی بکەرەوە بۆ وەرگرتنی نوێترین تایبەتمەندی و چاکسازییەکان.';
+
+  @override
+  String get update_now => 'نوێکردنەوە';
+
+  @override
+  String get update_later => 'دواتر';
 }

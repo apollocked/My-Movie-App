@@ -17,11 +17,7 @@ class MainNavigationShell extends StatefulWidget {
 }
 
 class _MainNavigationShellState extends State<MainNavigationShell> {
-  static final _homeKey = GlobalKey();
-  static final _searchKey = GlobalKey();
-  static final _recommendKey = GlobalKey();
-  static final _profileKey = GlobalKey();
-  static final _settingsKey = GlobalKey();
+  static final _tabKeys = List.generate(4, (_) => GlobalKey());
   final _showcaseKey = GlobalKey<ShowcaseHandlerState>();
 
   @override
@@ -50,13 +46,7 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
       },
         child: ShowcaseHandler(
           key: _showcaseKey,
-          showcaseKeys: [
-            _homeKey,
-            _searchKey,
-            _recommendKey,
-            _profileKey,
-            _settingsKey
-          ],
+          showcaseKeys: _tabKeys,
           child: Scaffold(
           extendBody: true,
           body: Stack(
@@ -74,11 +64,7 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
                     }
                     widget.navigationShell.goBranch(index);
                   },
-                  homeKey: _homeKey,
-                  searchKey: _searchKey,
-                  recommendKey: _recommendKey,
-                  profileKey: _profileKey,
-                  settingsKey: _settingsKey,
+                  showcaseKeys: _tabKeys,
                 ),
               ),
             ],

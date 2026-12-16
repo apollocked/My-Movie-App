@@ -1,15 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:my_movie/features/movies/domain/entities/movie.dart';
+import '../movie_network_image.dart';
 import 'movie_swipe_card.dart';
-
 
 class SwipeCardStack extends StatefulWidget {
   final Movie movie;
+  /// Shown behind the current card, so the deck reads as a deck.
+  final Movie? next;
   final String? fullOverview;
   final VoidCallback? onSwipeLeft;
   final VoidCallback? onSwipeRight;
+  final VoidCallback? onTap;
 
-  const SwipeCardStack({super.key, required this.movie, this.fullOverview, this.onSwipeLeft, this.onSwipeRight});
+  const SwipeCardStack({super.key, required this.movie, this.next, this.fullOverview, this.onSwipeLeft, this.onSwipeRight, this.onTap});
 
   @override
   State<SwipeCardStack> createState() => _SwipeCardStackState();
@@ -18,14 +21,12 @@ class SwipeCardStack extends StatefulWidget {
 class _SwipeCardStackState extends State<SwipeCardStack> with SingleTickerProviderStateMixin {
   late AnimationController _ctrl;
   late Animation<double> _scaleAnim;
-  late Animation<double> _opacityAnim;
 
   @override
   void initState() {
     super.initState();
-    _ctrl = AnimationController(vsync: this, duration: const Duration(milliseconds: 300));
-    _scaleAnim = Tween(begin: 0.6, end: 1.0).animate(CurvedAnimation(parent: _ctrl, curve: Curves.easeOut));
-    _opacityAnim = Tween(begin: 0.0, end: 1.0).animate(_ctrl);
+    _ctrl = AnimationController(vsync: this, duration: const Duration(milliseconds: 200));
+    _scaleAnim = Tween(begin: 0.94, end: 1.0).animate(CurvedAnimation(parent: _ctrl, curve: Curves.easeOut));
     _ctrl.value = 1.0;
   }
 
@@ -45,21 +46,35 @@ class _SwipeCardStackState extends State<SwipeCardStack> with SingleTickerProvid
 
   @override
   Widget build(BuildContext context) {
-    return FadeTransition(
-      opacity: _opacityAnim,
-      child: AnimatedBuilder(
-        animation: _ctrl,
-        builder: (_, child) {
-          return Transform.scale(scale: _scaleAnim.value, child: child);
-        },
-        child: MovieSwipeCard(
-          key: ValueKey(widget.movie.id),
-          movie: widget.movie,
-          fullOverview: widget.fullOverview,
-          onSwipeLeft: widget.onSwipeLeft,
-          onSwipeRight: widget.onSwipeRight,
+    final next = widget.next;
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        if (next != null)
+          Transform.scale(
+            scale: 0.94,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(28),
+              child: MovieNetworkImage(
+                key: ValueKey(next.id),
+                backdropUrl: next.fullBackdropUrl,
+                posterUrl: next.fullPosterUrl,
+                title: next.title,
+              ),
+            ),
+          ),
+        ScaleTransition(
+          scale: _scaleAnim,
+          child: MovieSwipeCard(
+            key: ValueKey(widget.movie.id),
+            movie: widget.movie,
+            fullOverview: widget.fullOverview,
+            onSwipeLeft: widget.onSwipeLeft,
+            onSwipeRight: widget.onSwipeRight,
+            onTap: widget.onTap,
+          ),
         ),
-      ),
+      ],
     );
   }
 }

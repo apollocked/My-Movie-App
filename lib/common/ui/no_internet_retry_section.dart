@@ -33,9 +33,7 @@ class NoInternetRetrySection extends StatelessWidget {
             );
           },
           icon: Icons.refresh_rounded,
-          backgroundColor: AppColors.primaryRed,
-          foregroundColor: AppColors.textPrimaryLight,
-          borderRadius: 8,
+          borderRadius: 14,
         ),
         const SizedBox(height: 16),
         Padding(
@@ -47,9 +45,7 @@ class NoInternetRetrySection extends StatelessWidget {
                 height: 24,
                 child: CircularProgressIndicator(
                   strokeWidth: 2,
-                  valueColor: AlwaysStoppedAnimation<Color>(
-                    AppColors.primaryRed,
-                  ),
+                  color: Theme.of(context).colorScheme.onSurface,
                 ),
               ),
               const SizedBox(height: 8),

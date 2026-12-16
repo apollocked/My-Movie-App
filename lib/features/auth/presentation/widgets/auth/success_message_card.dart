@@ -10,8 +10,7 @@ class SuccessMessageCard extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: AppColors.successGreen.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.successGreen.withValues(alpha: 0.3)),
+        borderRadius: BorderRadius.circular(14),
       ),
       child: Row(children: [
         const Icon(Icons.check_circle_rounded, color: AppColors.successGreen),

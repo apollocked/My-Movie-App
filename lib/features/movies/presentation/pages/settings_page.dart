@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:my_movie/core/localization/translations.dart';
-import 'package:my_movie/core/theme/app_colors.dart';
 import 'package:my_movie/features/movies/presentation/blocs/settings_cubit/settings_cubit.dart';
 import 'package:my_movie/features/movies/presentation/widgets/settings/privacy_policy_card.dart';
 import 'package:my_movie/features/movies/presentation/widgets/settings/settings_glass_card.dart';
@@ -22,43 +21,24 @@ class SettingsPage extends StatelessWidget {
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
       appBar: AppBar(
-        title: Row(
-          children: [
-            Container(
-              width: 6, height: 24,
-              decoration: BoxDecoration(
-                gradient: AppColors.primaryGradient,
-                borderRadius: BorderRadius.circular(3),
-              ),
-            ),
-            const SizedBox(width: 12),
-            Text(t.settings.title, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
-          ],
-        ),
+        title: Text(t.settings.title),
       ),
       body: ListView(
         padding: EdgeInsets.fromLTRB(24, 0, 24, bottom + 120),
         children: [
           const SizedBox(height: 32),
             SettingsGlassCard(
-              child: ListTile(
-                leading: Container(
-                  padding: const EdgeInsets.all(10),
-                  decoration: BoxDecoration(
-                    color: theme.primaryColor.withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Icon(Icons.translate_rounded,
-                      color: theme.primaryColor, size: 22),
-                ),
+              child: Column(children: [
+              ListTile(
+                leading: const Icon(Icons.translate_rounded, size: 22),
                 title: Text(t.settings.language,
                     style: theme.textTheme.titleMedium),
                 trailing: Container(
                   padding:
-                      const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   decoration: BoxDecoration(
+                    color: theme.colorScheme.surfaceContainerHigh,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: theme.dividerColor),
                   ),
                   child: DropdownButton<String>(
                     value: currentSettings.locale.languageCode,
@@ -66,7 +46,8 @@ class SettingsPage extends StatelessWidget {
                     isDense: true,
                     icon: Icon(Icons.keyboard_arrow_down_rounded,
                         color: theme.hintColor, size: 20),
-                    dropdownColor: theme.cardColor,
+                    dropdownColor: theme.colorScheme.surfaceContainerHigh,
+                    borderRadius: BorderRadius.circular(14),
                     items: [
                       DropdownMenuItem(
                           value: 'en', child: Text(t.settings.lang_en)),
@@ -83,35 +64,19 @@ class SettingsPage extends StatelessWidget {
                   ),
                 ),
               ),
-            ),
-            const SizedBox(height: 12),
-            SettingsGlassCard(
-              child: SwitchListTile(
+              const Divider(indent: 56),
+              SwitchListTile(
                 value: isDark,
                 onChanged: (value) {
                   settingsCubit.toggleTheme();
                 },
-                activeTrackColor: theme.primaryColor.withValues(alpha: 0.4),
-                activeThumbColor: theme.primaryColor,
-                inactiveTrackColor:
-                    AppColors.textTertiaryDark.withValues(alpha: 0.3),
-                inactiveThumbColor: AppColors.textTertiaryDark,
                 title: Text(t.settings.dark_mode,
                     style: theme.textTheme.titleMedium),
-                secondary: Container(
-                  padding: const EdgeInsets.all(10),
-                  decoration: BoxDecoration(
-                    color: theme.primaryColor.withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Icon(
-                      isDark
-                          ? Icons.dark_mode_rounded
-                          : Icons.light_mode_rounded,
-                      color: theme.primaryColor,
-                      size: 22),
-                ),
+                secondary: Icon(
+                    isDark ? Icons.dark_mode_rounded : Icons.light_mode_rounded,
+                    size: 22),
               ),
+              ]),
             ),
             const SizedBox(height: 32),
             SettingsSectionHeader(title: t.settings.legal),
@@ -122,15 +87,7 @@ class SettingsPage extends StatelessWidget {
             const SizedBox(height: 16),
             SettingsGlassCard(
               child: ListTile(
-                leading: Container(
-                  padding: const EdgeInsets.all(10),
-                  decoration: BoxDecoration(
-                    color: theme.primaryColor.withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Icon(Icons.mail_rounded,
-                      color: theme.primaryColor, size: 22),
-                ),
+                leading: const Icon(Icons.mail_rounded, size: 22),
                 title: Text(t.settings.contact_us,
                     style: theme.textTheme.titleMedium),
                 subtitle: Text(t.settings.email,

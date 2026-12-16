@@ -31,13 +31,13 @@ class EmptyStateWidget extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(24),
               decoration: BoxDecoration(
-                color: theme.primaryColor.withValues(alpha: 0.1),
+                color: theme.colorScheme.surfaceContainer,
                 shape: BoxShape.circle,
               ),
               child: Icon(
                 icon,
-                size: 64,
-                color: theme.primaryColor,
+                size: 56,
+                color: theme.colorScheme.onSurfaceVariant,
               ),
             ),
             const SizedBox(height: 24),
@@ -45,7 +45,7 @@ class EmptyStateWidget extends StatelessWidget {
               title,
               textAlign: TextAlign.center,
               style: theme.textTheme.titleLarge?.copyWith(
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.w800,
               ),
             ),
             if (subtitle != null) ...[
@@ -64,7 +64,7 @@ class EmptyStateWidget extends StatelessWidget {
               AnimatedButton(
                 text: actionLabel!,
                 onPressed: onAction,
-                backgroundColor: theme.primaryColor,
+                backgroundColor: theme.colorScheme.primary,
                 foregroundColor: theme.colorScheme.onPrimary,
               ),
             ],

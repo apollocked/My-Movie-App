@@ -135,7 +135,6 @@ class _LoginPageState extends State<LoginPage> {
                     child: AnimatedButton.text(
                       text: t.auth.reset_password,
                       onPressed: () => context.push('/forgot-password'),
-                      foregroundColor: Theme.of(context).primaryColor,
                     ),
                     ),
                     const SizedBox(height: 8),
@@ -159,8 +158,6 @@ class _LoginPageState extends State<LoginPage> {
                           onPressed: () {
                             context.read<AuthBloc>().add(const GoogleLoginRequested());
                           },
-                          backgroundColor: theme.scaffoldBackgroundColor,
-                          foregroundColor: theme.textTheme.bodyLarge?.color ?? Colors.white,
                           borderColor: theme.dividerColor,
                           icon: Icons.login,
                         );

@@ -24,7 +24,6 @@ class EpisodeInfo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -35,13 +34,12 @@ class EpisodeInfo extends StatelessWidget {
               padding: const EdgeInsets.symmetric(
                   horizontal: 10, vertical: 4),
               decoration: BoxDecoration(
-                color: theme.colorScheme.primary.withValues(alpha: 0.15),
-                borderRadius: BorderRadius.circular(8),
+                color: theme.colorScheme.surfaceContainer,
+                borderRadius: BorderRadius.circular(10),
               ),
               child: Text(
                 '${t.movie_detail.show.season} $seasonNum · ${t.movie_detail.show.episode} $epNum',
                 style: theme.textTheme.labelMedium?.copyWith(
-                  color: theme.colorScheme.primary,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -70,7 +68,6 @@ class EpisodeInfo extends StatelessWidget {
               Text(
                 rating.toStringAsFixed(1),
                 style: theme.textTheme.labelLarge?.copyWith(
-                  color: AppColors.ratingGold,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -79,16 +76,12 @@ class EpisodeInfo extends StatelessWidget {
             if (runtime != null && runtime! > 0) ...[
               Icon(Icons.schedule_rounded,
                   size: 16,
-                  color: isDark
-                      ? AppColors.textTertiaryDark
-                      : AppColors.textTertiaryLight),
+                  color: theme.hintColor),
               const SizedBox(width: 4),
               Text(
                 '${runtime}m',
                 style: theme.textTheme.labelMedium?.copyWith(
-                  color: isDark
-                      ? AppColors.textTertiaryDark
-                      : AppColors.textTertiaryLight,
+                  color: theme.hintColor,
                 ),
               ),
               const SizedBox(width: 16),
@@ -97,9 +90,7 @@ class EpisodeInfo extends StatelessWidget {
               Text(
                 airDate,
                 style: theme.textTheme.labelMedium?.copyWith(
-                  color: isDark
-                      ? AppColors.textTertiaryDark
-                      : AppColors.textTertiaryLight,
+                  color: theme.hintColor,
                 ),
               ),
           ],

@@ -9,12 +9,9 @@ import 'package:my_movie/core/utils/locale_utils.dart';
 import 'package:my_movie/core/utils/responsive.dart';
 import 'package:my_movie/features/movies/presentation/blocs/settings_cubit/settings_cubit.dart';
 import 'package:my_movie/features/movies/domain/entities/movie.dart';
-import 'package:my_movie/features/movies/presentation/widgets/movie_detail/movie_detail_bottom_actions.dart';
 import 'package:my_movie/features/movies/presentation/widgets/movie_detail/movie_detail_info.dart';
 import 'package:my_movie/features/movies/presentation/widgets/movie_detail/cast_section.dart';
 import 'package:my_movie/features/shows/presentation/widgets/season_episode_section.dart';
-import 'package:my_movie/features/movies/presentation/widgets/movie_detail/play_trailer_button.dart';
-import 'package:my_movie/features/movies/presentation/widgets/movie_detail/section_divider.dart';
 import 'package:my_movie/features/movies/presentation/widgets/movie_detail/recommendations_section.dart';
 
 
@@ -111,7 +108,8 @@ class _ShowDetailPageState extends State<ShowDetailPage> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final uid = FirebaseAuth.instance.currentUser?.uid;
-    if (_isLoading) return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    // A title we already know shows at once; details fill in.
+    if (_isLoading && widget.show == null) return const Scaffold(body: Center(child: CircularProgressIndicator()));
     final currentShow = widget.show ?? Movie(
       id: widget.showId,
       title: _details?['name'] as String? ?? '',
@@ -131,16 +129,16 @@ class _ShowDetailPageState extends State<ShowDetailPage> {
           physics: const BouncingScrollPhysics(),
           slivers: [
             SliverAppBar(
-              expandedHeight: AppSizing.hp(context, 30).clamp(220, 400), pinned: true,
+              expandedHeight: AppSizing.hp(context, 34).clamp(240, 420), pinned: true,
               backgroundColor: theme.scaffoldBackgroundColor,
               flexibleSpace: FlexibleSpaceBar(
                 background: Stack(fit: StackFit.expand, children: [
                   _hasTrailer && !_trailerBlocked && _ytController != null
                       ? YoutubePlayer(controller: _ytController!)
                       : TrailerFallback(imageUrl: currentShow.fullBackdropUrl),
-                  IgnorePointer(child: Container(decoration: const BoxDecoration(
+                  IgnorePointer(child: Container(decoration: BoxDecoration(
                     gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter,
-                      colors: [Colors.transparent, Color(0xB007090F), Color(0xFF07090F)], stops: [0.0, 0.5, 1.0]),
+                      colors: [Colors.transparent, theme.scaffoldBackgroundColor.withValues(alpha: 0), theme.scaffoldBackgroundColor], stops: const [0.0, 0.55, 1.0]),
                   ))),
                 ]),
               ),
@@ -149,19 +147,14 @@ class _ShowDetailPageState extends State<ShowDetailPage> {
               child: Padding(
                 padding: EdgeInsets.fromLTRB(AppSizing.safeHorizontal(context), 8, AppSizing.safeHorizontal(context), 0),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  if (_hasTrailer) ...[const SizedBox(height: 20), PlayTrailerButton(trailerKey: _trailerKey)],
+                  MovieDetailInfo(movie: currentShow, uid: uid, overview: _details?['overview'], trailerKey: _hasTrailer ? _trailerKey : null),
                   const SizedBox(height: 28),
-                  MovieDetailInfo(movie: currentShow, uid: uid, overview: _details?['overview']),
                   CastSection(cast: _cast, crew: _crew),
                   const SizedBox(height: 32),
                   SeasonEpisodeSection(
                     showId: widget.showId,
                     seasons: (_details?['seasons'] as List? ?? []),
                   ),
-                  const SizedBox(height: 32),
-                  SectionDivider(color: theme.dividerColor),
-                  const SizedBox(height: 20),
-                  MovieDetailBottomActions(movie: currentShow, uid: uid),
                   const SizedBox(height: 32),
                   RecommendationsSection(movies: _recommendations),
                   const SizedBox(height: 40),

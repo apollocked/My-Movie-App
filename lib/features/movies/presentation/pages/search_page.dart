@@ -7,7 +7,6 @@ import 'package:my_movie/core/utils/locale_utils.dart';
 import 'package:my_movie/features/movies/presentation/blocs/settings_cubit/settings_cubit.dart';
 import 'package:my_movie/core/di/injection.dart';
 import 'package:my_movie/core/localization/translations.dart';
-import 'package:my_movie/core/theme/app_colors.dart';
 import 'package:my_movie/core/utils/responsive.dart';
 import 'package:my_movie/features/movies/data/services/search_history_service.dart';
 import 'package:my_movie/features/movies/presentation/blocs/search_bloc/search_bloc.dart';
@@ -19,7 +18,7 @@ import 'package:my_movie/features/movies/presentation/widgets/movie_poster_card.
 import 'package:my_movie/features/movies/presentation/widgets/search/search_field.dart';
 import 'package:my_movie/features/movies/presentation/widgets/search/search_filter_chips.dart';
 import 'package:my_movie/features/movies/presentation/widgets/search/search_history_section.dart';
-import 'package:my_movie/features/movies/presentation/widgets/search/category_browser_button.dart';
+import 'package:my_movie/features/movies/presentation/widgets/search/category_browser.dart';
 
 class SearchPage extends StatefulWidget {
   const SearchPage({super.key});
@@ -108,30 +107,21 @@ class _SearchPageState extends State<SearchPage> {
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
       appBar: AppBar(
-        title: Row(
-          children: [
-            Container(
-              width: 6, height: 24,
-              decoration: BoxDecoration(
-                gradient: AppColors.primaryGradient,
-                borderRadius: BorderRadius.circular(3),
-              ),
-            ),
-            const SizedBox(width: 12),
-            Text(t.search.explore, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
-          ],
-        ),
+        titleSpacing: 20,
+        title: Text(t.search.explore,
+            style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w800)),
       ),
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
+              padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
               child: SearchField(
                   controller: _searchController, onChanged: _onSearchChanged),
             ),
-            const SizedBox(height: 16),
+            // These narrow a search, so they appear once there is one.
+            if (!_showHistory) ...[
             SearchFilterChips(
                 selectedFilter: _selectedFilter,
                 onFilterChanged: _onFilterChanged),
@@ -150,7 +140,8 @@ class _SearchPageState extends State<SearchPage> {
                 }
               },
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 4),
+            ],
             Expanded(child: _buildMovieSearch(bottom)),
           ],
         ),
@@ -169,21 +160,28 @@ class _SearchPageState extends State<SearchPage> {
               subtitle: t.search.no_results_subtitle);
         }
         return GridView.builder(
-          padding: EdgeInsets.fromLTRB(20, 20, 20, bottom + 120),
+          padding: EdgeInsets.fromLTRB(20, 12, 20, bottom + 120),
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: AppSizing.gridColumns(context, mobile: 2, tablet: 3, desktop: 4).toInt(),
-              childAspectRatio: 0.65,
-              crossAxisSpacing: 16,
-              mainAxisSpacing: 16),
+              crossAxisCount: AppSizing.gridColumns(context, mobile: 3, tablet: 4, desktop: 6).toInt(),
+              childAspectRatio: 0.67,
+              crossAxisSpacing: 10,
+              mainAxisSpacing: 10),
           itemCount: state.results.length,
           itemBuilder: (context, index) {
             final movie = state.results[index];
             return PressScale(
               child: InkWell(
-                  key: ValueKey('search_${movie.id}'),
-                  onTap: () => context.push('/movie/${movie.id}', extra: movie),
-                  borderRadius: BorderRadius.circular(20),
-                  child: MoviePosterCard(movie: movie)));
+                  key: ValueKey('search_${movie.isShow}_${movie.isPerson}_${movie.id}'),
+                  onTap: () => movie.isPerson
+                      ? context.push('/person/${movie.id}', extra: {
+                          'name': movie.title,
+                          'profilePath': movie.posterPath
+                        })
+                      : context.push(
+                          '/${movie.isShow ? 'show' : 'movie'}/${movie.id}',
+                          extra: movie),
+                  borderRadius: BorderRadius.circular(14),
+                  child: MoviePosterCard(movie: movie, fillWidth: true)));
           },
         );
       }
@@ -222,11 +220,11 @@ class _SearchPageState extends State<SearchPage> {
                 },
                 onTap: _executeSearch,
               ),
-            const CategoryBrowserButton(),
+            const CategoryBrowser(),
           ],
         );
       }
-      return const CategoryBrowserButton();
+      return const SizedBox.shrink();
     });
   }
 }
@@ -254,9 +252,8 @@ class _LanguageFilterChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     return SizedBox(
-      height: 36,
+      height: 40,
       child: ListView(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -265,22 +262,9 @@ class _LanguageFilterChip extends StatelessWidget {
           return Padding(
             padding: const EdgeInsetsDirectional.only(end: 6),
             child: FilterChip(
-              label: Text(lang.$2,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: isSelected
-                        ? theme.primaryColor
-                        : theme.textTheme.bodySmall?.color,
-                  )),
+              label: Text(lang.$2),
               selected: isSelected,
-              selectedColor: AppColors.primaryRed.withValues(alpha: 0.15),
-              checkmarkColor: theme.primaryColor,
-              backgroundColor: Colors.transparent,
-              side: BorderSide(
-                  color: isSelected
-                      ? AppColors.primaryRed.withValues(alpha: 0.5)
-                      : (theme.brightness == Brightness.dark
-                          ? AppColors.darkBorder
-                          : AppColors.lightBorder)),
+              showCheckmark: false,
               onSelected: (_) => onChanged(isSelected ? null : lang.$1),
             ),
           );

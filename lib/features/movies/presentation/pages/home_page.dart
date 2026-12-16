@@ -1,20 +1,18 @@
-import 'dart:async';
-
-import 'package:firebase_remote_config/firebase_remote_config.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:my_movie/core/di/injection.dart';
 import 'package:my_movie/core/network/api_client.dart';
-import 'package:my_movie/core/theme/app_colors.dart';
 import 'package:my_movie/core/utils/locale_utils.dart';
+import 'package:my_movie/core/utils/responsive.dart';
 import 'package:my_movie/features/movies/presentation/blocs/settings_cubit/settings_cubit.dart';
 import 'package:my_movie/features/movies/presentation/blocs/settings_cubit/settings_state.dart';
 import 'package:my_movie/features/movies/presentation/blocs/movie_bloc/movie_bloc.dart';
 import 'package:my_movie/features/movies/presentation/blocs/movie_bloc/movie_event.dart';
 import 'package:my_movie/features/movies/presentation/widgets/watch_later_row.dart';
+import 'package:my_movie/features/movies/presentation/widgets/home/content_toggle.dart';
 import 'package:my_movie/features/movies/presentation/widgets/home/home_hero_section.dart';
 import 'package:my_movie/features/movies/presentation/widgets/home/home_categories_section.dart';
-import 'package:my_movie/features/movies/presentation/widgets/home/content_type_pill.dart';
 import 'package:my_movie/features/shows/presentation/blocs/show_bloc/show_bloc.dart';
 import 'package:my_movie/features/shows/presentation/blocs/show_bloc/show_event.dart';
 import 'package:my_movie/features/shows/presentation/cubit/content_type_cubit.dart';
@@ -29,10 +27,9 @@ class MovieHomePage extends StatefulWidget {
 }
 
 class _MovieHomePageState extends State<MovieHomePage> {
-  final remoteConfig = FirebaseRemoteConfig.instance;
-  bool isloading = false;
-
-  StreamSubscription<RemoteConfigUpdate>? _configSubscription;
+  final _scroll = ScrollController();
+  // True once the hero has scrolled under the header.
+  final _solidHeader = ValueNotifier(false);
 
   @override
   void initState() {
@@ -42,34 +39,16 @@ class _MovieHomePageState extends State<MovieHomePage> {
         language: getTmdbLanguageCode(locale)));
     context.read<ShowBloc>().add(LoadShowsByCategory('Trending',
         language: getTmdbLanguageCode(locale)));
-
-    initRemoteConfig();
-  }
-
-  Future<void> initRemoteConfig() async {
-    if (!mounted) return;
-    setState(() => isloading = true);
-    try {
-      await remoteConfig.setDefaults({'name': 'My Movie'});
-      await remoteConfig.setConfigSettings(RemoteConfigSettings(
-        fetchTimeout: const Duration(seconds: 10),
-        minimumFetchInterval: const Duration(seconds: 10),
-      ));
-      await remoteConfig.fetchAndActivate();
-      _configSubscription = remoteConfig.onConfigUpdated.listen((event) async {
-        await remoteConfig.activate();
-        if (mounted) setState(() {});
-      });
-    } catch (e) {
-      debugPrint('HomePage.initRemoteConfig error: $e');
-    } finally {
-      if (mounted) setState(() => isloading = false);
-    }
+    _scroll.addListener(() {
+      final threshold = AppSizing.hp(context, 72).clamp(460.0, 680.0) - 140;
+      _solidHeader.value = _scroll.offset > threshold;
+    });
   }
 
   @override
   void dispose() {
-    _configSubscription?.cancel();
+    _scroll.dispose();
+    _solidHeader.dispose();
     super.dispose();
   }
 
@@ -78,34 +57,12 @@ class _MovieHomePageState extends State<MovieHomePage> {
     final theme = Theme.of(context);
     final movieBloc = context.read<MovieBloc>();
     final showBloc = context.read<ShowBloc>();
-    final locale = context.watch<SettingsCubit>().state.locale;
+    final locale = context.select((SettingsCubit c) => c.state.locale);
     final contentType = context.watch<ContentTypeCubit>().state;
     final isMovies = contentType == ContentType.movies;
-    final bottom = MediaQuery.of(context).padding.bottom;
+    final padding = MediaQuery.of(context).padding;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Container(
-                  width: 6, height: 24,
-                  decoration: BoxDecoration(
-                    gradient: AppColors.primaryGradient,
-                    borderRadius: BorderRadius.circular(3),
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Text(remoteConfig.getString('name'),
-                    style: theme.textTheme.titleLarge
-                        ?.copyWith(fontWeight: FontWeight.w700)),
-              ],
-            ),
-          ],
-        ),
-      ),
       backgroundColor: theme.scaffoldBackgroundColor,
       body: BlocListener<SettingsCubit, SettingsState>(
         listenWhen: (previous, current) => previous.locale != current.locale,
@@ -114,60 +71,89 @@ class _MovieHomePageState extends State<MovieHomePage> {
           movieBloc.add(LoadMoviesByCategory('Trending', language: lang));
           context.read<ShowBloc>().add(LoadShowsByCategory('Trending', language: lang));
         },
-        child: Column(
+        child: Stack(
           children: [
-            const ContentTypePill(),
-            Expanded(
-              child: isloading
-                  ? const Center(child: CircularProgressIndicator())
-                  : SafeArea(
-                      top: false,
-                      child: RefreshIndicator(
-                        color: theme.primaryColor,
-                        onRefresh: () async {
-                          final lang = getTmdbLanguageCode(locale);
-                          movieBloc.add(LoadMoviesByCategory('Trending', language: lang));
-                          showBloc.add(LoadShowsByCategory('Trending', language: lang));
-                        },
-                        child: SingleChildScrollView(
-                          physics: const BouncingScrollPhysics(),
-                          child: isMovies
-                              ? _buildMovieContent(bottom)
-                              : _buildShowContent(bottom),
-                        ),
-                      ),
-                    ),
+            RefreshIndicator(
+              color: theme.colorScheme.onSurface,
+              edgeOffset: padding.top + 56,
+              onRefresh: () async {
+                ApiClient.clearCache();
+                final lang = getTmdbLanguageCode(locale);
+                movieBloc.add(LoadMoviesByCategory('Trending', language: lang));
+                showBloc.add(LoadShowsByCategory('Trending', language: lang));
+              },
+              child: CustomScrollView(
+                controller: _scroll,
+                physics: const AlwaysScrollableScrollPhysics(
+                    parent: BouncingScrollPhysics()),
+                slivers: [
+                  SliverToBoxAdapter(
+                    child: isMovies
+                        ? const HomeHeroSection()
+                        : const show_widgets.ShowHomeHeroSection(),
+                  ),
+                  const SliverToBoxAdapter(child: SizedBox(height: 16)),
+                  const SliverToBoxAdapter(child: WatchLaterRow()),
+                  if (isMovies)
+                    HomeCategoriesSection(apiClient: movieBloc.apiClient)
+                  else
+                    show_widgets.ShowHomeCategoriesSection(
+                        apiClient: getIt<ApiClient>()),
+                  SliverToBoxAdapter(
+                      child: SizedBox(height: padding.bottom + 120)),
+                ],
+              ),
             ),
+            Positioned(
+                top: 0,
+                left: 0,
+                right: 0,
+                child: _buildHeader(theme, padding.top)),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildMovieContent(double bottom) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const HomeHeroSection(),
-        const SizedBox(height: 16),
-        const WatchLaterRow(),
-        HomeCategoriesSection(apiClient: context.read<MovieBloc>().apiClient),
-        SizedBox(height: bottom + 120),
-      ],
-    );
-  }
-
-  Widget _buildShowContent(double bottom) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const show_widgets.ShowHomeHeroSection(),
-        const SizedBox(height: 16),
-        const WatchLaterRow(),
-        show_widgets.ShowHomeCategoriesSection(apiClient: getIt<ApiClient>()),
-        SizedBox(height: bottom + 120),
-      ],
+  Widget _buildHeader(ThemeData theme, double top) {
+    return ValueListenableBuilder<bool>(
+      valueListenable: _solidHeader,
+      builder: (context, solid, _) {
+        final fg = solid ? theme.colorScheme.onSurface : Colors.white;
+        return AnnotatedRegion<SystemUiOverlayStyle>(
+          value: solid && theme.brightness == Brightness.light
+              ? SystemUiOverlayStyle.dark
+              : SystemUiOverlayStyle.light,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 200),
+            padding: EdgeInsetsDirectional.fromSTEB(20, top + 8, 12, 8),
+            decoration: BoxDecoration(
+              color: solid
+                  ? theme.scaffoldBackgroundColor
+                  : Colors.transparent,
+              border: Border(
+                bottom: BorderSide(
+                    color: solid ? theme.dividerColor : Colors.transparent,
+                    width: 0.5),
+              ),
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    'My Movie',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.titleLarge?.copyWith(
+                        color: fg, fontWeight: FontWeight.w800),
+                  ),
+                ),
+                ContentToggle(solid: solid),
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 }
-

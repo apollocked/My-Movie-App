@@ -22,6 +22,14 @@
           }
         },
         {
+          "client_id": "68723194042-qqv058hhbu9a0omtsf3sgdm4oqccovi3.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.apollo.my_movies",
+            "certificate_hash": "230ec3af9f12acbd94eef80b0a9f3b553d1627ce"
+          }
+        },
+        {
           "client_id": "68723194042-sn8n7rv6eicl3o19aerevcdug8ntpge6.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {

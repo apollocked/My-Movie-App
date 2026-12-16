@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:my_movie/common/widgets/animated_button.dart';
 import 'package:my_movie/core/localization/translations.dart';
-import 'package:my_movie/core/theme/app_colors.dart';
 
 class ErrorSwipeView extends StatelessWidget {
   final String message;
@@ -17,13 +16,12 @@ class ErrorSwipeView extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.error_outline_rounded, size: 64, color: AppColors.errorRed.withValues(alpha: 0.7)),
+            Icon(Icons.error_outline_rounded, size: 64, color: Theme.of(context).hintColor),
             const SizedBox(height: 16),
             Text(t.swipe.error_title, style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
             const SizedBox(height: 8),
             Text(message, textAlign: TextAlign.center,
-                style: TextStyle(color: Theme.of(context).brightness == Brightness.dark
-                    ? AppColors.textSecondaryDark : AppColors.textSecondaryLight)),
+                style: TextStyle(color: Theme.of(context).hintColor)),
             const SizedBox(height: 24),
             AnimatedButton(text: t.swipe.retry, onPressed: onRetry,
                 icon: Icons.refresh_rounded),
@@ -49,8 +47,7 @@ class EmptySwipeView extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Icon(Icons.sentiment_dissatisfied_rounded, size: 64,
-                color: Theme.of(context).brightness == Brightness.dark
-                    ? AppColors.textTertiaryDark : AppColors.textTertiaryLight),
+                color: Theme.of(context).hintColor),
             const SizedBox(height: 16),
             Text(message, textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
@@ -79,7 +76,6 @@ class AllSwipedView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
 
     return Center(
       child: Padding(
@@ -88,14 +84,14 @@ class AllSwipedView extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Icon(Icons.check_circle_outline_rounded, size: 80,
-                color: AppColors.successGreen.withValues(alpha: 0.8)),
+                color: theme.colorScheme.onSurface),
             const SizedBox(height: 20),
             Text(t.swipe.all_caught_up,
                 style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700)),
             const SizedBox(height: 8),
             Text(count == 0 ? t.swipe.no_movies_added
                 : '$count ${count == 1 ? t.swipe.movie_added : t.swipe.movies_added}',
-                style: TextStyle(color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight)),
+                style: TextStyle(color: theme.hintColor)),
             const SizedBox(height: 40),
             AnimatedButton(
               text: t.swipe.change_filters,
@@ -109,6 +105,7 @@ class AllSwipedView extends StatelessWidget {
               onPressed: onViewWatchLater,
               icon: Icons.watch_later_rounded,
               height: 50,
+              borderColor: theme.colorScheme.outline,
             ),
           ],
         ),
