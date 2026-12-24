@@ -40,6 +40,8 @@ void main() async {
         .then((_) async {
       FlutterError.onError =
           FirebaseCrashlytics.instance.recordFlutterFatalError;
+      // Loads the saved language and theme, so the first screen already uses them.
+      getIt<SettingsCubit>();
       authBloc = getIt<AuthBloc>()..add(const AuthCheckRequested());
       // The native splash stays up until the first frame, so the app opens straight
       // on onboarding or Home. AuthBloc guarantees the check ends within 3 seconds.
