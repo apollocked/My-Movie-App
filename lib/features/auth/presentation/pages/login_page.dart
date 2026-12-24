@@ -51,7 +51,7 @@ class _LoginPageState extends State<LoginPage> {
         listener: (context, state) {
           if (state is Authenticated) {
             context.go('/');
-          } else if (state is Unauthenticated && state.message != null) {
+          } else if (state.message != null) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 content: Text(state.message!),

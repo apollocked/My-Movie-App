@@ -30,21 +30,16 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   }) : super(AuthInitial()) {
     _userSubscription = authRepository.currentUser.listen((user) {
       add(AuthStatusChanged(user));
-    });
+    }, onError: addError);
 
     on<AuthCheckRequested>((event, emit) async {
-      final prefs = await SharedPreferences.getInstance();
-      final isGuest = prefs.getBool('is_guest') ?? false;
-      final hasSeenOnboarding = prefs.getBool('has_seen_onboarding') ?? false;
-
-      final user = await authRepository.currentUser.first;
-      if (user != null) {
-        emit(Authenticated(user));
-      } else if (isGuest || hasSeenOnboarding) {
-        // If they already chose guest or have seen onboarding, don't force them back to it
-        emit(const AuthGuest());
-      } else {
-        emit(const Unauthenticated());
+      try {
+        emit(await _checkLogin().timeout(const Duration(seconds: 3)));
+      } catch (e, stackTrace) {
+        addError(e, stackTrace);
+        // main() holds the splash until this check ends, so it must always end.
+        // A late answer still arrives through AuthStatusChanged.
+        if (state is AuthInitial) emit(const AuthGuest());
       }
     });
 
@@ -68,11 +63,12 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
 
     on<LoginRequested>((event, emit) async {
       if (_loginLimiter.isBlocked) {
-        emit(Unauthenticated(
-            message: 'Too many login attempts. Please wait ${_loginLimiter.remainingAttempts} minute.'));
+        emit(_failed(state,
+            'Too many login attempts. Please wait ${_loginLimiter.remainingAttempts} minute.'));
         return;
       }
       _loginLimiter.recordAttempt();
+      final before = state;
       emit(AuthLoading());
       try {
         final user =
@@ -82,17 +78,18 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         await prefs.setBool('has_seen_onboarding', true);
         emit(Authenticated(user));
       } catch (e) {
-        emit(Unauthenticated(message: 'Login failed. Please check your credentials.'));
+        emit(_failed(before, 'Login failed. Please check your credentials.'));
       }
     });
 
     on<SignupRequested>((event, emit) async {
       if (_signupLimiter.isBlocked) {
-        emit(Unauthenticated(
-            message: 'Too many signup attempts. Please wait a minute.'));
+        emit(_failed(state,
+            'Too many signup attempts. Please wait a minute.'));
         return;
       }
       _signupLimiter.recordAttempt();
+      final before = state;
       emit(AuthLoading());
       try {
         final user =
@@ -102,7 +99,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         await prefs.setBool('has_seen_onboarding', true);
         emit(Authenticated(user));
       } catch (e) {
-        emit(Unauthenticated(message: 'Account creation failed. Please try again.'));
+        emit(_failed(before, 'Account creation failed. Please try again.'));
       }
     });
 
@@ -114,6 +111,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     });
 
     on<GoogleLoginRequested>((event, emit) async {
+      final before = state;
       emit(AuthLoading());
       try {
         final user = await googleLoginUseCase();
@@ -125,7 +123,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         final message = e.toString().contains('cancelled')
             ? 'Google sign-in was cancelled.'
             : 'Google sign-in failed. Please try again.';
-        emit(Unauthenticated(message: message));
+        emit(_failed(before, message));
       }
     });
 
@@ -137,6 +135,23 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       await prefs.setBool('is_guest', true);
       emit(const AuthGuest());
     });
+  }
+
+  /// A guest stays a guest: the router sends [Unauthenticated] to onboarding.
+  AuthState _failed(AuthState before, String message) => before is AuthGuest
+      ? AuthGuest(message: message)
+      : Unauthenticated(message: message);
+
+  Future<AuthState> _checkLogin() async {
+    final prefs = await SharedPreferences.getInstance();
+    final isGuest = prefs.getBool('is_guest') ?? false;
+    final hasSeenOnboarding = prefs.getBool('has_seen_onboarding') ?? false;
+
+    final user = await authRepository.currentUser.first;
+    if (user != null) return Authenticated(user);
+    // If they already chose guest or have seen onboarding, don't force them back to it
+    if (isGuest || hasSeenOnboarding) return const AuthGuest();
+    return const Unauthenticated();
   }
 
   @override

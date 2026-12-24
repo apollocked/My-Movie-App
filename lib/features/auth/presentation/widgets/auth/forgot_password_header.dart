@@ -8,7 +8,7 @@ class ForgotPasswordHeader extends StatelessWidget {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Center(child: Image.asset('assets/icon.png', height: 85)),
+        Center(child: Image.asset('assets/logo.png', height: 85)),
         SizedBox(height: 24),
         Text(t.auth.reset_subtitle,
             textAlign: TextAlign.center,

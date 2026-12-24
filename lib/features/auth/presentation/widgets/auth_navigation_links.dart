@@ -36,7 +36,7 @@ class AuthNavigationLinks extends StatelessWidget {
                 style: theme.textTheme.bodyMedium
                     ?.copyWith(color: theme.hintColor)),
             TextButton(
-              onPressed: () => context.go(linkRoute),
+              onPressed: () => context.pushReplacement(linkRoute),
               child: Text(linkText),
             ),
           ],

@@ -32,7 +32,7 @@ class AuthPromptSheet extends StatelessWidget {
             child: FilledButton(
               onPressed: () {
                 Navigator.pop(context);
-                context.go('/login');
+                context.push('/login');
               },
               child: Text(t.movie_detail.prompts.go_to_login),
             ),

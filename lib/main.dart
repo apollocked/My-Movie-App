@@ -19,6 +19,7 @@ import 'package:my_movie/features/movies/presentation/blocs/settings_cubit/setti
 import 'package:my_movie/core/network/connectivity_cubit/connectivity_cubit.dart';
 import 'package:my_movie/features/auth/presentation/blocs/auth_bloc.dart';
 import 'package:my_movie/features/auth/presentation/blocs/auth_event.dart';
+import 'package:my_movie/features/auth/presentation/blocs/auth_state.dart';
 import 'package:my_movie/features/recommendations/presentation/blocs/recommendation_bloc.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:my_movie/common/widgets/offline_wrapper.dart';
@@ -37,7 +38,11 @@ void main() async {
     configureDependencies(),
   ]);
   FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
-  runApp(const MyApp());
+  final authBloc = getIt<AuthBloc>()..add(const AuthCheckRequested());
+  // The native splash stays up until the first frame, so the app opens straight
+  // on onboarding or Home. AuthBloc guarantees the check ends within 3 seconds.
+  await authBloc.stream.firstWhere((state) => state is! AuthInitial);
+  runApp(MyApp(authBloc: authBloc));
 }
 
 class _LocaleRefreshNotifier extends ChangeNotifier {
@@ -45,7 +50,8 @@ class _LocaleRefreshNotifier extends ChangeNotifier {
 }
 
 class MyApp extends StatefulWidget {
-  const MyApp({super.key});
+  final AuthBloc authBloc;
+  const MyApp({super.key, required this.authBloc});
   @override
   State<MyApp> createState() => _MyAppState();
 }
@@ -69,7 +75,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    _authBloc = getIt<AuthBloc>()..add(const AuthCheckRequested());
+    _authBloc = widget.authBloc;
     _movieBloc = getIt<MovieBloc>();
     _searchBloc = getIt<SearchBloc>();
     _recommendationBloc = getIt<RecommendationBloc>();

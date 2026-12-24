@@ -2,6 +2,9 @@ import '../../domain/entities/user_entity.dart';
 
 abstract class AuthState {
   const AuthState();
+
+  /// Why the last sign-in attempt failed.
+  String? get message => null;
 }
 
 class AuthInitial extends AuthState {}
@@ -22,10 +25,13 @@ class Authenticated extends AuthState {
 }
 
 class AuthGuest extends AuthState {
-  const AuthGuest();
+  @override
+  final String? message;
+  const AuthGuest({this.message});
 }
 
 class Unauthenticated extends AuthState {
+  @override
   final String? message;
   const Unauthenticated({this.message});
 

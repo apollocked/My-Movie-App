@@ -52,13 +52,13 @@ class GuestProfileView extends StatelessWidget {
       children: [
         AnimatedButton(
           text: t.auth.login,
-          onPressed: () => context.go('/login'),
+          onPressed: () => context.push('/login'),
         ),
         const SizedBox(height: 12),
         SizedBox(
           width: double.infinity,
           child: OutlinedButton(
-            onPressed: () => context.go('/signup'),
+            onPressed: () => context.push('/signup'),
             child: Text(t.auth.create_account),
           ),
         ),
