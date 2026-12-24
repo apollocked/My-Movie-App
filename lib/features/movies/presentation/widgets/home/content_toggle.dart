@@ -18,7 +18,8 @@ class ContentToggle extends StatelessWidget {
     final labels = context.t.search.filters;
     final track = solid
         ? theme.colorScheme.onSurface.withValues(alpha: 0.08)
-        : Colors.white.withValues(alpha: 0.16);
+        // Dark, so white labels stay readable over a bright poster.
+        : Colors.black.withValues(alpha: 0.35);
     final idleText =
         solid ? theme.colorScheme.onSurface.withValues(alpha: 0.7) : Colors.white;
     final activeBg = solid ? theme.colorScheme.primary : Colors.white;
@@ -36,7 +37,7 @@ class ContentToggle extends StatelessWidget {
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 200),
             constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 6),
             decoration: BoxDecoration(
               color: selected ? activeBg : Colors.transparent,
               borderRadius: BorderRadius.circular(22),

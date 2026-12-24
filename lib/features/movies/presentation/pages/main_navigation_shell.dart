@@ -37,6 +37,8 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
 
   @override
   Widget build(BuildContext context) {
+    final bottom = MediaQuery.paddingOf(context).bottom;
+    final background = Theme.of(context).scaffoldBackgroundColor;
     return BlocListener<AuthBloc, AuthState>(
       listenWhen: (prev, cur) =>
           (prev is AuthInitial || prev is Unauthenticated) &&
@@ -52,10 +54,31 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
           body: Stack(
             children: [
               widget.navigationShell,
+              // Out of the way while typing.
+              if (MediaQuery.viewInsetsOf(context).bottom == 0) ...[
+              // Fades the page out behind the bar, so no text is cut in half.
               Positioned(
-                bottom: 15.0 + MediaQuery.paddingOf(context).bottom,
-                left: 10.0,
-                right: 10.0,
+                bottom: 0,
+                left: 0,
+                right: 0,
+                height: 110.0 + bottom,
+                child: IgnorePointer(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [background.withValues(alpha: 0), background],
+                        stops: const [0, 0.8],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              Positioned(
+                bottom: bottom,
+                left: 0,
+                right: 0,
                 child: GlassNavBar(
                   currentIndex: widget.navigationShell.currentIndex,
                   onItemTapped: (index) {
@@ -67,6 +90,7 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
                   showcaseKeys: _tabKeys,
                 ),
               ),
+              ],
             ],
           ),
         ),

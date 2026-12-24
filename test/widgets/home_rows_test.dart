@@ -109,7 +109,7 @@ void main() {
 
     final ids = tester
         .widgetList<MoviePosterCard>(find.byType(MoviePosterCard))
-        .map((c) => c.movie.id);
+        .map((c) => c.movie!.id);
     // 11 is past the ten that /a leads with, so it is still new here.
     expect(ids, [20, 21, 11, 22, 1, 2]);
   });

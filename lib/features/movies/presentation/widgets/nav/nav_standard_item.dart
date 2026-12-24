@@ -34,9 +34,7 @@ class NavStandardItem extends StatelessWidget {
         onTap: onTap,
         behavior: HitTestBehavior.opaque,
         child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 8,
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: 2),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.center,
@@ -78,9 +76,7 @@ class NavStandardItem extends StatelessWidget {
                   ],
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 5),
-                child: AnimatedDefaultTextStyle(
+              AnimatedDefaultTextStyle(
                   duration: const Duration(milliseconds: 200),
                   style: (Theme.of(context).textTheme.labelMedium ??
                           const TextStyle())
@@ -99,7 +95,6 @@ class NavStandardItem extends StatelessWidget {
                     ),
                   ),
                 ),
-              ),
             ],
           ),
         ),

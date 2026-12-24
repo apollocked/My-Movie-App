@@ -199,7 +199,7 @@ abstract class AppLocalizations {
   /// No description provided for @search_hint.
   ///
   /// In en, this message translates to:
-  /// **'Search ...'**
+  /// **'Movies, shows, actors'**
   String get search_hint;
 
   /// No description provided for @search_no_results.
@@ -385,13 +385,13 @@ abstract class AppLocalizations {
   /// No description provided for @settings_lang_ku.
   ///
   /// In en, this message translates to:
-  /// **'Kurdish'**
+  /// **'کوردی'**
   String get settings_lang_ku;
 
   /// No description provided for @settings_lang_ar.
   ///
   /// In en, this message translates to:
-  /// **'Arabic'**
+  /// **'العربية'**
   String get settings_lang_ar;
 
   /// No description provided for @settings_privacy_policy.
@@ -493,7 +493,7 @@ abstract class AppLocalizations {
   /// No description provided for @auth_login.
   ///
   /// In en, this message translates to:
-  /// **'Login'**
+  /// **'Log In'**
   String get auth_login;
 
   /// No description provided for @auth_signup.
@@ -889,7 +889,7 @@ abstract class AppLocalizations {
   /// No description provided for @movie_detail_rate_movie.
   ///
   /// In en, this message translates to:
-  /// **'Rate Movie'**
+  /// **'Rate'**
   String get movie_detail_rate_movie;
 
   /// No description provided for @movie_detail_added_to_favorites.
@@ -931,7 +931,7 @@ abstract class AppLocalizations {
   /// No description provided for @movie_detail_prompts_rate_title.
   ///
   /// In en, this message translates to:
-  /// **'Rate this Movie'**
+  /// **'Your rating'**
   String get movie_detail_prompts_rate_title;
 
   /// No description provided for @movie_detail_prompts_slide_to_rate.
@@ -1465,7 +1465,7 @@ abstract class AppLocalizations {
   /// No description provided for @connectivity_description.
   ///
   /// In en, this message translates to:
-  /// **'Please check your internet connection and try again. My Movie app requires an active internet connection to function properly.'**
+  /// **'Please check your internet connection and try again. My Movies requires an active internet connection to function properly.'**
   String get connectivity_description;
 
   /// No description provided for @connectivity_troubleshooting_title.
@@ -1477,25 +1477,25 @@ abstract class AppLocalizations {
   /// No description provided for @connectivity_tips_airplane_mode.
   ///
   /// In en, this message translates to:
-  /// **'✓ Turn off airplane mode'**
+  /// **'Turn off airplane mode'**
   String get connectivity_tips_airplane_mode;
 
   /// No description provided for @connectivity_tips_check_data.
   ///
   /// In en, this message translates to:
-  /// **'✓ Check WiFi or mobile data'**
+  /// **'Check WiFi or mobile data'**
   String get connectivity_tips_check_data;
 
   /// No description provided for @connectivity_tips_move_closer.
   ///
   /// In en, this message translates to:
-  /// **'✓ Move closer to WiFi router'**
+  /// **'Move closer to WiFi router'**
   String get connectivity_tips_move_closer;
 
   /// No description provided for @connectivity_tips_restart_device.
   ///
   /// In en, this message translates to:
-  /// **'✓ Restart your device'**
+  /// **'Restart your device'**
   String get connectivity_tips_restart_device;
 
   /// No description provided for @connectivity_check_connection.
@@ -1717,7 +1717,7 @@ abstract class AppLocalizations {
   /// No description provided for @swipe_minimum_rating.
   ///
   /// In en, this message translates to:
-  /// **'Minimum Rating'**
+  /// **'Rating'**
   String get swipe_minimum_rating;
 
   /// No description provided for @swipe_release_year.

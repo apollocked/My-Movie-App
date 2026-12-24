@@ -59,8 +59,10 @@ class _MovieDetailPageState extends State<MovieDetailPage> {
         _ytSubscription?.cancel();
         _ytController = YoutubePlayerController(
             params: const YoutubePlayerParams(showControls: true, showFullscreenButton: true, mute: false));
-        _ytController!.loadVideoById(videoId: trailerKey);
-        if (widget.autoPlayTrailer) _ytController!.playVideo();
+        // Loading starts the sound; only "Watch trailer" may do that.
+        widget.autoPlayTrailer
+            ? _ytController!.loadVideoById(videoId: trailerKey)
+            : _ytController!.cueVideoById(videoId: trailerKey);
         _ytSubscription = _ytController!.stream.listen((value) {
           if (mounted && value.error != YoutubeError.none) setState(() => _trailerBlocked = true);
         });

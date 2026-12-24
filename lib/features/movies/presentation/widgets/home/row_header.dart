@@ -18,7 +18,8 @@ class RowHeader extends StatelessWidget {
           children: [
             Expanded(
               child: Text(title,
-                  maxLines: 2,
+                  // "Because you saved" ends with the film's name.
+                  maxLines: 3,
                   overflow: TextOverflow.ellipsis,
                   style: theme.textTheme.titleLarge
                       ?.copyWith(fontWeight: FontWeight.w800)),

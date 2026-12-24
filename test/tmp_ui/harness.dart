@@ -178,6 +178,7 @@ void runShots(String name, String code, ThemeMode mode, double scale, Size size,
     }
 
     Future<void> snap(String id, GlobalKey paint) async {
+      stdout.writeln('SNAP $name $id');
       final b = paint.currentContext!.findRenderObject() as RenderRepaintBoundary;
       await tester.runAsync(() async => shots.add(await b.toImage(pixelRatio: 515 / size.width)));
       ids.add(id);
@@ -245,14 +246,14 @@ void runShots(String name, String code, ThemeMode mode, double scale, Size size,
         await tester.pump(const Duration(milliseconds: 600));
       }
       if (then != null) {
-        await then(key.currentContext!);
+        try { await then(key.currentContext!); } catch (e) { errors.add('SCRIPT $id: ${'$e'.split('\n').first}'); }
         await tester.pump();
       }
       await settle(waits);
       await snap(id, paint);
       for (final e in steps.entries) {
         screen = '$id-${e.key}';
-        await e.value(key.currentContext!);
+        try { await e.value(key.currentContext!); } catch (x) { errors.add('SCRIPT $screen: ${'$x'.split('\n').first}'); }
         await tester.pump();
         await settle(stepWaits);
         await snap(screen, paint);

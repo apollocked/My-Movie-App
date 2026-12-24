@@ -56,8 +56,9 @@ class AppTheme {
         surfaceContainerHighest: elevated,
         outline: border,
         outlineVariant: border,
-        error: AppColors.errorRed,
-        onError: Colors.white,
+        // The bright red is too pale for text on a light background.
+        error: dark ? AppColors.errorRed : const Color(0xFFC62828),
+        onError: onInk,
       ),
       textTheme: text,
       primaryTextTheme: text,
@@ -184,8 +185,11 @@ class AppTheme {
       dialogTheme: DialogThemeData(
         backgroundColor: surface,
         surfaceTintColor: Colors.transparent,
+        titleTextStyle:
+            text.titleLarge?.copyWith(color: ink, fontWeight: FontWeight.w800),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
       ),
+      sliderTheme: SliderThemeData(inactiveTrackColor: border),
       listTileTheme: ListTileThemeData(iconColor: muted, textColor: ink),
       dividerTheme: DividerThemeData(color: border, thickness: 1, space: 0),
       textSelectionTheme: TextSelectionThemeData(

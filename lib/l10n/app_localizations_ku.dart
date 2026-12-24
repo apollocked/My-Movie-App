@@ -57,7 +57,7 @@ class AppLocalizationsKu extends AppLocalizations {
   String get search_explore_caps => 'دۆزینەوە';
 
   @override
-  String get search_hint => 'بگەڕێ بۆ فیلمەکان...';
+  String get search_hint => 'فیلم، زنجیرە، ئەکتەر';
 
   @override
   String get search_no_results => 'هیچ ئەنجامێک نەدۆزرایەوە.';
@@ -148,13 +148,13 @@ class AppLocalizationsKu extends AppLocalizations {
   String get settings_dark_mode => 'دۆخی تاریک';
 
   @override
-  String get settings_lang_en => 'ئینگلیزی';
+  String get settings_lang_en => 'English';
 
   @override
   String get settings_lang_ku => 'کوردی';
 
   @override
-  String get settings_lang_ar => 'عەرەبی';
+  String get settings_lang_ar => 'العربية';
 
   @override
   String get settings_privacy_policy => 'سیاسەتی تایبەتێتی';
@@ -428,7 +428,7 @@ class AppLocalizationsKu extends AppLocalizations {
   String get movie_detail_saved => 'پاشەکەوتکرا';
 
   @override
-  String get movie_detail_rate_movie => 'نمرە بدە بە فیلمەکە';
+  String get movie_detail_rate_movie => 'نمرە بدە';
 
   @override
   String get movie_detail_added_to_favorites => 'بۆ دڵخوازەکان زیادکرا';
@@ -449,7 +449,7 @@ class AppLocalizationsKu extends AppLocalizations {
   String get movie_detail_prompts_go_to_login => 'بڕۆ بۆ لاپەڕەی چوونەژوورەوە';
 
   @override
-  String get movie_detail_prompts_rate_title => 'نمرە بدە بەم فیلمە';
+  String get movie_detail_prompts_rate_title => 'نمرەی تۆ';
 
   @override
   String get movie_detail_prompts_slide_to_rate =>
@@ -729,16 +729,16 @@ class AppLocalizationsKu extends AppLocalizations {
       'ڕێنمایی بۆ چارەسەرکردنی کێشە:';
 
   @override
-  String get connectivity_tips_airplane_mode => '✓ دۆخی فڕۆکە بکوژێنەوە';
+  String get connectivity_tips_airplane_mode => 'دۆخی فڕۆکە بکوژێنەوە';
 
   @override
-  String get connectivity_tips_check_data => '✓ WiFi یان داتای مۆبایل بپشکنە';
+  String get connectivity_tips_check_data => 'WiFi یان داتای مۆبایل بپشکنە';
 
   @override
-  String get connectivity_tips_move_closer => '✓ لە ڕاوتەری WiFi نزیکتر ببەوە';
+  String get connectivity_tips_move_closer => 'لە ڕاوتەری WiFi نزیکتر ببەوە';
 
   @override
-  String get connectivity_tips_restart_device => '✓ ئامێرەکەت ڕیستارت بکە';
+  String get connectivity_tips_restart_device => 'ئامێرەکەت ڕیستارت بکە';
 
   @override
   String get connectivity_check_connection => 'پشکنینی پەیوەندی...';
@@ -856,7 +856,7 @@ class AppLocalizationsKu extends AppLocalizations {
   String get swipe_select_genres => 'جۆرەکان هەڵبژێرە';
 
   @override
-  String get swipe_minimum_rating => 'کەمترین نمرە';
+  String get swipe_minimum_rating => 'نمرە';
 
   @override
   String get swipe_release_year => 'ساڵی بڵاوکردنەوە';

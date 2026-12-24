@@ -17,51 +17,52 @@ class CategoryBrowser extends StatelessWidget {
     final isMovies = context.watch<ContentTypeCubit>().state != ContentType.shows;
 
     final movieCats = [
-      CategoryData(t.home.top_rated, '/movie/top_rated',
-          Icons.trending_up_rounded),
+      CategoryData(t.swipe.sort_options.highest_rated, '/movie/top_rated',
+          Icons.star_rounded),
       CategoryData(t.home.now_playing, '/movie/now_playing',
           Icons.play_circle_outline_rounded),
       CategoryData(t.home.popular, '/movie/popular', Icons.whatshot_rounded),
       CategoryData(t.home.upcoming, '/movie/upcoming',
           Icons.calendar_month_rounded),
-      CategoryData(t.home.action, '/discover/movie?with_genres=28',
+      CategoryData(t.genres.g_28, '/discover/movie?with_genres=28',
           Icons.flash_on_rounded),
-      CategoryData(t.home.sci_fi, '/discover/movie?with_genres=878',
+      CategoryData(t.genres.g_878, '/discover/movie?with_genres=878',
           Icons.rocket_launch_rounded),
-      CategoryData(t.home.horror, '/discover/movie?with_genres=27',
-          Icons.dangerous_rounded),
-      CategoryData(t.home.drama, '/discover/movie?with_genres=18',
+      CategoryData(t.genres.g_27, '/discover/movie?with_genres=27',
+          Icons.nights_stay_rounded),
+      CategoryData(t.genres.g_18, '/discover/movie?with_genres=18',
           Icons.theater_comedy_rounded),
-      CategoryData(t.home.comedy, '/discover/movie?with_genres=35',
+      CategoryData(t.genres.g_35, '/discover/movie?with_genres=35',
           Icons.sentiment_satisfied_rounded),
-      CategoryData(t.home.romance, '/discover/movie?with_genres=10749',
+      CategoryData(t.genres.g_10749, '/discover/movie?with_genres=10749',
           Icons.favorite_rounded),
-      CategoryData(t.home.thriller, '/discover/movie?with_genres=53',
+      CategoryData(t.genres.g_53, '/discover/movie?with_genres=53',
           Icons.visibility_rounded),
-      CategoryData(t.home.animation, '/discover/movie?with_genres=16',
+      CategoryData(t.genres.g_16, '/discover/movie?with_genres=16',
           Icons.animation_rounded),
-      CategoryData(t.home.mystery, '/discover/movie?with_genres=9648',
-          Icons.search_outlined),
+      CategoryData(t.genres.g_9648, '/discover/movie?with_genres=9648',
+          Icons.fingerprint_rounded),
     ];
 
     final tvCats = [
       CategoryData(t.tv.popular, '/tv/popular', Icons.whatshot_rounded),
-      CategoryData(t.tv.top_rated, '/tv/top_rated', Icons.trending_up_rounded),
+      CategoryData(t.swipe.sort_options.highest_rated, '/tv/top_rated',
+          Icons.star_rounded),
       CategoryData(t.tv.airing_today, '/tv/airing_today', Icons.today_rounded),
       CategoryData(t.tv.on_the_air, '/tv/on_the_air', Icons.live_tv_rounded),
-      CategoryData(t.tv.action, '/discover/tv?with_genres=10759',
+      CategoryData(t.genres_tv.g_10759, '/discover/tv?with_genres=10759',
           Icons.flash_on_rounded),
-      CategoryData(t.tv.comedy, '/discover/tv?with_genres=35',
+      CategoryData(t.genres.g_35, '/discover/tv?with_genres=35',
           Icons.sentiment_satisfied_rounded),
-      CategoryData(t.tv.drama, '/discover/tv?with_genres=18',
+      CategoryData(t.genres.g_18, '/discover/tv?with_genres=18',
           Icons.theater_comedy_rounded),
-      CategoryData(t.tv.sci_fi_fantasy, '/discover/tv?with_genres=10765',
+      CategoryData(t.genres_tv.g_10765, '/discover/tv?with_genres=10765',
           Icons.rocket_launch_rounded),
     ];
 
     final items = isMovies ? movieCats : tvCats;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
+      padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
       child: Column(
         children: [
           Row(

@@ -30,7 +30,10 @@ class GlassNavBar extends StatelessWidget {
             AppSizing.hp(context, 1).clamp(16, 32)),
         child: SizedBox(
           height: 70,
-          child: Stack(
+          // The bar's height is fixed, so its labels and badge stop growing early.
+          child: MediaQuery.withClampedTextScaling(
+            maxScaleFactor: 1.1,
+            child: Stack(
             clipBehavior: Clip.none,
             alignment: Alignment.bottomCenter,
             children: [
@@ -38,19 +41,27 @@ class GlassNavBar extends StatelessWidget {
               _buildNavItemsRow(theme),
             ],
           ),
+          ),
         ),
       ),
     );
   }
 
   Widget _buildGlassBackground(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
     // Solid tint instead of BackdropFilter: a live blur re-renders the
     // scrolling content behind the bar on every frame.
     return Positioned.fill(
       child: Container(
         decoration: BoxDecoration(
-          color: Theme.of(context).colorScheme.surfaceContainer,
+          color: scheme.surfaceContainerHigh,
           borderRadius: BorderRadius.circular(40),
+          // Lifts the bar off cards of the same colour scrolling behind it.
+          border: Border.all(color: scheme.outline),
+          boxShadow: const [
+            BoxShadow(
+                color: Color(0x29000000), blurRadius: 20, offset: Offset(0, 6)),
+          ],
         ),
       ),
     );

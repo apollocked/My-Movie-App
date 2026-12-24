@@ -152,7 +152,7 @@ class _MovieHomePageState extends State<MovieHomePage> {
               : SystemUiOverlayStyle.light,
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 200),
-            padding: EdgeInsetsDirectional.fromSTEB(20, top + 8, 12, 8),
+            padding: EdgeInsetsDirectional.fromSTEB(20, top + 8, 20, 8),
             decoration: BoxDecoration(
               color: solid
                   ? Color.alphaBlend(glowTint(_glow.value, theme.brightness),

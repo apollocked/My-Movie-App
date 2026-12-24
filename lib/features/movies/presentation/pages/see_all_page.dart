@@ -1,11 +1,14 @@
 import 'package:flutter/foundation.dart' show mergeSort;
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:my_movie/common/widgets/press_scale.dart';
 import 'package:my_movie/core/localization/translations.dart';
 import 'package:my_movie/core/network/api_client.dart';
+import 'package:my_movie/core/utils/locale_utils.dart';
 import 'package:my_movie/core/utils/responsive.dart';
 import 'package:my_movie/features/movies/domain/entities/movie.dart';
+import 'package:my_movie/features/movies/presentation/blocs/settings_cubit/settings_cubit.dart';
 import 'package:my_movie/features/movies/presentation/pages/shimmer_pages/search_shimmer.dart';
 import 'package:my_movie/features/movies/presentation/widgets/empty_state_widget.dart';
 import '../widgets/movie_poster_card.dart';
@@ -73,9 +76,13 @@ class _SeeAllPageState extends State<SeeAllPage> {
 
   /// One page and the page count.
   Future<(List<Movie>, int)> _fetchPage(int page) async {
-    final data =
-        await _apiClient.get(widget.endpoint, params: {'page': '$page'});
-    return (seeAllMovies(data, widget.endpoint), data['total_pages'] as int? ?? 1);
+    final locale = context.read<SettingsCubit>().state.locale;
+    final data = await _apiClient.get(widget.endpoint,
+        params: {'language': getTmdbLanguageCode(locale), 'page': '$page'});
+    return (
+      seeAllMovies(data, widget.endpoint),
+      data['total_pages'] as int? ?? 1
+    );
   }
 
   Future<void> _fetchMovies() async {

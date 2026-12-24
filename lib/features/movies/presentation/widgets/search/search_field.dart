@@ -25,6 +25,16 @@ class SearchField extends StatelessWidget {
         hintText: t.search.hint,
         prefixIcon: Icon(Icons.search_rounded,
             color: theme.colorScheme.onSurfaceVariant, size: 22),
+        suffixIcon: controller.text.isEmpty
+            ? null
+            : IconButton(
+                tooltip: t.search.clear,
+                icon: const Icon(Icons.close_rounded, size: 20),
+                onPressed: () {
+                  controller.clear();
+                  onChanged('');
+                },
+              ),
         contentPadding:
             const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
       ),

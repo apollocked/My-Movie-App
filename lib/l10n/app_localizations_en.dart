@@ -57,7 +57,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get search_explore_caps => 'EXPLORE';
 
   @override
-  String get search_hint => 'Search ...';
+  String get search_hint => 'Movies, shows, actors';
 
   @override
   String get search_no_results => 'No results found.';
@@ -151,10 +151,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settings_lang_en => 'English';
 
   @override
-  String get settings_lang_ku => 'Kurdish';
+  String get settings_lang_ku => 'کوردی';
 
   @override
-  String get settings_lang_ar => 'Arabic';
+  String get settings_lang_ar => 'العربية';
 
   @override
   String get settings_privacy_policy => 'Privacy Policy';
@@ -210,7 +210,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'If you have questions about this Privacy Policy, please contact us at mahamadbarznji712@gmail.com';
 
   @override
-  String get auth_login => 'Login';
+  String get auth_login => 'Log In';
 
   @override
   String get auth_signup => 'Sign up';
@@ -427,7 +427,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get movie_detail_saved => 'Saved';
 
   @override
-  String get movie_detail_rate_movie => 'Rate Movie';
+  String get movie_detail_rate_movie => 'Rate';
 
   @override
   String get movie_detail_added_to_favorites => 'Added to favorites';
@@ -448,7 +448,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get movie_detail_prompts_go_to_login => 'Go to Login';
 
   @override
-  String get movie_detail_prompts_rate_title => 'Rate this Movie';
+  String get movie_detail_prompts_rate_title => 'Your rating';
 
   @override
   String get movie_detail_prompts_slide_to_rate => 'Slide to set your rating';
@@ -718,22 +718,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get connectivity_description =>
-      'Please check your internet connection and try again. My Movie app requires an active internet connection to function properly.';
+      'Please check your internet connection and try again. My Movies requires an active internet connection to function properly.';
 
   @override
   String get connectivity_troubleshooting_title => 'Troubleshooting Tips:';
 
   @override
-  String get connectivity_tips_airplane_mode => '✓ Turn off airplane mode';
+  String get connectivity_tips_airplane_mode => 'Turn off airplane mode';
 
   @override
-  String get connectivity_tips_check_data => '✓ Check WiFi or mobile data';
+  String get connectivity_tips_check_data => 'Check WiFi or mobile data';
 
   @override
-  String get connectivity_tips_move_closer => '✓ Move closer to WiFi router';
+  String get connectivity_tips_move_closer => 'Move closer to WiFi router';
 
   @override
-  String get connectivity_tips_restart_device => '✓ Restart your device';
+  String get connectivity_tips_restart_device => 'Restart your device';
 
   @override
   String get connectivity_check_connection => 'Checking connection...';
@@ -849,7 +849,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get swipe_select_genres => 'Select Genres';
 
   @override
-  String get swipe_minimum_rating => 'Minimum Rating';
+  String get swipe_minimum_rating => 'Rating';
 
   @override
   String get swipe_release_year => 'Release Year';

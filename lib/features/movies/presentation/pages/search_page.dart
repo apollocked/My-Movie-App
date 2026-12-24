@@ -161,10 +161,13 @@ class _SearchPageState extends State<SearchPage> {
       if (state is SearchLoading) return const SearchShimmer();
       if (state is SearchLoaded) {
         if (state.results.isEmpty) {
-          return EmptyStateWidget(
-              icon: Icons.search_off_rounded,
-              title: t.search.no_results,
-              subtitle: t.search.no_results_subtitle);
+          return Padding(
+            padding: EdgeInsets.only(bottom: bottom + 100),
+            child: EmptyStateWidget(
+                icon: Icons.search_off_rounded,
+                title: t.search.no_results,
+                subtitle: t.search.no_results_subtitle),
+          );
         }
         return GridView.builder(
           padding: EdgeInsets.fromLTRB(20, 12, 20, bottom + 120),
@@ -196,7 +199,7 @@ class _SearchPageState extends State<SearchPage> {
         return EmptyStateWidget(
             icon: Icons.error_outline_rounded,
             title: t.common.error_title,
-            subtitle: state.message,
+            subtitle: t.errors.search_failed,
             onAction: () {
               if (_searchController.text.isNotEmpty) {
                 context.read<SearchBloc>().add(ExecuteSearch(
@@ -270,7 +273,10 @@ class _LanguageFilterChip extends StatelessWidget {
           return Padding(
             padding: const EdgeInsetsDirectional.only(end: 8),
             child: ChoiceChip(
-              label: Text(lang.$1 == null ? t.search.filters.all : lang.$2),
+              // Says what "All" means here: the row above starts with "All" too.
+              label: Text(lang.$1 == null
+                  ? '${t.search.filters.language}: ${t.search.filters.all}'
+                  : lang.$2),
               selected: isSelected,
               showCheckmark: false,
               onSelected: (_) => onChanged(isSelected ? null : lang.$1),

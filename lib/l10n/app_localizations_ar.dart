@@ -57,7 +57,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get search_explore_caps => 'استكشاف';
 
   @override
-  String get search_hint => 'ابحث عن الأفلام...';
+  String get search_hint => 'أفلام، مسلسلات، ممثلون';
 
   @override
   String get search_no_results => 'لا توجد نتائج.';
@@ -151,7 +151,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settings_lang_en => 'English';
 
   @override
-  String get settings_lang_ku => 'Kurdî';
+  String get settings_lang_ku => 'کوردی';
 
   @override
   String get settings_lang_ar => 'العربية';
@@ -425,7 +425,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get movie_detail_saved => 'تم الحفظ';
 
   @override
-  String get movie_detail_rate_movie => 'قيم الفيلم';
+  String get movie_detail_rate_movie => 'قيّم';
 
   @override
   String get movie_detail_added_to_favorites => 'تمت الإضافة إلى المفضلة';
@@ -446,7 +446,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get movie_detail_prompts_go_to_login => 'اذهب إلى صفحة تسجيل الدخول';
 
   @override
-  String get movie_detail_prompts_rate_title => 'قيم هذا الفيلم';
+  String get movie_detail_prompts_rate_title => 'تقييمك';
 
   @override
   String get movie_detail_prompts_slide_to_rate => 'اسحب لتحديد تقييمك';
@@ -723,17 +723,17 @@ class AppLocalizationsAr extends AppLocalizations {
       'نصائح لاستكشاف الأخطاء وإصلاحها:';
 
   @override
-  String get connectivity_tips_airplane_mode => '✓ تحقق من وضع الطائرة';
+  String get connectivity_tips_airplane_mode => 'تحقق من وضع الطائرة';
 
   @override
   String get connectivity_tips_check_data =>
-      '✓ تحقق من اتصال WiFi أو بيانات الجوال';
+      'تحقق من اتصال WiFi أو بيانات الجوال';
 
   @override
-  String get connectivity_tips_move_closer => '✓ اقترب من جهاز توجيه WiFi';
+  String get connectivity_tips_move_closer => 'اقترب من جهاز توجيه WiFi';
 
   @override
-  String get connectivity_tips_restart_device => '✓ أعد تشغيل جهازك';
+  String get connectivity_tips_restart_device => 'أعد تشغيل جهازك';
 
   @override
   String get connectivity_check_connection => 'جارٍ التحقق من الاتصال...';
@@ -849,7 +849,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get swipe_select_genres => 'اختر التصنيفات';
 
   @override
-  String get swipe_minimum_rating => 'الحد الأدنى للتقييم';
+  String get swipe_minimum_rating => 'التقييم';
 
   @override
   String get swipe_release_year => 'سنة الإصدار';
