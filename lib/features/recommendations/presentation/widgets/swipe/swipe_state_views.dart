@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:my_movie/core/localization/translations.dart';
+import 'package:my_movie/features/movies/presentation/widgets/empty_state_widget.dart';
 
 class ErrorSwipeView extends StatelessWidget {
   final String message;
@@ -15,8 +16,7 @@ class ErrorSwipeView extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.error_outline_rounded, size: 56,
-                color: Theme.of(context).colorScheme.onSurfaceVariant),
+            const GlowIcon(Icons.error_outline_rounded),
             const SizedBox(height: 24),
             Text(t.swipe.error_title, textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
@@ -46,8 +46,7 @@ class EmptySwipeView extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.sentiment_dissatisfied_rounded, size: 56,
-                color: Theme.of(context).colorScheme.onSurfaceVariant),
+            const GlowIcon(Icons.sentiment_dissatisfied_rounded),
             const SizedBox(height: 24),
             Text(message, textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
@@ -82,8 +81,7 @@ class AllSwipedView extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.check_circle_outline_rounded, size: 56,
-                color: theme.colorScheme.onSurfaceVariant),
+            const GlowIcon(Icons.check_circle_outline_rounded),
             const SizedBox(height: 24),
             Text(t.swipe.all_caught_up, textAlign: TextAlign.center,
                 style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),

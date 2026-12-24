@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:my_movie/core/localization/translations.dart';
 import 'package:my_movie/core/network/api_client.dart';
+import 'package:my_movie/core/theme/app_colors.dart';
 import 'package:my_movie/core/utils/locale_utils.dart';
 import 'package:my_movie/features/movies/domain/entities/movie.dart';
 import 'package:my_movie/features/movies/presentation/blocs/settings_cubit/settings_cubit.dart';
@@ -27,6 +27,7 @@ class PickPage extends StatefulWidget {
 
 class _PickPageState extends State<PickPage> {
   final ApiClient _apiClient = ApiClient();
+  final _deckKey = GlobalKey<SwipeCardStackState>();
   RecommendationFilter _filter = defaultPickFilter();
   String _fullOverview = '';
   int? _lastFetchedId;
@@ -78,7 +79,6 @@ class _PickPageState extends State<PickPage> {
   void _save() {
     final s = _bloc.state;
     if (s is RecommendationLoaded && s.currentMovie != null) {
-      HapticFeedback.selectionClick();
       _bloc.add(SwipeMovieRight(s.currentMovie!.id));
       _loadMoreIfNeeded();
     }
@@ -204,7 +204,9 @@ class _PickPageState extends State<PickPage> {
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: SwipeCardStack(
+                key: _deckKey,
                 movie: movie,
+                index: s.currentIndex,
                 next: s.currentIndex + 1 < s.movies.length
                     ? s.movies[s.currentIndex + 1]
                     : null,
@@ -219,8 +221,8 @@ class _PickPageState extends State<PickPage> {
           _DeckActions(
             canUndo: s.canUndo,
             onUndo: () => _bloc.add(const UndoSwipe()),
-            onSkip: _skip,
-            onSave: _save,
+            onSkip: () => _deckKey.currentState?.fling(-1),
+            onSave: () => _deckKey.currentState?.fling(1),
             onDetails: () => _openDetails(movie),
           ),
         ],
@@ -285,12 +287,12 @@ class _DeckActions extends StatelessWidget {
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     Widget round(IconData icon, String tip, VoidCallback? onTap, double size,
-        {bool primary = false}) {
+        {Color? fill, Color? iconColor}) {
       return Tooltip(
         message: tip,
         child: Material(
-          color: primary ? cs.primary : cs.surfaceContainer,
-          shape: CircleBorder(side: primary ? BorderSide.none : BorderSide(color: cs.outline)),
+          color: fill ?? cs.surfaceContainer,
+          shape: CircleBorder(side: fill != null ? BorderSide.none : BorderSide(color: cs.outline)),
           child: InkWell(
             customBorder: const CircleBorder(),
             onTap: onTap,
@@ -299,11 +301,9 @@ class _DeckActions extends StatelessWidget {
               height: size,
               child: Icon(icon,
                   size: size * 0.42,
-                  color: primary
-                      ? cs.onPrimary
-                      : onTap == null
-                          ? cs.onSurface.withValues(alpha: 0.3)
-                          : cs.onSurface),
+                  color: onTap == null
+                      ? cs.onSurface.withValues(alpha: 0.3)
+                      : iconColor ?? cs.onSurface),
             ),
           ),
         ),
@@ -318,9 +318,11 @@ class _DeckActions extends StatelessWidget {
         children: [
           round(Icons.undo_rounded, t.cinema.undo, canUndo ? onUndo : null, 52),
           const SizedBox(width: 18),
-          round(Icons.close_rounded, t.swipe.skip, onSkip, 68),
+          round(Icons.close_rounded, t.swipe.skip, onSkip, 68,
+              iconColor: cs.tertiary),
           const SizedBox(width: 18),
-          round(Icons.bookmark_add_outlined, t.swipe.save, onSave, 68, primary: true),
+          round(Icons.bookmark_add_outlined, t.swipe.save, onSave, 68,
+              fill: AppColors.saveGreen, iconColor: Colors.white),
           const SizedBox(width: 18),
           round(Icons.info_outline_rounded, t.cinema.details, onDetails, 52),
         ],

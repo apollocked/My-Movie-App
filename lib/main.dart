@@ -31,17 +31,21 @@ import 'package:my_movie/features/shows/presentation/cubit/content_type_cubit.da
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  late final AuthBloc authBloc;
   // Independent of each other: run in parallel (API/Firebase users are lazy singletons).
   await Future.wait([
     dotenv.load(fileName: ".env"),
-    Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform),
     configureDependencies(),
+    Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform)
+        .then((_) async {
+      FlutterError.onError =
+          FirebaseCrashlytics.instance.recordFlutterFatalError;
+      authBloc = getIt<AuthBloc>()..add(const AuthCheckRequested());
+      // The native splash stays up until the first frame, so the app opens straight
+      // on onboarding or Home. AuthBloc guarantees the check ends within 3 seconds.
+      await authBloc.stream.firstWhere((state) => state is! AuthInitial);
+    }),
   ]);
-  FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
-  final authBloc = getIt<AuthBloc>()..add(const AuthCheckRequested());
-  // The native splash stays up until the first frame, so the app opens straight
-  // on onboarding or Home. AuthBloc guarantees the check ends within 3 seconds.
-  await authBloc.stream.firstWhere((state) => state is! AuthInitial);
   runApp(MyApp(authBloc: authBloc));
 }
 
@@ -173,11 +177,13 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
         buildWhen: (prev, curr) =>
             prev.themeMode != curr.themeMode || prev.locale != curr.locale,
         builder: (context, settingsState) {
+          final arabicScript =
+              const ['ar', 'ku'].contains(settingsState.locale.languageCode);
           return MaterialApp.router(
             title: 'My Movies',
             debugShowCheckedModeBanner: false,
-            theme: AppTheme.lightTheme,
-            darkTheme: AppTheme.darkTheme,
+            theme: arabicScript ? AppTheme.lightThemeKu : AppTheme.lightTheme,
+            darkTheme: arabicScript ? AppTheme.darkThemeKu : AppTheme.darkTheme,
             themeMode: settingsState.themeMode,
             locale: settingsState.locale,
             localizationsDelegates: const [

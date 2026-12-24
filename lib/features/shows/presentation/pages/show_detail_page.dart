@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:my_movie/common/widgets/fade_in_up.dart';
 import 'package:my_movie/features/movies/presentation/widgets/poster_hero.dart';
 import 'package:my_movie/features/movies/presentation/widgets/trailer_feedback.dart';
 import 'package:youtube_player_iframe/youtube_player_iframe.dart';
@@ -14,6 +15,7 @@ import 'package:my_movie/features/movies/presentation/blocs/settings_cubit/setti
 import 'package:my_movie/features/movies/domain/entities/movie.dart';
 import 'package:my_movie/features/movies/presentation/widgets/movie_detail/movie_detail_info.dart';
 import 'package:my_movie/features/movies/presentation/widgets/movie_detail/cast_section.dart';
+import 'package:my_movie/features/movies/presentation/widgets/movie_detail/poster_tint.dart';
 import 'package:my_movie/features/shows/presentation/widgets/season_episode_section.dart';
 import 'package:my_movie/features/movies/presentation/widgets/movie_detail/recommendations_section.dart';
 
@@ -36,6 +38,8 @@ class _ShowDetailPageState extends State<ShowDetailPage> {
   Map<String, dynamic>? _details;
   List<Movie> _recommendations = [];
   List<dynamic> _cast = [], _crew = [];
+
+  static const _tintFade = Duration(milliseconds: 600);
 
   @override
   void initState() { super.initState(); _fetchData(); }
@@ -148,7 +152,7 @@ class _ShowDetailPageState extends State<ShowDetailPage> {
       isShow: true,
     );
     final seasons = (_details?['number_of_seasons'] as num?)?.toInt() ?? 0;
-    return Scaffold(
+    return PosterTint(movie: currentShow, builder: (background) => Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
       body: RefreshIndicator(
         onRefresh: _fetchData,
@@ -157,7 +161,7 @@ class _ShowDetailPageState extends State<ShowDetailPage> {
           slivers: [
             SliverAppBar(
               expandedHeight: AppSizing.hp(context, 34).clamp(240, 420), pinned: true,
-              backgroundColor: theme.scaffoldBackgroundColor,
+              backgroundColor: background,
               // A dark disc keeps the arrow readable on the photo and on the collapsed bar.
               leadingWidth: 68,
               leading: Padding(padding: const EdgeInsetsDirectional.fromSTEB(20, 4, 0, 4), child: BackButton(style: IconButton.styleFrom(backgroundColor: Colors.black54, foregroundColor: Colors.white))),
@@ -172,39 +176,45 @@ class _ShowDetailPageState extends State<ShowDetailPage> {
                         : TrailerFallback(imageUrl: currentShow.fullBackdropUrl),
                   ),
                   // One point past the photo, or a thin line of it shows below.
-                  Positioned(left: 0, right: 0, top: 0, bottom: -1, child: IgnorePointer(child: Container(decoration: BoxDecoration(
+                  Positioned(left: 0, right: 0, top: 0, bottom: -1, child: IgnorePointer(child: AnimatedContainer(duration: _tintFade, decoration: BoxDecoration(
                     gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter,
-                      colors: [Colors.transparent, theme.scaffoldBackgroundColor.withValues(alpha: 0), theme.scaffoldBackgroundColor], stops: const [0.0, 0.55, 1.0]),
+                      colors: [Colors.transparent, background.withValues(alpha: 0), background], stops: const [0.0, 0.55, 1.0]),
                   )))),
                 ]),
               ),
             ),
             SliverToBoxAdapter(
-              child: Padding(
+              // The poster's colour runs on under the photo and fades out.
+              child: AnimatedContainer(
+                duration: _tintFade,
+                decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter,
+                    colors: [background, theme.scaffoldBackgroundColor])),
                 padding: EdgeInsets.fromLTRB(AppSizing.safeHorizontal(context), 8, AppSizing.safeHorizontal(context), 24),
-                child: MovieDetailInfo(movie: currentShow, uid: uid, overview: _details?['overview'], trailerKey: _hasTrailer ? _trailerKey : null,
+                child: MovieDetailInfo(movie: currentShow, uid: uid, overview: _details?['overview'], trailerKey: _hasTrailer ? _trailerKey : null, loading: _isLoading,
                     length: seasons > 0 ? t.movie_detail.show.season_count(seasons) : null),
               ),
             ),
             SliverToBoxAdapter(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                CastSection(cast: _cast, crew: _crew),
-                const SizedBox(height: 24),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: AppSizing.safeHorizontal(context)),
-                  child: SeasonEpisodeSection(
-                    showId: widget.showId,
-                    seasons: (_details?['seasons'] as List? ?? []),
-                  ),
-                ),
-                const SizedBox(height: 24),
-                RecommendationsSection(movies: _recommendations),
+                if (_details != null) ...[
+                  FadeInUp(order: 1, child: CastSection(cast: _cast, crew: _crew)),
+                  const SizedBox(height: 24),
+                  FadeInUp(order: 2, child: Padding(
+                    padding: EdgeInsets.symmetric(horizontal: AppSizing.safeHorizontal(context)),
+                    child: SeasonEpisodeSection(
+                      showId: widget.showId,
+                      seasons: (_details?['seasons'] as List? ?? []),
+                    ),
+                  )),
+                  const SizedBox(height: 24),
+                  FadeInUp(order: 3, child: RecommendationsSection(movies: _recommendations)),
+                ],
                 SizedBox(height: 24 + MediaQuery.paddingOf(context).bottom),
               ]),
             ),
           ],
         ),
       ),
-    );
+    ));
   }
 }

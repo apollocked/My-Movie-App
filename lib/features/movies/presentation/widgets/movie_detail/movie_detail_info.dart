@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:my_movie/common/widgets/fade_in_up.dart';
 import 'package:my_movie/core/theme/app_colors.dart';
 import 'package:my_movie/core/utils/locale_utils.dart';
 import 'package:my_movie/features/movies/domain/entities/movie.dart';
@@ -13,6 +14,9 @@ class MovieDetailInfo extends StatelessWidget {
   final String? overview;
   final String? trailerKey;
 
+  /// Holds the trailer button's place, so nothing jumps when it arrives.
+  final bool loading;
+
   /// Runtime of a movie, number of seasons of a show.
   final String? length;
 
@@ -22,6 +26,7 @@ class MovieDetailInfo extends StatelessWidget {
     this.uid,
     this.overview,
     this.trailerKey,
+    this.loading = false,
     this.length,
   });
 
@@ -59,15 +64,35 @@ class MovieDetailInfo extends StatelessWidget {
                 ],
               ),
             if (year.isNotEmpty) Text(year, style: meta),
-            if (length != null) Text(length!, style: meta),
             if (movie.originalLanguage.isNotEmpty)
               Text(movie.originalLanguage.toUpperCase(), style: meta),
+            // Last: it arrives late and would push the others aside.
+            if (length != null) FadeInUp(child: Text(length!, style: meta)),
           ],
         ),
-        if (trailerKey != null) ...[
-          const SizedBox(height: 16),
-          PlayTrailerButton(trailerKey: trailerKey),
-        ],
+        AnimatedSize(
+          duration: const Duration(milliseconds: 250),
+          curve: Curves.easeOutCubic,
+          alignment: Alignment.topCenter,
+          child: !loading && trailerKey == null
+              ? const SizedBox(width: double.infinity)
+              : Padding(
+                  padding: const EdgeInsets.only(top: 16),
+                  child: AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 300),
+                    child: trailerKey == null
+                        ? Container(
+                            height: 52,
+                            decoration: BoxDecoration(
+                              color: theme.colorScheme.onSurface
+                                  .withValues(alpha: 0.08),
+                              borderRadius: BorderRadius.circular(14),
+                            ),
+                          )
+                        : PlayTrailerButton(trailerKey: trailerKey),
+                  ),
+                ),
+        ),
         const SizedBox(height: 8),
         MovieDetailBottomActions(movie: movie, uid: uid),
         if (about.isNotEmpty) ...[

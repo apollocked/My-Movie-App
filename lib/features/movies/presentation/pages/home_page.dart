@@ -4,7 +4,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:my_movie/core/localization/translations.dart';
 import 'package:my_movie/core/network/api_client.dart';
 import 'package:my_movie/core/utils/locale_utils.dart';
-import 'package:my_movie/core/theme/app_colors.dart';
 import 'package:my_movie/core/utils/responsive.dart';
 import 'package:my_movie/features/movies/domain/entities/movie.dart';
 import 'package:my_movie/features/movies/presentation/blocs/settings_cubit/settings_cubit.dart';
@@ -166,19 +165,9 @@ class _MovieHomePageState extends State<MovieHomePage> {
             ),
             child: Row(
               children: [
-                Container(
-                  width: 28,
-                  height: 28,
-                  decoration: BoxDecoration(
-                      color: AppColors.primaryRed,
-                      borderRadius: BorderRadius.circular(9)),
-                  child: const Icon(Icons.play_arrow_rounded,
-                      color: Colors.white, size: 20),
-                ),
-                const SizedBox(width: 9),
                 Expanded(
                   child: LayoutBuilder(
-                    // Large text can leave no readable room; the logo stays.
+                    // Large text can leave no readable room.
                     builder: (_, box) => box.maxWidth < 48
                         ? const SizedBox.shrink()
                         : FittedBox(

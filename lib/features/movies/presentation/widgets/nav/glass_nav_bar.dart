@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:my_movie/core/utils/reduce_motion.dart';
 import 'package:my_movie/core/utils/responsive.dart';
 import 'package:my_movie/features/movies/presentation/widgets/watch_later_builder.dart';
 import 'nav_item_data.dart';
+import 'nav_standard_item.dart';
 import 'showcase_nav_item.dart';
 
 class GlassNavBar extends StatelessWidget {
@@ -38,7 +40,7 @@ class GlassNavBar extends StatelessWidget {
             alignment: Alignment.bottomCenter,
             children: [
               _buildGlassBackground(context),
-              _buildNavItemsRow(theme),
+              _buildNavItemsRow(context, theme),
             ],
           ),
           ),
@@ -67,32 +69,68 @@ class GlassNavBar extends StatelessWidget {
     );
   }
 
-  Widget _buildNavItemsRow(ThemeData theme) {
+  Widget _buildNavItemsRow(BuildContext context, ThemeData theme) {
     final inactiveColor = theme.colorScheme.onSurfaceVariant;
-    // Cinema design: the active tab is white (ink in light mode); brand red is kept for accents.
-    final activeColor = theme.colorScheme.onSurface;
+    final activeColor = theme.colorScheme.tertiary;
 
     return Positioned.fill(
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-        child: WatchLaterBuilder(
-          builder: (context, saved) => Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: List.generate(NavItemData.count, (index) {
-              return ShowcaseNavItem(
-                index: index,
-                currentIndex: currentIndex,
-                item: NavItemData.forIndex(index),
-                activeColor: activeColor,
-                inactiveColor: inactiveColor,
-                showcaseKey:
-                    index < showcaseKeys.length ? showcaseKeys[index] : null,
-                onTap: onItemTapped,
-                badgeCount: index == NavItemData.library ? saved.length : 0,
-              );
-            }),
-          ),
+        child: Stack(
+          children: [
+            _buildHighlight(context, activeColor),
+            WatchLaterBuilder(
+              builder: (context, saved) => Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: List.generate(NavItemData.count, (index) {
+                  return ShowcaseNavItem(
+                    index: index,
+                    currentIndex: currentIndex,
+                    item: NavItemData.forIndex(index),
+                    activeColor: activeColor,
+                    inactiveColor: inactiveColor,
+                    showcaseKey: index < showcaseKeys.length
+                        ? showcaseKeys[index]
+                        : null,
+                    onTap: onItemTapped,
+                    badgeCount:
+                        index == NavItemData.library ? saved.length : 0,
+                  );
+                }),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// One pill that glides to the active tab.
+  Widget _buildHighlight(BuildContext context, Color color) {
+    const last = NavItemData.count - 1;
+    return AnimatedAlign(
+      duration: reduceMotion(context)
+          ? Duration.zero
+          : const Duration(milliseconds: 380),
+      curve: const Cubic(0.3, 1.25, 0.4, 1),
+      alignment: AlignmentDirectional(2 * currentIndex / last - 1, 0),
+      child: FractionallySizedBox(
+        widthFactor: 1 / NavItemData.count,
+        // Laid out like a tab, so the pill sits right behind the icon.
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Container(
+              width: 48,
+              height: 36,
+              decoration: BoxDecoration(
+                color: color.withValues(alpha: 0.12),
+                borderRadius: BorderRadius.circular(18),
+              ),
+            ),
+            SizedBox(height: NavStandardItem.labelHeight(context)),
+          ],
         ),
       ),
     );

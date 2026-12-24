@@ -8,6 +8,7 @@ class AppTextTheme {
   static final TextTheme dark = ThemeData.dark().textTheme.copyWith(
         displayLarge: TextStyle(fontFamily: _font, fontSize: 38, fontWeight: FontWeight.w800, color: AppColors.textPrimaryDark, letterSpacing: -1.0, height: 1.1),
         displayMedium: TextStyle(fontFamily: _font, fontSize: 32, fontWeight: FontWeight.w800, color: AppColors.textPrimaryDark, letterSpacing: -0.5, height: 1.15),
+        displaySmall: TextStyle(fontFamily: _font, fontSize: 30, fontWeight: FontWeight.w700, color: AppColors.textPrimaryDark, letterSpacing: -0.4, height: 1.2),
         headlineLarge: TextStyle(fontFamily: _font, fontSize: 28, fontWeight: FontWeight.w700, color: AppColors.textPrimaryDark, letterSpacing: -0.3, height: 1.2),
         headlineMedium: TextStyle(fontFamily: _font, fontSize: 26, fontWeight: FontWeight.w700, color: AppColors.textPrimaryDark, letterSpacing: -0.2, height: 1.25),
         headlineSmall: TextStyle(fontFamily: _font, fontSize: 22, fontWeight: FontWeight.w600, color: AppColors.textPrimaryDark, letterSpacing: -0.2, height: 1.3),
@@ -25,6 +26,7 @@ class AppTextTheme {
   static final TextTheme light = ThemeData.light().textTheme.copyWith(
         displayLarge: TextStyle(fontFamily: _font, fontSize: 38, fontWeight: FontWeight.w800, color: AppColors.textPrimaryLight, letterSpacing: -1.0, height: 1.1),
         displayMedium: TextStyle(fontFamily: _font, fontSize: 32, fontWeight: FontWeight.w800, color: AppColors.textPrimaryLight, letterSpacing: -0.5, height: 1.15),
+        displaySmall: TextStyle(fontFamily: _font, fontSize: 30, fontWeight: FontWeight.w700, color: AppColors.textPrimaryLight, letterSpacing: -0.4, height: 1.2),
         headlineLarge: TextStyle(fontFamily: _font, fontSize: 28, fontWeight: FontWeight.w700, color: AppColors.textPrimaryLight, letterSpacing: -0.3, height: 1.2),
         headlineMedium: TextStyle(fontFamily: _font, fontSize: 26, fontWeight: FontWeight.w700, color: AppColors.textPrimaryLight, letterSpacing: -0.2, height: 1.25),
         headlineSmall: TextStyle(fontFamily: _font, fontSize: 22, fontWeight: FontWeight.w600, color: AppColors.textPrimaryLight, letterSpacing: -0.2, height: 1.3),

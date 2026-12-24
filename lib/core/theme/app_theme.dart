@@ -2,13 +2,26 @@ import 'package:flutter/material.dart';
 import 'app_colors.dart';
 import 'text/app_text_theme.dart';
 
-/// Cinema theme: content first, white (ink in light mode) is the action
-/// colour, brand red only for small accents.
+/// Cinema theme: content first. Brand red marks the main action (primary) and
+/// where you are (tertiary); chips, text and surfaces stay black and white.
 class AppTheme {
   static final ThemeData darkTheme = _build(Brightness.dark);
   static final ThemeData lightTheme = _build(Brightness.light);
+  // For Kurdish and Arabic, which share one script.
+  static final ThemeData darkThemeKu =
+      _build(Brightness.dark, arabicScript: true);
+  static final ThemeData lightThemeKu =
+      _build(Brightness.light, arabicScript: true);
 
-  static ThemeData _build(Brightness brightness) {
+  // At the same font size the marks and tails of Arabic-script letters make
+  // words 25-30% taller than English ones (measured on the UI texts).
+  static TextTheme _arabicScriptSizes(TextTheme text) {
+    final small = text.apply(fontSizeFactor: 0.88);
+    return small.copyWith(
+        labelSmall: small.labelSmall?.copyWith(fontSize: 12));
+  }
+
+  static ThemeData _build(Brightness brightness, {bool arabicScript = false}) {
     final dark = brightness == Brightness.dark;
     final bg = dark ? AppColors.darkBackground : AppColors.lightBackground;
     final surface = dark ? AppColors.darkSurface : AppColors.lightSurface;
@@ -20,8 +33,9 @@ class AppTheme {
     final onInk = dark ? Colors.black : Colors.white;
     final muted =
         dark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight;
-    final text = (dark ? AppTextTheme.dark : AppTextTheme.light)
+    final sizes = (dark ? AppTextTheme.dark : AppTextTheme.light)
         .apply(fontFamily: 'cairo');
+    final text = arabicScript ? _arabicScriptSizes(sizes) : sizes;
     final radius14 = BorderRadius.circular(14);
     final buttonText = text.labelLarge?.copyWith(fontWeight: FontWeight.w700);
 
@@ -36,8 +50,8 @@ class AppTheme {
       dividerColor: border,
       colorScheme: ColorScheme(
         brightness: brightness,
-        primary: ink,
-        onPrimary: onInk,
+        primary: AppColors.actionRed,
+        onPrimary: Colors.white,
         primaryContainer: variant,
         onPrimaryContainer: ink,
         secondary: AppColors.ratingGold,
@@ -102,8 +116,8 @@ class AppTheme {
           padding: const EdgeInsets.symmetric(horizontal: 24),
           shape: RoundedRectangleBorder(borderRadius: radius14),
           elevation: 0,
-          backgroundColor: ink,
-          foregroundColor: onInk,
+          backgroundColor: AppColors.actionRed,
+          foregroundColor: Colors.white,
           textStyle: buttonText,
         ),
       ),
@@ -112,8 +126,8 @@ class AppTheme {
           minimumSize: const Size(0, 52),
           padding: const EdgeInsets.symmetric(horizontal: 24),
           shape: RoundedRectangleBorder(borderRadius: radius14),
-          backgroundColor: ink,
-          foregroundColor: onInk,
+          backgroundColor: AppColors.actionRed,
+          foregroundColor: Colors.white,
           textStyle: buttonText,
         ),
       ),
@@ -161,7 +175,7 @@ class AppTheme {
         unselectedLabelStyle: text.labelLarge,
       ),
       progressIndicatorTheme: ProgressIndicatorThemeData(
-          color: ink, linearTrackColor: border, circularTrackColor: Colors.transparent),
+          color: AppColors.primaryRed, linearTrackColor: border, circularTrackColor: Colors.transparent),
       bottomNavigationBarTheme: BottomNavigationBarThemeData(
         backgroundColor: Colors.transparent,
         selectedItemColor: ink,

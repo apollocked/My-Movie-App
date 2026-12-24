@@ -81,7 +81,11 @@ class CollectionService {
             .doc(_uid)
             .collection(type)
             .doc(movie.id.toString());
-        final doc = await docRef.get();
+        // The button's own listener keeps this title in the cache. Asking the
+        // server first would make every tap wait for the network.
+        final doc = await docRef
+            .get(const GetOptions(source: Source.cache))
+            .catchError((_) => docRef.get());
         if (doc.exists) {
           await docRef.delete();
         } else {

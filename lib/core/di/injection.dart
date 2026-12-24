@@ -53,14 +53,6 @@ Future<void> configureDependencies() async {
   //  Core Network & Storage Dependencies
   getIt.registerLazySingleton<ApiClient>(() => ApiClient());
 
-  // Resolve system paths and open Isar asynchronously before allowing app rendering
-  final dir = await getApplicationDocumentsDirectory();
-  final isar = await Isar.open(
-    [CachedMovieSchema],
-    directory: dir.path,
-  );
-  getIt.registerSingleton<Isar>(isar);
-
   //  Data Sources
   getIt.registerLazySingleton<AuthRemoteDataSource>(
     () => AuthRemoteDataSourceImpl(),
@@ -174,4 +166,13 @@ Future<void> configureDependencies() async {
       repository: getIt<ShowRepository>(),
     ),
   );
+
+  // Last, so everything above is registered before the first await and main()
+  // can run the login check while the database opens.
+  final dir = await getApplicationDocumentsDirectory();
+  final isar = await Isar.open(
+    [CachedMovieSchema],
+    directory: dir.path,
+  );
+  getIt.registerSingleton<Isar>(isar);
 }

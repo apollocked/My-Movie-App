@@ -48,7 +48,7 @@ class FilterYearCard extends StatelessWidget {
               Text('${yearFrom.round()} - ${yearTo.round()}',
                   style: theme.textTheme.labelSmall?.copyWith(
                       fontWeight: FontWeight.w600,
-                      color: theme.colorScheme.primary)),
+                      color: theme.colorScheme.onSurface)),
               Text('${currentYear.round()}',
                   style: theme.textTheme.labelSmall?.copyWith(
                       color: theme.hintColor)),

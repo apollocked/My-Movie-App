@@ -15,8 +15,10 @@ class RecommendationBloc
   List<Movie> _allMovies = [];
   int _currentPage = 1;
   bool _hasReachedEnd = false;
-  // Each swipe: the index it happened at, and the id saved to watch later (null for a skip).
-  final List<(int, int?)> _history = [];
+  // Each swipe: the index it happened at, and for a save whether the title was
+  // new to watch later (null for a skip).
+  final List<(int, Future<bool>?)> _history = [];
+  final Map<int, Future<void>> _writes = {};
 
   RecommendationBloc({required this.repository, CollectionService? collectionService})
       : _collectionService = collectionService ?? CollectionService(),
@@ -128,26 +130,43 @@ class RecommendationBloc
         orElse: () => _allMovies[current.currentIndex],
       );
 
-      // Save only adds: toggling would remove a title that was already saved.
-      final added = !await _collectionService.isInCollection(movie.id, 'watch_later');
-      if (added) await _collectionService.toggleCollection(movie, 'watch_later');
-
+      // The deck moves on at once; saving asks the server and can take a while.
+      final saving = _inOrder(movie.id, () => _addToWatchLater(movie));
       final updatedWatchLater = Set<int>.from(current.watchLaterIds)
         ..add(event.movieId);
       final nextIndex = current.currentIndex + 1;
-      _history.add((current.currentIndex, added ? movie.id : null));
+      _history.add((current.currentIndex, saving));
 
       if (nextIndex >= _allMovies.length) {
         emit(AllSwiped(watchLaterIds: updatedWatchLater));
-        return;
+      } else {
+        emit(current.copyWith(
+          currentIndex: nextIndex,
+          watchLaterIds: updatedWatchLater,
+          canUndo: true,
+        ));
       }
-
-      emit(current.copyWith(
-        currentIndex: nextIndex,
-        watchLaterIds: updatedWatchLater,
-        canUndo: true,
-      ));
+      await saving;
     }
+  }
+
+  /// Runs [write] after the earlier ones for the same title. A quick save, undo,
+  /// save would otherwise race, and could end up not saved.
+  Future<T> _inOrder<T>(int movieId, Future<T> Function() write) {
+    final result =
+        (_writes[movieId] ?? Future<void>.value()).then((_) => write());
+    _writes[movieId] = result.then((_) {}, onError: (_) {});
+    return result;
+  }
+
+  /// Whether [movie] was new. Only adds: toggling would remove a title that was
+  /// already saved.
+  Future<bool> _addToWatchLater(Movie movie) async {
+    if (await _collectionService.isInCollection(movie.id, 'watch_later')) {
+      return false;
+    }
+    await _collectionService.toggleCollection(movie, 'watch_later');
+    return true;
   }
 
   Future<void> _onUndo(UndoSwipe event, Emitter<RecommendationState> emit) async {
@@ -157,22 +176,24 @@ class RecommendationBloc
       AllSwiped s => s.watchLaterIds,
       _ => const {},
     };
-    final (index, savedId) = _history.removeLast();
+    final (index, saving) = _history.removeLast();
+    final movie = _allMovies[index];
     final updated = Set<int>.from(ids);
-    if (savedId != null) {
-      final movie = _allMovies.firstWhere((m) => m.id == savedId);
-      // toggleCollection removes it again, since the swipe added it.
-      if (await _collectionService.isInCollection(savedId, 'watch_later')) {
-        await _collectionService.toggleCollection(movie, 'watch_later');
-      }
-      updated.remove(savedId);
-    }
+    if (saving != null) updated.remove(movie.id);
     emit(RecommendationLoaded(
       movies: _allMovies,
       currentIndex: index,
       watchLaterIds: updated,
       canUndo: _history.isNotEmpty,
     ));
+    if (saving == null) return;
+    await _inOrder(movie.id, () async {
+      // toggleCollection removes it again, if it was the swipe that added it.
+      if (await saving &&
+          await _collectionService.isInCollection(movie.id, 'watch_later')) {
+        await _collectionService.toggleCollection(movie, 'watch_later');
+      }
+    });
   }
 
   void _onReset(ResetRecommendations event, Emitter<RecommendationState> emit) {

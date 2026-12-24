@@ -50,7 +50,7 @@ class FilterRatingCard extends StatelessWidget {
               Text('${minRating.toStringAsFixed(0)} - ${maxRating.toStringAsFixed(0)}',
                   style: theme.textTheme.labelSmall?.copyWith(
                       fontWeight: FontWeight.w600,
-                      color: theme.colorScheme.primary)),
+                      color: theme.colorScheme.onSurface)),
               Text('10',
                   style: theme.textTheme.labelSmall?.copyWith(
                       color: theme.hintColor)),

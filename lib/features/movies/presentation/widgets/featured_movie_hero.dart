@@ -93,8 +93,6 @@ class FeaturedMovieHero extends StatelessWidget {
                   icon: const Icon(Icons.play_arrow_rounded),
                   label: Text(t.cinema.trailer),
                   style: FilledButton.styleFrom(
-                    backgroundColor: Colors.white,
-                    foregroundColor: Colors.black,
                     minimumSize: const Size(0, 48),
                     padding: const EdgeInsets.symmetric(horizontal: 22),
                     textStyle: theme.textTheme.titleSmall

@@ -1,0 +1,507 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Splash logo, 740 ms. Attributes hold the first frame, the animators end on the finished logo.
+     288dp with the logo inside the middle 192dp circle, which is all Android 12+ shows.
+     The iPhone version is ios/Runner/CrystalSplash.swift: change both together. -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector android:width="288dp" android:height="288dp" android:viewportWidth="1635" android:viewportHeight="1635">
+            <group android:translateX="334.5" android:translateY="333.5">
+                <path android:name="glow" android:pathData="M-57 484A540 540 0 1 1 1023 484A540 540 0 1 1 -57 484Z" android:fillAlpha="0">
+                    <aapt:attr name="android:fillColor">
+                        <gradient android:type="radial" android:centerX="483" android:centerY="484" android:gradientRadius="540">
+                            <item android:offset="0" android:color="#80FF1F3D"/>
+                            <item android:offset="0.45" android:color="#52E00F30"/>
+                            <item android:offset="0.75" android:color="#1FA00020"/>
+                            <item android:offset="1" android:color="#00600014"/>
+                        </gradient>
+                    </aapt:attr>
+                </path>
+                <path android:name="disc" android:pathData="M13 484A470 470 0 1 1 953 484A470 470 0 1 1 13 484Z" android:fillAlpha="0">
+                    <aapt:attr name="android:fillColor">
+                        <gradient android:type="radial" android:centerX="483" android:centerY="484" android:gradientRadius="470">
+                            <item android:offset="0" android:color="#FF2A0A1C"/>
+                            <item android:offset="0.6" android:color="#FF33081A"/>
+                            <item android:offset="0.92" android:color="#FF5A0A1E"/>
+                            <item android:offset="1" android:color="#005A0A1E"/>
+                        </gradient>
+                    </aapt:attr>
+                </path>
+                <group android:name="ring" android:pivotX="483" android:pivotY="484" android:scaleX="0.76" android:scaleY="0.76">
+                    <path android:name="ringHalo0" android:pathData="M202 129C285 47 382 15 480 15C556 15 626 35 691 73L640 88C590 66 536 55 480 55C402 55 332 78 270 121ZM789 150C843 206 884 274 903 353L852 320C836 269 808 223 769 184ZM887 645C832 820 688 954 512 954C475 954 438 951 403 944L452 914C622 922 768 828 833 679ZM111 307C90 320 68 337 53 358C41 398 36 440 36 484C36 600 78 705 148 785L154 727C102 657 74 572 74 484C74 420 86 360 111 307Z" android:strokeColor="#FFFF1F3D" android:strokeWidth="44" android:strokeAlpha="0" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+                    <path android:name="ringHalo1" android:pathData="M202 129C285 47 382 15 480 15C556 15 626 35 691 73L640 88C590 66 536 55 480 55C402 55 332 78 270 121ZM789 150C843 206 884 274 903 353L852 320C836 269 808 223 769 184ZM887 645C832 820 688 954 512 954C475 954 438 951 403 944L452 914C622 922 768 828 833 679ZM111 307C90 320 68 337 53 358C41 398 36 440 36 484C36 600 78 705 148 785L154 727C102 657 74 572 74 484C74 420 86 360 111 307Z" android:strokeColor="#FFFF1F3D" android:strokeWidth="32" android:strokeAlpha="0" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+                    <path android:name="ringHalo2" android:pathData="M202 129C285 47 382 15 480 15C556 15 626 35 691 73L640 88C590 66 536 55 480 55C402 55 332 78 270 121ZM789 150C843 206 884 274 903 353L852 320C836 269 808 223 769 184ZM887 645C832 820 688 954 512 954C475 954 438 951 403 944L452 914C622 922 768 828 833 679ZM111 307C90 320 68 337 53 358C41 398 36 440 36 484C36 600 78 705 148 785L154 727C102 657 74 572 74 484C74 420 86 360 111 307Z" android:strokeColor="#FFFF1F3D" android:strokeWidth="21" android:strokeAlpha="0" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+                    <path android:name="ringHalo3" android:pathData="M202 129C285 47 382 15 480 15C556 15 626 35 691 73L640 88C590 66 536 55 480 55C402 55 332 78 270 121ZM789 150C843 206 884 274 903 353L852 320C836 269 808 223 769 184ZM887 645C832 820 688 954 512 954C475 954 438 951 403 944L452 914C622 922 768 828 833 679ZM111 307C90 320 68 337 53 358C41 398 36 440 36 484C36 600 78 705 148 785L154 727C102 657 74 572 74 484C74 420 86 360 111 307Z" android:strokeColor="#FFFF1F3D" android:strokeWidth="12" android:strokeAlpha="0" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+                    <path android:name="ringHalo4" android:pathData="M202 129C285 47 382 15 480 15C556 15 626 35 691 73L640 88C590 66 536 55 480 55C402 55 332 78 270 121ZM789 150C843 206 884 274 903 353L852 320C836 269 808 223 769 184ZM887 645C832 820 688 954 512 954C475 954 438 951 403 944L452 914C622 922 768 828 833 679ZM111 307C90 320 68 337 53 358C41 398 36 440 36 484C36 600 78 705 148 785L154 727C102 657 74 572 74 484C74 420 86 360 111 307Z" android:strokeColor="#FFFF1F3D" android:strokeWidth="5" android:strokeAlpha="0" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+                    <group android:name="ringOut" android:pivotX="483" android:pivotY="484" android:rotation="-60">
+                        <path android:name="ringOut0" android:pathData="M202 129C285 47 382 15 480 15C556 15 626 35 691 73L640 88C590 66 536 55 480 55C402 55 332 78 270 121Z" android:fillAlpha="0">
+                            <aapt:attr name="android:fillColor">
+                                <gradient android:type="linear" android:startX="202" android:startY="129" android:endX="691" android:endY="60">
+                                    <item android:offset="0" android:color="#FFFF3F50"/>
+                                    <item android:offset="0.45" android:color="#FFFF7C86"/>
+                                    <item android:offset="1" android:color="#FFFFB4B8"/>
+                                </gradient>
+                            </aapt:attr>
+                        </path>
+                        <path android:name="ringOut1" android:pathData="M789 150C843 206 884 274 903 353L852 320C836 269 808 223 769 184Z" android:fillAlpha="0">
+                            <aapt:attr name="android:fillColor">
+                                <gradient android:type="linear" android:startX="780" android:startY="150" android:endX="890" android:endY="350">
+                                    <item android:offset="0" android:color="#FFFF8790"/>
+                                    <item android:offset="1" android:color="#FFFF3247"/>
+                                </gradient>
+                            </aapt:attr>
+                        </path>
+                        <path android:name="ringOut2" android:pathData="M887 645C832 820 688 954 512 954C475 954 438 951 403 944L452 914C622 922 768 828 833 679Z" android:fillAlpha="0">
+                            <aapt:attr name="android:fillColor">
+                                <gradient android:type="linear" android:startX="880" android:startY="650" android:endX="410" android:endY="940">
+                                    <item android:offset="0" android:color="#FFFF6570"/>
+                                    <item android:offset="0.4" android:color="#FFE01934"/>
+                                    <item android:offset="0.8" android:color="#FFC40D2B"/>
+                                    <item android:offset="1" android:color="#FFF0263F"/>
+                                </gradient>
+                            </aapt:attr>
+                        </path>
+                        <path android:name="ringOut3" android:pathData="M111 307C90 320 68 337 53 358C41 398 36 440 36 484C36 600 78 705 148 785L154 727C102 657 74 572 74 484C74 420 86 360 111 307Z" android:fillAlpha="0">
+                            <aapt:attr name="android:fillColor">
+                                <gradient android:type="linear" android:startX="90" android:startY="310" android:endX="140" android:endY="780">
+                                    <item android:offset="0" android:color="#FFFF4555"/>
+                                    <item android:offset="0.45" android:color="#FFFF5663"/>
+                                    <item android:offset="1" android:color="#FFD01030"/>
+                                </gradient>
+                            </aapt:attr>
+                        </path>
+                        <path android:name="ringOut4" android:pathData="M202 129C285 47 382 15 480 15C556 15 626 35 691 73M789 150C843 206 884 274 903 353M36 484C36 440 41 398 53 358" android:strokeColor="#FFFFD9DB" android:strokeWidth="2.5" android:strokeAlpha="0" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+                        <path android:name="ringOut5" android:pathData="M833 679C768 828 622 922 452 914" android:strokeColor="#FFFF8A93" android:strokeWidth="2" android:strokeAlpha="0" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+                    </group>
+                    <path android:name="ringIn0" android:pathData="M173 290L147 294C116 350 101 415 101 480C101 553 122 623 160 682L164 652C135 600 121 542 121 480C121 412 139 347 173 290Z" android:fillAlpha="0">
+                        <aapt:attr name="android:fillColor">
+                            <gradient android:type="linear" android:startX="150" android:startY="290" android:endX="160" android:endY="680">
+                                <item android:offset="0" android:color="#FFFF4152"/>
+                                <item android:offset="1" android:color="#FFD8142F"/>
+                            </gradient>
+                        </aapt:attr>
+                    </path>
+                    <path android:name="ringIn1" android:pathData="M752 200C778 228 798 260 811 294L781 275C769 251 754 229 735 210Z" android:fillAlpha="0">
+                        <aapt:attr name="android:fillColor">
+                            <gradient android:type="linear" android:startX="150" android:startY="290" android:endX="160" android:endY="680">
+                                <item android:offset="0" android:color="#FFFF4152"/>
+                                <item android:offset="1" android:color="#FFD8142F"/>
+                            </gradient>
+                        </aapt:attr>
+                    </path>
+                    <path android:name="ringIn2" android:pathData="M788 706C725 815 620 880 498 886L530 868C620 850 700 800 750 729Z" android:fillAlpha="0">
+                        <aapt:attr name="android:fillColor">
+                            <gradient android:type="linear" android:startX="788" android:startY="706" android:endX="498" android:endY="886">
+                                <item android:offset="0" android:color="#FFFF4152"/>
+                                <item android:offset="1" android:color="#FFB50B29"/>
+                            </gradient>
+                        </aapt:attr>
+                    </path>
+                </group>
+                <!-- The ribbon is hidden (scale 0) until it starts to unroll, then uncovered by two background-coloured strokes. -->
+                <group android:name="rib" android:scaleX="0" android:scaleY="0">
+                    <path android:name="ribHalo0" android:pathData="M24 347C38 255 95 172 205 164L640 117C700 108 745 85 769 52C776 125 745 196 650 207L607 212L865 368C908 395 932 440 932 495C932 545 910 590 865 615L400 909C372 925 345 932 315 932C245 932 190 870 184 790C183 760 184 730 193 690L236 330C239 300 246 268 272 243L180 252C110 258 62 290 24 347ZM322 330L281 700C279 730 277 750 277 770C277 805 297 830 330 830C365 830 385 812 410 797L800 562C822 548 835 525 835 495C835 470 825 445 800 425L510 245C490 233 470 227 440 227C380 227 335 270 322 330Z" android:strokeColor="#FFFF1F3D" android:strokeWidth="44" android:strokeAlpha="0" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+                    <path android:name="ribHalo1" android:pathData="M24 347C38 255 95 172 205 164L640 117C700 108 745 85 769 52C776 125 745 196 650 207L607 212L865 368C908 395 932 440 932 495C932 545 910 590 865 615L400 909C372 925 345 932 315 932C245 932 190 870 184 790C183 760 184 730 193 690L236 330C239 300 246 268 272 243L180 252C110 258 62 290 24 347ZM322 330L281 700C279 730 277 750 277 770C277 805 297 830 330 830C365 830 385 812 410 797L800 562C822 548 835 525 835 495C835 470 825 445 800 425L510 245C490 233 470 227 440 227C380 227 335 270 322 330Z" android:strokeColor="#FFFF1F3D" android:strokeWidth="32" android:strokeAlpha="0" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+                    <path android:name="ribHalo2" android:pathData="M24 347C38 255 95 172 205 164L640 117C700 108 745 85 769 52C776 125 745 196 650 207L607 212L865 368C908 395 932 440 932 495C932 545 910 590 865 615L400 909C372 925 345 932 315 932C245 932 190 870 184 790C183 760 184 730 193 690L236 330C239 300 246 268 272 243L180 252C110 258 62 290 24 347ZM322 330L281 700C279 730 277 750 277 770C277 805 297 830 330 830C365 830 385 812 410 797L800 562C822 548 835 525 835 495C835 470 825 445 800 425L510 245C490 233 470 227 440 227C380 227 335 270 322 330Z" android:strokeColor="#FFFF1F3D" android:strokeWidth="21" android:strokeAlpha="0" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+                    <path android:name="ribHalo3" android:pathData="M24 347C38 255 95 172 205 164L640 117C700 108 745 85 769 52C776 125 745 196 650 207L607 212L865 368C908 395 932 440 932 495C932 545 910 590 865 615L400 909C372 925 345 932 315 932C245 932 190 870 184 790C183 760 184 730 193 690L236 330C239 300 246 268 272 243L180 252C110 258 62 290 24 347ZM322 330L281 700C279 730 277 750 277 770C277 805 297 830 330 830C365 830 385 812 410 797L800 562C822 548 835 525 835 495C835 470 825 445 800 425L510 245C490 233 470 227 440 227C380 227 335 270 322 330Z" android:strokeColor="#FFFF1F3D" android:strokeWidth="12" android:strokeAlpha="0" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+                    <path android:name="ribHalo4" android:pathData="M24 347C38 255 95 172 205 164L640 117C700 108 745 85 769 52C776 125 745 196 650 207L607 212L865 368C908 395 932 440 932 495C932 545 910 590 865 615L400 909C372 925 345 932 315 932C245 932 190 870 184 790C183 760 184 730 193 690L236 330C239 300 246 268 272 243L180 252C110 258 62 290 24 347ZM322 330L281 700C279 730 277 750 277 770C277 805 297 830 330 830C365 830 385 812 410 797L800 562C822 548 835 525 835 495C835 470 825 445 800 425L510 245C490 233 470 227 440 227C380 227 335 270 322 330Z" android:strokeColor="#FFFF1F3D" android:strokeWidth="5" android:strokeAlpha="0" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+                    <path android:pathData="M193 730C197 800 240 850 295 850C335 850 370 832 420 806L770 606L845 560C842 610 806 650 762 677L400 909C372 925 345 932 315 932C245 932 190 870 184 790C183 765 186 745 193 730Z">
+                        <aapt:attr name="android:fillColor">
+                            <gradient android:type="linear" android:startX="820" android:startY="600" android:endX="300" android:endY="900">
+                                <item android:offset="0" android:color="#FFE01631"/>
+                                <item android:offset="0.35" android:color="#FFA30220"/>
+                                <item android:offset="0.75" android:color="#FFB00624"/>
+                                <item android:offset="1" android:color="#FFD41432"/>
+                            </gradient>
+                        </aapt:attr>
+                    </path>
+                    <path android:pathData="M800 425C840 452 858 490 858 535C858 590 820 640 762 677C806 636 834 580 835 495C835 470 825 445 800 425Z">
+                        <aapt:attr name="android:fillColor">
+                            <gradient android:type="linear" android:startX="845" android:startY="450" android:endX="700" android:endY="700">
+                                <item android:offset="0" android:color="#FF7A0016"/>
+                                <item android:offset="0.5" android:color="#FFB00523"/>
+                                <item android:offset="1" android:color="#FFD81430"/>
+                            </gradient>
+                        </aapt:attr>
+                    </path>
+                    <path android:pathData="M835 508C835 530 822 548 800 562L410 797C385 812 365 830 330 830C352 838 380 832 420 812L770 606C815 580 836 550 835 508Z">
+                        <aapt:attr name="android:fillColor">
+                            <gradient android:type="linear" android:startX="835" android:startY="520" android:endX="340" android:endY="830">
+                                <item android:offset="0" android:color="#FFFF4152"/>
+                                <item android:offset="0.35" android:color="#FFE01631"/>
+                                <item android:offset="1" android:color="#FFA80423"/>
+                            </gradient>
+                        </aapt:attr>
+                    </path>
+                    <path android:pathData="M607 212L675 253L593 249L510 245C498 237 486 231 470 228L540 217Z">
+                        <aapt:attr name="android:fillColor">
+                            <gradient android:type="linear" android:startX="540" android:startY="215" android:endX="660" android:endY="250">
+                                <item android:offset="0" android:color="#FF9C001C"/>
+                                <item android:offset="1" android:color="#FFE21B35"/>
+                            </gradient>
+                        </aapt:attr>
+                    </path>
+                    <path android:pathData="M510 245L593 249L675 253L865 368C908 395 932 440 932 495C932 545 910 590 865 615L762 677C820 640 858 590 858 535C858 490 840 452 800 425Z">
+                        <aapt:attr name="android:fillColor">
+                            <gradient android:type="linear" android:startX="540" android:startY="250" android:endX="860" android:endY="640">
+                                <item android:offset="0" android:color="#FFFF2F44"/>
+                                <item android:offset="0.5" android:color="#FFFF3B4C"/>
+                                <item android:offset="0.8" android:color="#FFFF4A59"/>
+                                <item android:offset="1" android:color="#FFFF5A67"/>
+                            </gradient>
+                        </aapt:attr>
+                    </path>
+                    <path android:pathData="M593 249L675 253L865 368C908 395 932 440 932 495C932 536 916 575 888 600C902 562 902 520 890 482C880 446 862 416 832 396Z">
+                        <aapt:attr name="android:fillColor">
+                            <gradient android:type="linear" android:startX="620" android:startY="250" android:endX="920" android:endY="580">
+                                <item android:offset="0" android:color="#FFFF5F6B"/>
+                                <item android:offset="0.5" android:color="#FFFF7A84"/>
+                                <item android:offset="1" android:color="#FFFF4D5C"/>
+                            </gradient>
+                        </aapt:attr>
+                    </path>
+                    <path android:pathData="M358 192C302 238 287 285 283 330L233 745C231 790 238 822 262 846C222 828 197 785 193 730L193 690L236 330C239 300 246 268 272 243L240 205Z">
+                        <aapt:attr name="android:fillColor">
+                            <gradient android:type="linear" android:startX="260" android:startY="250" android:endX="210" android:endY="820">
+                                <item android:offset="0" android:color="#FFFF3347"/>
+                                <item android:offset="0.55" android:color="#FFF52A40"/>
+                                <item android:offset="1" android:color="#FFC50B2A"/>
+                            </gradient>
+                        </aapt:attr>
+                    </path>
+                    <path android:pathData="M358 192L470 180C385 197 333 250 322 330L281 700C279 730 277 750 277 770C277 800 290 822 312 828C300 846 280 850 262 846C238 822 231 790 233 745L283 330C287 285 302 238 358 192Z">
+                        <aapt:attr name="android:fillColor">
+                            <gradient android:type="linear" android:startX="400" android:startY="190" android:endX="255" android:endY="800">
+                                <item android:offset="0" android:color="#FFFF9DA3"/>
+                                <item android:offset="0.28" android:color="#FFFF808A"/>
+                                <item android:offset="0.62" android:color="#FFF02C43"/>
+                                <item android:offset="1" android:color="#FFA90322"/>
+                            </gradient>
+                        </aapt:attr>
+                    </path>
+                    <path android:pathData="M193 722C192 806 238 856 296 856C334 856 368 840 402 820C366 836 332 846 298 845C244 843 203 800 193 722Z">
+                        <aapt:attr name="android:fillColor">
+                            <gradient android:type="linear" android:startX="193" android:startY="722" android:endX="402" android:endY="820">
+                                <item android:offset="0" android:color="#FFFFD0D3"/>
+                                <item android:offset="0.5" android:color="#FFFF9AA1"/>
+                                <item android:offset="1" android:color="#00FF4D5C"/>
+                            </gradient>
+                        </aapt:attr>
+                    </path>
+                    <path android:pathData="M675 253L865 368C908 395 932 440 932 495C932 545 910 590 865 615" android:strokeColor="#FFFFD0D3" android:strokeWidth="2.6" android:strokeAlpha="0.75" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+                    <path android:pathData="M865 615L400 909C372 925 345 932 315 932C245 932 190 870 184 790" android:strokeColor="#FFFF6A76" android:strokeWidth="2.6" android:strokeAlpha="0.8" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+                    <path android:pathData="M470 180C385 197 333 250 322 330L281 700" android:strokeColor="#FFFFE3E4" android:strokeWidth="2.4" android:strokeAlpha="0.7" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+                    <path android:pathData="M510 245L800 425C840 452 858 490 858 535" android:strokeColor="#FFFF97A0" android:strokeWidth="2.4" android:strokeAlpha="0.75" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+                    <path android:pathData="M835 495C835 525 822 548 800 562L410 797" android:strokeColor="#FFFF7E89" android:strokeWidth="2.4" android:strokeAlpha="0.75" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+                    <path android:pathData="M193 690L236 330C239 300 246 268 272 243" android:strokeColor="#FFFF808A" android:strokeWidth="2" android:strokeAlpha="0.7" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+                    <group>
+                        <clip-path android:pathData="M24 347C38 255 95 172 205 164L640 117C700 108 745 85 769 52C776 125 745 196 650 207L607 212L865 368C908 395 932 440 932 495C932 545 910 590 865 615L400 909C372 925 345 932 315 932C245 932 190 870 184 790C183 760 184 730 193 690L236 330C239 300 246 268 272 243L180 252C110 258 62 290 24 347ZM322 330L281 700C279 730 277 750 277 770C277 805 297 830 330 830C365 830 385 812 410 797L800 562C822 548 835 525 835 495C835 470 825 445 800 425L510 245C490 233 470 227 440 227C380 227 335 270 322 330Z"/>
+                        <path android:name="loopCover" android:pathData="M620 200C520 205 440 195 380 230C310 270 300 300 295 350L235 740C225 830 270 890 330 885C360 880 380 868 420 846L820 595C900 545 910 450 830 400L560 225" android:strokeColor="@color/splash_background" android:strokeWidth="180"/>
+                    </group>
+                    <path android:pathData="M24 347C60 262 112 219 170 212L358 192C318 222 292 262 285 312L236 330C239 300 246 268 272 243L180 252C110 258 62 290 24 347Z">
+                        <aapt:attr name="android:fillColor">
+                            <gradient android:type="linear" android:startX="40" android:startY="330" android:endX="330" android:endY="200">
+                                <item android:offset="0" android:color="#FFE8122F"/>
+                                <item android:offset="0.5" android:color="#FFFF2B40"/>
+                                <item android:offset="1" android:color="#FFFF3448"/>
+                            </gradient>
+                        </aapt:attr>
+                    </path>
+                    <path android:pathData="M769 52C745 118 705 152 640 160L470 180C405 192 352 232 330 296C352 250 392 227 440 227C470 227 490 233 510 245L540 226L607 212L650 207C745 196 776 125 769 52Z">
+                        <aapt:attr name="android:fillColor">
+                            <gradient android:type="linear" android:startX="700" android:startY="90" android:endX="600" android:endY="240">
+                                <item android:offset="0" android:color="#FFFF3B4C"/>
+                                <item android:offset="0.55" android:color="#FFFF1F38"/>
+                                <item android:offset="1" android:color="#FFC90727"/>
+                            </gradient>
+                        </aapt:attr>
+                    </path>
+                    <path android:pathData="M24 347C38 255 95 172 205 164L640 117C700 108 745 85 769 52C745 118 705 152 640 160L470 180L358 192L170 212C112 219 60 262 24 347Z">
+                        <aapt:attr name="android:fillColor">
+                            <gradient android:type="linear" android:startX="24" android:startY="330" android:endX="769" android:endY="60">
+                                <item android:offset="0" android:color="#FFFF3045"/>
+                                <item android:offset="0.3" android:color="#FFFF5461"/>
+                                <item android:offset="0.62" android:color="#FFFF8A92"/>
+                                <item android:offset="1" android:color="#FFFFD9DB"/>
+                            </gradient>
+                        </aapt:attr>
+                    </path>
+                    <path android:pathData="M24 347C38 255 95 172 205 164L640 117C700 108 745 85 769 52" android:strokeColor="#FFFFE3E4" android:strokeWidth="2.6" android:strokeAlpha="0.8" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+                    <path android:pathData="M640 160L470 180" android:strokeColor="#FFFFE3E4" android:strokeWidth="2.4" android:strokeAlpha="0.7" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+                    <path android:pathData="M272 243L180 252C110 258 62 290 24 347" android:strokeColor="#FFFF808A" android:strokeWidth="2" android:strokeAlpha="0.7" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+                    <group>
+                        <clip-path android:pathData="M24 347C60 262 112 219 170 212L358 192C318 222 292 262 285 312L236 330C239 300 246 268 272 243L180 252C110 258 62 290 24 347ZM769 52C745 118 705 152 640 160L470 180C405 192 352 232 330 296C352 250 392 227 440 227C470 227 490 233 510 245L540 226L607 212L650 207C745 196 776 125 769 52ZM24 347C38 255 95 172 205 164L640 117C700 108 745 85 769 52C745 118 705 152 640 160L470 180L358 192L170 212C112 219 60 262 24 347Z"/>
+                        <path android:name="barCover" android:pathData="M10 380C60 250 110 210 200 206L640 160C710 150 760 110 790 30" android:strokeColor="@color/splash_background" android:strokeWidth="180"/>
+                    </group>
+                </group>
+                <group android:name="play" android:pivotX="519" android:pivotY="491" android:scaleX="1.35" android:scaleY="1.35">
+                    <path android:name="playHalo0" android:pathData="M409 293L740 490L409 692C405 560 405 425 409 293Z" android:strokeColor="#FFFF1F3D" android:strokeWidth="44" android:strokeAlpha="0" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+                    <path android:name="playHalo1" android:pathData="M409 293L740 490L409 692C405 560 405 425 409 293Z" android:strokeColor="#FFFF1F3D" android:strokeWidth="32" android:strokeAlpha="0" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+                    <path android:name="playHalo2" android:pathData="M409 293L740 490L409 692C405 560 405 425 409 293Z" android:strokeColor="#FFFF1F3D" android:strokeWidth="21" android:strokeAlpha="0" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+                    <path android:name="playHalo3" android:pathData="M409 293L740 490L409 692C405 560 405 425 409 293Z" android:strokeColor="#FFFF1F3D" android:strokeWidth="12" android:strokeAlpha="0" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+                    <path android:name="playHalo4" android:pathData="M409 293L740 490L409 692C405 560 405 425 409 293Z" android:strokeColor="#FFFF1F3D" android:strokeWidth="5" android:strokeAlpha="0" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+                    <group android:name="moveL" android:translateX="-170">
+                        <path android:name="pL" android:pathData="M409 293L510 491L409 692C405 560 405 425 409 293Z" android:fillAlpha="0">
+                            <aapt:attr name="android:fillColor">
+                                <gradient android:type="linear" android:startX="409" android:startY="300" android:endX="440" android:endY="680">
+                                    <item android:offset="0" android:color="#FFFF4757"/>
+                                    <item android:offset="1" android:color="#FFF71C35"/>
+                                </gradient>
+                            </aapt:attr>
+                        </path>
+                    </group>
+                    <group android:name="moveB" android:translateX="70" android:translateY="170">
+                        <path android:name="pB" android:pathData="M510 491L740 490L409 692Z" android:fillAlpha="0">
+                            <aapt:attr name="android:fillColor">
+                                <gradient android:type="linear" android:startX="520" android:startY="500" android:endX="600" android:endY="600">
+                                    <item android:offset="0" android:color="#FFB30423"/>
+                                    <item android:offset="0.6" android:color="#FFE01230"/>
+                                    <item android:offset="1" android:color="#FFFF3A4C"/>
+                                </gradient>
+                            </aapt:attr>
+                        </path>
+                    </group>
+                    <group android:name="moveT" android:translateX="90" android:translateY="-150">
+                        <path android:name="pT" android:pathData="M409 293L740 490L510 491Z" android:fillAlpha="0">
+                            <aapt:attr name="android:fillColor">
+                                <gradient android:type="linear" android:startX="409" android:startY="300" android:endX="640" android:endY="520">
+                                    <item android:offset="0" android:color="#FFFFD3D5"/>
+                                    <item android:offset="0.45" android:color="#FFFF9EA4"/>
+                                    <item android:offset="1" android:color="#FFFF5A68"/>
+                                </gradient>
+                            </aapt:attr>
+                        </path>
+                    </group>
+                    <path android:name="pEdge0" android:pathData="M409 293L740 490" android:strokeColor="#FFFFF0F0" android:strokeWidth="3" android:strokeAlpha="0" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+                    <path android:name="pEdge1" android:pathData="M409 293L510 491L740 490" android:strokeColor="#FFFFC4C8" android:strokeWidth="2.2" android:strokeAlpha="0" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+                    <path android:name="pEdge2" android:pathData="M740 490L409 692" android:strokeColor="#FFFF6F7B" android:strokeWidth="3" android:strokeAlpha="0" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+                    <path android:name="pEdge3" android:pathData="M510 491L409 692" android:strokeColor="#FFFF5463" android:strokeWidth="1.6" android:strokeAlpha="0" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+                </group>
+            </group>
+        </vector>
+    </aapt:attr>
+    <target android:name="glow">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="1" android:valueType="floatType" android:startOffset="230" android:duration="170" android:interpolator="@interpolator/splash_out"/>
+        </aapt:attr>
+    </target>
+    <target android:name="disc">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="0.9" android:valueType="floatType" android:startOffset="240" android:duration="240" android:interpolator="@interpolator/splash_soft"/>
+        </aapt:attr>
+    </target>
+    <target android:name="ringHalo0">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="strokeAlpha" android:valueFrom="0" android:valueTo="0.045" android:valueType="floatType" android:startOffset="500" android:duration="240" android:interpolator="@interpolator/splash_soft"/>
+        </aapt:attr>
+    </target>
+    <target android:name="ringHalo1">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="strokeAlpha" android:valueFrom="0" android:valueTo="0.055" android:valueType="floatType" android:startOffset="500" android:duration="240" android:interpolator="@interpolator/splash_soft"/>
+        </aapt:attr>
+    </target>
+    <target android:name="ringHalo2">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="strokeAlpha" android:valueFrom="0" android:valueTo="0.075" android:valueType="floatType" android:startOffset="500" android:duration="240" android:interpolator="@interpolator/splash_soft"/>
+        </aapt:attr>
+    </target>
+    <target android:name="ringHalo3">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="strokeAlpha" android:valueFrom="0" android:valueTo="0.1" android:valueType="floatType" android:startOffset="500" android:duration="240" android:interpolator="@interpolator/splash_soft"/>
+        </aapt:attr>
+    </target>
+    <target android:name="ringHalo4">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="strokeAlpha" android:valueFrom="0" android:valueTo="0.14" android:valueType="floatType" android:startOffset="500" android:duration="240" android:interpolator="@interpolator/splash_soft"/>
+        </aapt:attr>
+    </target>
+    <target android:name="ringOut0">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="1" android:valueType="floatType" android:startOffset="360" android:duration="160" android:interpolator="@android:anim/linear_interpolator"/>
+        </aapt:attr>
+    </target>
+    <target android:name="ringOut1">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="1" android:valueType="floatType" android:startOffset="360" android:duration="160" android:interpolator="@android:anim/linear_interpolator"/>
+        </aapt:attr>
+    </target>
+    <target android:name="ringOut2">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="1" android:valueType="floatType" android:startOffset="360" android:duration="160" android:interpolator="@android:anim/linear_interpolator"/>
+        </aapt:attr>
+    </target>
+    <target android:name="ringOut3">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="1" android:valueType="floatType" android:startOffset="360" android:duration="160" android:interpolator="@android:anim/linear_interpolator"/>
+        </aapt:attr>
+    </target>
+    <target android:name="ringOut4">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="strokeAlpha" android:valueFrom="0" android:valueTo="0.65" android:valueType="floatType" android:startOffset="360" android:duration="160" android:interpolator="@android:anim/linear_interpolator"/>
+        </aapt:attr>
+    </target>
+    <target android:name="ringOut5">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="strokeAlpha" android:valueFrom="0" android:valueTo="0.6" android:valueType="floatType" android:startOffset="360" android:duration="160" android:interpolator="@android:anim/linear_interpolator"/>
+        </aapt:attr>
+    </target>
+    <target android:name="ringIn0">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="1" android:valueType="floatType" android:startOffset="360" android:duration="160" android:interpolator="@android:anim/linear_interpolator"/>
+        </aapt:attr>
+    </target>
+    <target android:name="ringIn1">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="1" android:valueType="floatType" android:startOffset="360" android:duration="160" android:interpolator="@android:anim/linear_interpolator"/>
+        </aapt:attr>
+    </target>
+    <target android:name="ringIn2">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="1" android:valueType="floatType" android:startOffset="360" android:duration="160" android:interpolator="@android:anim/linear_interpolator"/>
+        </aapt:attr>
+    </target>
+    <target android:name="ribHalo0">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="strokeAlpha" android:valueFrom="0" android:valueTo="0.045" android:valueType="floatType" android:startOffset="480" android:duration="240" android:interpolator="@interpolator/splash_soft"/>
+        </aapt:attr>
+    </target>
+    <target android:name="ribHalo1">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="strokeAlpha" android:valueFrom="0" android:valueTo="0.055" android:valueType="floatType" android:startOffset="480" android:duration="240" android:interpolator="@interpolator/splash_soft"/>
+        </aapt:attr>
+    </target>
+    <target android:name="ribHalo2">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="strokeAlpha" android:valueFrom="0" android:valueTo="0.075" android:valueType="floatType" android:startOffset="480" android:duration="240" android:interpolator="@interpolator/splash_soft"/>
+        </aapt:attr>
+    </target>
+    <target android:name="ribHalo3">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="strokeAlpha" android:valueFrom="0" android:valueTo="0.1" android:valueType="floatType" android:startOffset="480" android:duration="240" android:interpolator="@interpolator/splash_soft"/>
+        </aapt:attr>
+    </target>
+    <target android:name="ribHalo4">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="strokeAlpha" android:valueFrom="0" android:valueTo="0.14" android:valueType="floatType" android:startOffset="480" android:duration="240" android:interpolator="@interpolator/splash_soft"/>
+        </aapt:attr>
+    </target>
+    <target android:name="loopCover">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="trimPathStart" android:valueFrom="0" android:valueTo="1" android:valueType="floatType" android:startOffset="250" android:duration="370" android:interpolator="@interpolator/splash_soft"/>
+        </aapt:attr>
+    </target>
+    <target android:name="barCover">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="trimPathStart" android:valueFrom="0" android:valueTo="1" android:valueType="floatType" android:startOffset="330" android:duration="280" android:interpolator="@interpolator/splash_soft"/>
+        </aapt:attr>
+    </target>
+    <target android:name="playHalo0">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="strokeAlpha" android:valueFrom="0" android:valueTo="0.045" android:valueType="floatType" android:startOffset="230" android:duration="120" android:interpolator="@interpolator/splash_soft"/>
+        </aapt:attr>
+    </target>
+    <target android:name="playHalo1">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="strokeAlpha" android:valueFrom="0" android:valueTo="0.055" android:valueType="floatType" android:startOffset="230" android:duration="120" android:interpolator="@interpolator/splash_soft"/>
+        </aapt:attr>
+    </target>
+    <target android:name="playHalo2">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="strokeAlpha" android:valueFrom="0" android:valueTo="0.075" android:valueType="floatType" android:startOffset="230" android:duration="120" android:interpolator="@interpolator/splash_soft"/>
+        </aapt:attr>
+    </target>
+    <target android:name="playHalo3">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="strokeAlpha" android:valueFrom="0" android:valueTo="0.1" android:valueType="floatType" android:startOffset="230" android:duration="120" android:interpolator="@interpolator/splash_soft"/>
+        </aapt:attr>
+    </target>
+    <target android:name="playHalo4">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="strokeAlpha" android:valueFrom="0" android:valueTo="0.14" android:valueType="floatType" android:startOffset="230" android:duration="120" android:interpolator="@interpolator/splash_soft"/>
+        </aapt:attr>
+    </target>
+    <target android:name="pL">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="1" android:valueType="floatType" android:startOffset="30" android:duration="90" android:interpolator="@android:anim/linear_interpolator"/>
+        </aapt:attr>
+    </target>
+    <target android:name="pB">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="1" android:valueType="floatType" android:startOffset="60" android:duration="90" android:interpolator="@android:anim/linear_interpolator"/>
+        </aapt:attr>
+    </target>
+    <target android:name="pT">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="1" android:valueType="floatType" android:startOffset="0" android:duration="90" android:interpolator="@android:anim/linear_interpolator"/>
+        </aapt:attr>
+    </target>
+    <target android:name="pEdge0">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="strokeAlpha" android:valueFrom="0" android:valueTo="0.9" android:valueType="floatType" android:startOffset="230" android:duration="60" android:interpolator="@android:anim/linear_interpolator"/>
+        </aapt:attr>
+    </target>
+    <target android:name="pEdge1">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="strokeAlpha" android:valueFrom="0" android:valueTo="0.8" android:valueType="floatType" android:startOffset="230" android:duration="60" android:interpolator="@android:anim/linear_interpolator"/>
+        </aapt:attr>
+    </target>
+    <target android:name="pEdge2">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="strokeAlpha" android:valueFrom="0" android:valueTo="0.8" android:valueType="floatType" android:startOffset="230" android:duration="60" android:interpolator="@android:anim/linear_interpolator"/>
+        </aapt:attr>
+    </target>
+    <target android:name="pEdge3">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="strokeAlpha" android:valueFrom="0" android:valueTo="0.7" android:valueType="floatType" android:startOffset="230" android:duration="60" android:interpolator="@android:anim/linear_interpolator"/>
+        </aapt:attr>
+    </target>
+    <target android:name="ring">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator android:propertyName="scaleX" android:valueFrom="0.76" android:valueTo="1" android:valueType="floatType" android:startOffset="360" android:duration="380" android:interpolator="@interpolator/splash_out"/>
+                <objectAnimator android:propertyName="scaleY" android:valueFrom="0.76" android:valueTo="1" android:valueType="floatType" android:startOffset="360" android:duration="380" android:interpolator="@interpolator/splash_out"/>
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="ringOut">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="rotation" android:valueFrom="-60" android:valueTo="0" android:valueType="floatType" android:startOffset="360" android:duration="380" android:interpolator="@interpolator/splash_out"/>
+        </aapt:attr>
+    </target>
+    <target android:name="rib">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator android:propertyName="scaleX" android:valueFrom="0" android:valueTo="1" android:valueType="floatType" android:startOffset="240" android:duration="1" android:interpolator="@android:anim/linear_interpolator"/>
+                <objectAnimator android:propertyName="scaleY" android:valueFrom="0" android:valueTo="1" android:valueType="floatType" android:startOffset="240" android:duration="1" android:interpolator="@android:anim/linear_interpolator"/>
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="play">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator android:propertyName="scaleX" android:valueFrom="1.35" android:valueTo="1" android:valueType="floatType" android:startOffset="0" android:duration="330" android:interpolator="@interpolator/splash_out"/>
+                <objectAnimator android:propertyName="scaleY" android:valueFrom="1.35" android:valueTo="1" android:valueType="floatType" android:startOffset="0" android:duration="330" android:interpolator="@interpolator/splash_out"/>
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="moveT">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator android:propertyName="translateX" android:valueFrom="90" android:valueTo="0" android:valueType="floatType" android:startOffset="0" android:duration="280" android:interpolator="@interpolator/splash_out"/>
+                <objectAnimator android:propertyName="translateY" android:valueFrom="-150" android:valueTo="0" android:valueType="floatType" android:startOffset="0" android:duration="280" android:interpolator="@interpolator/splash_out"/>
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="moveL">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="translateX" android:valueFrom="-170" android:valueTo="0" android:valueType="floatType" android:startOffset="30" android:duration="270" android:interpolator="@interpolator/splash_out"/>
+        </aapt:attr>
+    </target>
+    <target android:name="moveB">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator android:propertyName="translateX" android:valueFrom="70" android:valueTo="0" android:valueType="floatType" android:startOffset="60" android:duration="260" android:interpolator="@interpolator/splash_out"/>
+                <objectAnimator android:propertyName="translateY" android:valueFrom="170" android:valueTo="0" android:valueType="floatType" android:startOffset="60" android:duration="260" android:interpolator="@interpolator/splash_out"/>
+            </set>
+        </aapt:attr>
+    </target>
+</animated-vector>

@@ -17,6 +17,9 @@ class AppColors {
 
   // Brand — cinematic red as hero accent + gradient companion
   static const Color primaryRed = Color(0xFFE8445A);
+  // Fills behind white text: the brand red itself is too pale for that.
+  static const Color actionRed = Color(0xFFD7263D);
+  static const Color saveGreen = Color(0xFF1B7F37);
   static const Color primaryOrange = Color(0xFFFF6B35);
   static const Color ratingGold = Color(0xFFFFB800);
   static const Color infoCyan = Color(0xFF00C2FF);

@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:my_movie/core/di/injection.dart';
 import 'package:my_movie/features/movies/data/services/collection_service.dart';
 import 'package:my_movie/core/localization/translations.dart';
+import 'package:my_movie/core/theme/app_colors.dart';
 import 'package:my_movie/features/movies/domain/entities/movie.dart';
 import 'package:my_movie/features/shows/presentation/blocs/show_bloc/show_bloc.dart';
 import 'package:my_movie/features/shows/presentation/blocs/show_bloc/show_event.dart';
@@ -62,10 +63,10 @@ class _MovieDetailBottomActionsState extends State<MovieDetailBottomActions> {
         Expanded(
           child: StreamBuilder<bool>(
             stream: _watchLaterStream,
-            initialData: false,
             builder: (context, snapshot) {
               final isAdded = snapshot.data ?? false;
               return DetailAction(
+                active: snapshot.data,
                 label: isAdded
                     ? t.movie_detail.saved
                     : t.movie_detail.watch_later,
@@ -79,7 +80,6 @@ class _MovieDetailBottomActionsState extends State<MovieDetailBottomActions> {
         Expanded(
           child: StreamBuilder<Map<String, dynamic>?>(
             stream: _ratingStream,
-            initialData: null,
             builder: (context, snapshot) {
               final data = snapshot.data;
               final hasRated = data != null;
@@ -87,6 +87,11 @@ class _MovieDetailBottomActionsState extends State<MovieDetailBottomActions> {
                   ? (data['rating'] as num?)?.toDouble()
                   : null;
               return DetailAction(
+                // No rating is null as well, so ask whether an answer came.
+                active: snapshot.connectionState == ConnectionState.waiting
+                    ? null
+                    : hasRated,
+                color: hasRated ? AppColors.ratingGold : null,
                 label: hasRated && rating != null
                     ? '${rating.toInt()}/10'
                     : t.movie_detail.rate_movie,

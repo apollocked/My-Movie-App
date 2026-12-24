@@ -22,8 +22,8 @@ class ContentToggle extends StatelessWidget {
         : Colors.black.withValues(alpha: 0.35);
     final idleText =
         solid ? theme.colorScheme.onSurface.withValues(alpha: 0.7) : Colors.white;
-    final activeBg = solid ? theme.colorScheme.primary : Colors.white;
-    final activeText = solid ? theme.colorScheme.onPrimary : Colors.black;
+    final activeBg = solid ? theme.colorScheme.onSurface : Colors.white;
+    final activeText = solid ? theme.colorScheme.surface : Colors.black;
 
     Widget tab(ContentType type, String label) {
       final selected = current == type ||

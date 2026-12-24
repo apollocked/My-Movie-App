@@ -16,9 +16,15 @@ class MainNavigationShell extends StatefulWidget {
   State<MainNavigationShell> createState() => _MainNavigationShellState();
 }
 
-class _MainNavigationShellState extends State<MainNavigationShell> {
+class _MainNavigationShellState extends State<MainNavigationShell>
+    with SingleTickerProviderStateMixin {
   static final _tabKeys = List.generate(4, (_) => GlobalKey());
   final _showcaseKey = GlobalKey<ShowcaseHandlerState>();
+
+  // Covers a newly opened tab and clears. Fading the page itself would redraw
+  // all of it on every frame.
+  late final _veil = AnimationController(
+      vsync: this, duration: const Duration(milliseconds: 220), value: 1);
 
   @override
   void initState() {
@@ -26,6 +32,21 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _tryShowcaseAfterAuth();
     });
+  }
+
+  @override
+  void didUpdateWidget(MainNavigationShell old) {
+    super.didUpdateWidget(old);
+    if (old.navigationShell.currentIndex !=
+        widget.navigationShell.currentIndex) {
+      _veil.forward(from: 0);
+    }
+  }
+
+  @override
+  void dispose() {
+    _veil.dispose();
+    super.dispose();
   }
 
   void _tryShowcaseAfterAuth() {
@@ -54,6 +75,14 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
           body: Stack(
             children: [
               widget.navigationShell,
+              Positioned.fill(
+                child: IgnorePointer(
+                  child: FadeTransition(
+                    opacity: ReverseAnimation(_veil),
+                    child: ColoredBox(color: background),
+                  ),
+                ),
+              ),
               // Out of the way while typing.
               if (MediaQuery.viewInsetsOf(context).bottom == 0) ...[
               // Fades the page out behind the bar, so no text is cut in half.

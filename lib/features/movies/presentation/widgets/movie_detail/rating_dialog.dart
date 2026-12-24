@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:my_movie/common/widgets/dialog_buttons.dart';
 import 'package:my_movie/core/theme/app_colors.dart';
@@ -35,6 +36,8 @@ class _RatingDialogState extends State<RatingDialog> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final number = theme.textTheme.displayMedium
+        ?.copyWith(fontWeight: FontWeight.w800);
     return AlertDialog(
       title: Text(t.movie_detail.prompts.rate_title),
       content: Column(
@@ -43,12 +46,37 @@ class _RatingDialogState extends State<RatingDialog> {
           Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(Icons.star_rounded,
-                  color: AppColors.ratingGold, size: 40),
-              const SizedBox(width: 8),
-              Text('${_selectedRating.toInt()}/10',
-                  style: theme.textTheme.displayMedium
-                      ?.copyWith(fontWeight: FontWeight.w800)),
+              AnimatedScale(
+                scale: 0.7 + _selectedRating * 0.06,
+                duration: const Duration(milliseconds: 200),
+                curve: Curves.easeOutBack,
+                child: const Icon(Icons.star_rounded,
+                    color: AppColors.ratingGold, size: 40),
+              ),
+              const SizedBox(width: 12),
+              // Reads 8/10 in right-to-left languages too.
+              Directionality(
+                textDirection: TextDirection.ltr,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 160),
+                      transitionBuilder: (child, a) => FadeTransition(
+                        opacity: a,
+                        child: SlideTransition(
+                            position: a.drive(Tween(
+                                begin: const Offset(0, 0.5),
+                                end: Offset.zero)),
+                            child: child),
+                      ),
+                      child: Text('${_selectedRating.toInt()}',
+                          key: ValueKey(_selectedRating), style: number),
+                    ),
+                    Text('/10', style: number),
+                  ],
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 16),
@@ -57,7 +85,10 @@ class _RatingDialogState extends State<RatingDialog> {
             min: 1,
             max: 10,
             divisions: 9,
-            onChanged: (val) => setState(() => _selectedRating = val),
+            onChanged: (val) {
+              HapticFeedback.selectionClick();
+              setState(() => _selectedRating = val);
+            },
           ),
           Text(t.movie_detail.prompts.slide_to_rate,
               style: theme.textTheme.bodySmall

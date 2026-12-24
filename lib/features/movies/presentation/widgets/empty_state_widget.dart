@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:my_movie/common/widgets/fade_in_up.dart';
+import 'package:my_movie/core/theme/app_colors.dart';
 
 class EmptyStateWidget extends StatelessWidget {
   final IconData icon;
@@ -27,11 +29,7 @@ class EmptyStateWidget extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Icon(
-              icon,
-              size: 56,
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
+            GlowIcon(icon),
             const SizedBox(height: 24),
             Text(
               title,
@@ -60,6 +58,39 @@ class EmptyStateWidget extends StatelessWidget {
             ],
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// The icon of an empty screen: it floats up into a soft red glow, once.
+class GlowIcon extends StatelessWidget {
+  final IconData icon;
+  const GlowIcon(this.icon, {super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return FadeInUp(
+      child: Stack(
+        alignment: Alignment.center,
+        clipBehavior: Clip.none,
+        children: [
+          // Spills past the icon without taking up room.
+          Positioned(
+            width: 176,
+            height: 176,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: RadialGradient(colors: [
+                  AppColors.primaryRed.withValues(alpha: 0.32),
+                  AppColors.primaryRed.withValues(alpha: 0),
+                ]),
+              ),
+            ),
+          ),
+          Icon(icon, size: 56, color: Theme.of(context).colorScheme.onSurface),
+        ],
       ),
     );
   }

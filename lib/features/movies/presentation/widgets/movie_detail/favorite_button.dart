@@ -33,12 +33,13 @@ class _FavoriteButtonState extends State<FavoriteButton> {
   Widget build(BuildContext context) {
     return StreamBuilder<bool>(
       stream: _favStream,
-      initialData: false,
       builder: (context, snapshot) {
         final isFav = snapshot.data ?? false;
         return DetailAction(
           icon: isFav ? Icons.favorite_rounded : Icons.favorite_border_rounded,
           label: t.movie_detail.favorite,
+          active: snapshot.data,
+          color: isFav ? Theme.of(context).colorScheme.tertiary : null,
           onTap: () {
               if (!widget.movie.isShow) {
                 context.read<MovieBloc>().add(ToggleFavorite(widget.movie));
