@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:my_movie/common/widgets/press_scale.dart';
 import 'package:my_movie/core/theme/app_colors.dart';
+import 'package:my_movie/core/utils/locale_utils.dart';
 import 'package:my_movie/features/movies/domain/entities/movie.dart';
 import 'package:my_movie/features/movies/presentation/widgets/home/genre_tiles.dart';
 import 'package:my_movie/features/movies/presentation/widgets/movie_actions_sheet.dart';
@@ -69,8 +70,7 @@ class ComingSoonCard extends StatelessWidget {
                   children: [
                     if (date != null)
                       Text(
-                          MaterialLocalizations.of(context)
-                              .formatShortDate(date),
+                          formatDate(context, movie.releaseDate),
                           style: small?.copyWith(
                               fontWeight: FontWeight.w700,
                               color: dark

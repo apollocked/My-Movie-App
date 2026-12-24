@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:my_movie/core/theme/app_colors.dart';
+import 'package:my_movie/core/utils/locale_utils.dart';
 import 'package:my_movie/features/movies/domain/entities/movie.dart';
 
 /// Title, rating and a short overview on top of the full-bleed poster.
@@ -57,6 +58,10 @@ class SwipeCardInfoPanel extends StatelessWidget {
           if (overview.isNotEmpty) ...[
             const SizedBox(height: 8),
             Text(overview,
+                textDirection: directionOf(overview),
+                textAlign: Directionality.of(context) == TextDirection.rtl
+                    ? TextAlign.right
+                    : TextAlign.left,
                 maxLines: 3,
                 overflow: TextOverflow.ellipsis,
                 style: text.bodyMedium?.copyWith(color: Colors.white70)),

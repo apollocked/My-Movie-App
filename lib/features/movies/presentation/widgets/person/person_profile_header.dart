@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:my_movie/core/localization/translations.dart';
 import 'package:my_movie/core/utils/responsive.dart';
 
 class PersonProfileHeader extends StatelessWidget {
@@ -17,6 +18,12 @@ class PersonProfileHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    // TMDB sends the job in English only; show it where it can be read.
+    final job = knownFor == 'Directing'
+        ? t.movie_detail.director
+        : Localizations.localeOf(context).languageCode == 'en'
+            ? knownFor
+            : '';
 
     return Column(
       children: [
@@ -38,9 +45,9 @@ class PersonProfileHeader extends StatelessWidget {
             textAlign: TextAlign.center,
             style: theme.textTheme.headlineMedium
                 ?.copyWith(fontWeight: FontWeight.w800)),
-        if (knownFor.isNotEmpty) ...[
+        if (job.isNotEmpty) ...[
           const SizedBox(height: 6),
-          Text(knownFor,
+          Text(job,
               style: theme.textTheme.labelMedium
                   ?.copyWith(color: theme.hintColor)),
         ],

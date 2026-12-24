@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:my_movie/features/auth/presentation/blocs/auth_bloc.dart';
 import 'package:my_movie/features/auth/presentation/blocs/auth_event.dart';
 import 'package:my_movie/features/auth/presentation/blocs/auth_state.dart';
+import 'package:my_movie/common/widgets/dialog_buttons.dart';
 import 'package:my_movie/core/localization/translations.dart';
 import '../widgets/guest_profile_view.dart';
 import '../widgets/library_sections.dart';
@@ -75,22 +76,12 @@ class ProfilePage extends StatelessWidget {
                             title: Text(t.profile.logout),
                             content: Text(t.profile.logout_confirm),
                             actions: [
-                              TextButton(
-                                onPressed: () => Navigator.of(ctx).pop(),
-                                child: Text(t.common.cancel),
-                              ),
-                              FilledButton(
-                                style: FilledButton.styleFrom(
-                                  backgroundColor: theme.colorScheme.error,
-                                  foregroundColor: theme.colorScheme.onError,
-                                ),
-                                onPressed: () {
-                                  Navigator.of(ctx).pop();
-                                  context
-                                      .read<AuthBloc>()
-                                      .add(const LogoutRequested());
-                                },
-                                child: Text(t.profile.logout),
+                              DialogButtons(
+                                confirmText: t.profile.logout,
+                                isDestructive: true,
+                                onConfirm: () => context
+                                    .read<AuthBloc>()
+                                    .add(const LogoutRequested()),
                               ),
                             ],
                           ),

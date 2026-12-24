@@ -3,6 +3,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:go_router/go_router.dart';
 import 'package:my_movie/common/widgets/press_scale.dart';
 import 'package:my_movie/core/localization/translations.dart';
+import 'package:my_movie/core/utils/locale_utils.dart';
 import 'package:my_movie/core/utils/responsive.dart';
 
 class EpisodeGuestStars extends StatelessWidget {
@@ -67,15 +68,19 @@ class EpisodeGuestStars extends StatelessWidget {
                     const SizedBox(height: 6),
                     Text(
                       name,
+                      textDirection: directionOf(name),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       textAlign: TextAlign.center,
                       style: theme.textTheme.labelSmall
-                          ?.copyWith(fontWeight: FontWeight.w600),
+                          ?.copyWith(
+                              color: theme.colorScheme.onSurface,
+                              fontWeight: FontWeight.w600),
                     ),
                     if (role.isNotEmpty)
                       Text(
                         role,
+                        textDirection: directionOf(role),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         textAlign: TextAlign.center,

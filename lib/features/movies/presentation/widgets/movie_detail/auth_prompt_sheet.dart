@@ -22,7 +22,7 @@ class AuthPromptSheet extends StatelessWidget {
               style: theme.textTheme.titleLarge
                   ?.copyWith(fontWeight: FontWeight.w800)),
           const SizedBox(height: 8),
-          Text('${t.movie_detail.prompts.please_sign_in} $actionMsg.',
+          Text('${t.movie_detail.prompts.please_sign_in.trim()} $actionMsg.',
               textAlign: TextAlign.center,
               style: theme.textTheme.bodyMedium
                   ?.copyWith(color: theme.hintColor)),

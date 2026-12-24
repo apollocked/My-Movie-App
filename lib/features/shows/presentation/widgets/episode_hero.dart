@@ -15,14 +15,17 @@ class EpisodeHero extends StatelessWidget {
       expandedHeight: AppSizing.hp(context, 28).clamp(200, 350),
       pinned: true,
       backgroundColor: theme.scaffoldBackgroundColor,
+      leadingWidth: 68,
       leading: Padding(
-        padding: const EdgeInsets.all(4),
+        padding: const EdgeInsetsDirectional.fromSTEB(20, 4, 0, 4),
         child: BackButton(
           style: IconButton.styleFrom(
               backgroundColor: Colors.black54, foregroundColor: Colors.white),
         ),
       ),
       flexibleSpace: FlexibleSpaceBar(
+        // Keeps the soft lower edge in view while scrolling.
+        collapseMode: CollapseMode.pin,
         background: Stack(
           fit: StackFit.expand,
           children: [
@@ -45,7 +48,13 @@ class EpisodeHero extends StatelessWidget {
                 child: Icon(Icons.tv_rounded,
                     size: 64, color: theme.hintColor),
               ),
-            IgnorePointer(
+            // One point past the photo, or a thin line of it shows below.
+            Positioned(
+              left: 0,
+              right: 0,
+              top: 0,
+              bottom: -1,
+              child: IgnorePointer(
               child: Container(
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
@@ -53,12 +62,13 @@ class EpisodeHero extends StatelessWidget {
                     end: Alignment.bottomCenter,
                     colors: [
                       Colors.transparent,
-                      theme.scaffoldBackgroundColor.withValues(alpha: 0.7),
+                      theme.scaffoldBackgroundColor.withValues(alpha: 0),
                       theme.scaffoldBackgroundColor,
                     ],
-                    stops: const [0.0, 0.5, 1.0],
+                    stops: const [0.0, 0.55, 1.0],
                   ),
                 ),
+              ),
               ),
             ),
           ],

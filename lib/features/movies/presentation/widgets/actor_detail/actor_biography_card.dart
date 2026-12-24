@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:my_movie/core/localization/translations.dart';
+import 'package:my_movie/core/utils/locale_utils.dart';
 
 class ActorBiographyCard extends StatefulWidget {
   final String biography;
@@ -21,6 +22,7 @@ class _ActorBiographyCardState extends State<ActorBiographyCard> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(widget.biography,
+            textDirection: directionOf(widget.biography),
             maxLines: long && !_expanded ? 5 : null,
             overflow: long && !_expanded ? TextOverflow.ellipsis : null,
             style: theme.textTheme.bodyMedium?.copyWith(
@@ -28,7 +30,10 @@ class _ActorBiographyCardState extends State<ActorBiographyCard> {
         if (long)
           TextButton(
             onPressed: () => setState(() => _expanded = !_expanded),
-            style: TextButton.styleFrom(foregroundColor: theme.hintColor),
+            style: TextButton.styleFrom(
+                foregroundColor: theme.hintColor,
+                padding: EdgeInsets.zero,
+                alignment: AlignmentDirectional.centerStart),
             child: Text(_expanded ? t.common.less : t.common.more),
           ),
       ],

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:my_movie/common/widgets/press_scale.dart';
+import 'package:my_movie/core/utils/locale_utils.dart';
 import 'package:my_movie/core/utils/responsive.dart';
 import 'package:my_movie/features/movies/domain/entities/movie.dart';
 import '../movie_poster_card.dart';
@@ -60,6 +61,7 @@ class CreditHorizontalList extends StatelessWidget {
                                 MoviePosterCard(movie: movie, fillWidth: true)),
                         const SizedBox(height: 6),
                         SizedBox(height: titleH, child: Text(movie.title,
+                            textDirection: directionOf(movie.title),
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             textAlign: TextAlign.center,

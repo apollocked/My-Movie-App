@@ -16,4 +16,34 @@ void main() {
       expect(getTmdbLanguageCode(const Locale('ku')), 'en-US');
     });
   });
+
+  test('text is laid out in its own direction', () {
+    expect(directionOf('A race for survival.'), TextDirection.ltr);
+    expect(directionOf('1. Pilot'), TextDirection.ltr);
+    expect(directionOf('سباق من أجل البقاء.'), TextDirection.rtl);
+    expect(directionOf(''), TextDirection.ltr);
+  });
+
+  testWidgets('a TMDB date is written for people', (tester) async {
+    Future<String> at(String code, String iso) async {
+      late String out;
+      await tester.pumpWidget(Localizations(
+        key: UniqueKey(),
+        locale: Locale(code),
+        delegates: const [
+          DefaultWidgetsLocalizations.delegate,
+          DefaultMaterialLocalizations.delegate,
+        ],
+        child: Builder(builder: (context) {
+          out = formatDate(context, iso);
+          return const SizedBox();
+        }),
+      ));
+      return out;
+    }
+
+    expect(await at('en', '2022-11-13'), 'Nov 13, 2022');
+    expect(await at('ku', '2022-11-13'), '13/11/2022');
+    expect(await at('en', 'soon'), 'soon');
+  });
 }

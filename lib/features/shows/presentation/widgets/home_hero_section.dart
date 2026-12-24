@@ -36,7 +36,7 @@ class ShowHomeHeroSection extends StatelessWidget {
             child: EmptyStateWidget(
               icon: Icons.error_outline_rounded,
               title: t.common.error_title,
-              subtitle: state.message,
+              subtitle: t.errors.load_failed,
               actionLabel: t.common.retry,
               onAction: () => context.read<ShowBloc>().add(LoadShowsByCategory(
                   'Trending',

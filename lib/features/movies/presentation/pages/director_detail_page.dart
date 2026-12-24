@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:my_movie/core/localization/translations.dart';
 import 'package:my_movie/core/network/api_client.dart';
+import 'package:my_movie/core/utils/locale_utils.dart';
 import 'package:my_movie/features/movies/domain/entities/movie.dart';
 import 'package:my_movie/features/shows/data/models/show_model.dart';
 import '../widgets/person/person_profile_header.dart';
@@ -42,6 +43,12 @@ class _DirectorDetailPageState extends State<DirectorDetailPage> {
       final movieCrew = (person['movie_credits'] as Map<String, dynamic>?)?['crew'] as List? ?? [];
       final tvCrew = (person['tv_credits'] as Map<String, dynamic>?)?['crew'] as List? ?? [];
 
+      // Best known first.
+      int byVotes(dynamic a, dynamic b) => ((b['vote_count'] as num?) ?? 0)
+          .compareTo((a['vote_count'] as num?) ?? 0);
+      movieCrew.sort(byVotes);
+      tvCrew.sort(byVotes);
+
       final movies = movieCrew
           .where((c) => c['job'] == 'Director')
           .map((j) => Movie(
@@ -60,9 +67,6 @@ class _DirectorDetailPageState extends State<DirectorDetailPage> {
           .where((c) => c['job'] == 'Director')
           .map((j) => ShowModel.fromJson(j as Map<String, dynamic>).toMovie())
           .toList();
-
-      movies.sort((a, b) => b.releaseDate.compareTo(a.releaseDate));
-      tvShows.sort((a, b) => b.releaseDate.compareTo(a.releaseDate));
 
       if (!mounted) return;
       setState(() {
@@ -103,9 +107,7 @@ class _DirectorDetailPageState extends State<DirectorDetailPage> {
 
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
-      appBar: AppBar(
-        title: Text(name),
-      ),
+      appBar: AppBar(),
       body: _failed && _person == null
           ? EmptyStateWidget(
               icon: Icons.error_outline_rounded,
@@ -117,7 +119,7 @@ class _DirectorDetailPageState extends State<DirectorDetailPage> {
         onRefresh: _fetchData,
         child: ListView(
           physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.symmetric(vertical: 20),
+          padding: const EdgeInsets.only(bottom: 20),
           children: [
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -134,7 +136,7 @@ class _DirectorDetailPageState extends State<DirectorDetailPage> {
               if (birthDay.isNotEmpty)
                 ActorInfoRow(
                     icon: Icons.cake_outlined,
-                    text: '${t.director.born} $birthDay'),
+                    text: '${t.director.born} ${formatDate(context, birthDay)}'),
               if (placeOfBirth.isNotEmpty) const SizedBox(height: 8),
               if (placeOfBirth.isNotEmpty)
                 ActorInfoRow(

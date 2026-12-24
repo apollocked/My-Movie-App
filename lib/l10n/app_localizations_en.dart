@@ -571,7 +571,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get common_cancel => 'Cancel';
 
   @override
-  String get common_submit => 'Submit Rating';
+  String get common_submit => 'Submit';
 
   @override
   String get common_cinema => 'Cinema';

@@ -6,6 +6,7 @@ import 'package:my_movie/features/auth/presentation/blocs/auth_bloc.dart';
 import 'package:my_movie/features/auth/presentation/blocs/auth_event.dart';
 import 'package:my_movie/features/auth/presentation/blocs/auth_state.dart';
 import 'package:my_movie/common/widgets/animated_button.dart';
+import 'package:my_movie/features/auth/presentation/widgets/auth_divider.dart';
 import 'package:my_movie/features/auth/presentation/widgets/auth_header.dart';
 import 'package:my_movie/features/auth/presentation/widgets/auth_input_field.dart';
 import 'package:my_movie/features/auth/presentation/widgets/auth_navigation_links.dart';
@@ -73,7 +74,7 @@ class _SignUpPageState extends State<SignUpPage> {
                       title: t.auth.create_account,
                       subtitle: t.auth.join_us_subtitle,
                     ),
-                    const SizedBox(height: 40),
+                    const SizedBox(height: 28),
                     AuthInputField(
                       controller: _emailController,
                       label: t.auth.email,
@@ -144,7 +145,7 @@ class _SignUpPageState extends State<SignUpPage> {
                         );
                       },
                     ),
-                    const SizedBox(height: 16),
+                    const AuthDivider(),
                     BlocBuilder<AuthBloc, AuthState>(
                       builder: (context, state) {
                         return SizedBox(

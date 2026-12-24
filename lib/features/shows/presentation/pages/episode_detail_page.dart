@@ -136,6 +136,7 @@ class _EpisodeDetailPageState extends State<EpisodeDetailPage> {
                     const SizedBox(height: 16),
                     Text(
                       overview,
+                      textDirection: directionOf(overview),
                       style: theme.textTheme.bodyLarge?.copyWith(
                           height: 1.6,
                           color: theme.colorScheme.onSurface

@@ -31,6 +31,8 @@ class SettingsPage extends StatelessWidget {
             SettingsGlassCard(
               child: Column(children: [
               ListTile(
+                titleAlignment: ListTileTitleAlignment.top,
+                minVerticalPadding: 12,
                 leading: const Icon(Icons.translate_rounded, size: 22),
                 title: Text(t.settings.language,
                     style: theme.textTheme.titleMedium),
@@ -58,6 +60,8 @@ class SettingsPage extends StatelessWidget {
               ),
               const Divider(indent: 56),
               ListTile(
+                titleAlignment: ListTileTitleAlignment.top,
+                minVerticalPadding: 12,
                 leading: Icon(
                     isDark ? Icons.dark_mode_rounded : Icons.light_mode_rounded,
                     size: 22),

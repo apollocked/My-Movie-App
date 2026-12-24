@@ -44,7 +44,9 @@ class _ShowDetailPageState extends State<ShowDetailPage> {
     try {
       final lang = getTmdbLanguageCode(context.read<SettingsCubit>().state.locale);
       final data = await _apiClient.get('/tv/${widget.showId}',
-          params: {'append_to_response': 'videos,credits', 'language': lang});
+          params: {'append_to_response': 'videos,credits', 'language': lang,
+            // Few trailers exist in Arabic, so allow the English one too.
+            'include_video_language': '${lang.split('-').first},en'});
       if (!mounted) return;
       String? trailerKey;
       final videos = data['videos']?['results'] as List?;
@@ -157,8 +159,11 @@ class _ShowDetailPageState extends State<ShowDetailPage> {
               expandedHeight: AppSizing.hp(context, 34).clamp(240, 420), pinned: true,
               backgroundColor: theme.scaffoldBackgroundColor,
               // A dark disc keeps the arrow readable on the photo and on the collapsed bar.
-              leading: Padding(padding: const EdgeInsets.all(4), child: BackButton(style: IconButton.styleFrom(backgroundColor: Colors.black54, foregroundColor: Colors.white))),
+              leadingWidth: 68,
+              leading: Padding(padding: const EdgeInsetsDirectional.fromSTEB(20, 4, 0, 4), child: BackButton(style: IconButton.styleFrom(backgroundColor: Colors.black54, foregroundColor: Colors.white))),
               flexibleSpace: FlexibleSpaceBar(
+                // Keeps the soft lower edge in view while scrolling.
+                collapseMode: CollapseMode.pin,
                 background: Stack(fit: StackFit.expand, children: [
                   PosterHero(
                     movie: widget.show ?? currentShow,
@@ -166,10 +171,11 @@ class _ShowDetailPageState extends State<ShowDetailPage> {
                         ? YoutubePlayer(controller: _ytController!)
                         : TrailerFallback(imageUrl: currentShow.fullBackdropUrl),
                   ),
-                  IgnorePointer(child: Container(decoration: BoxDecoration(
+                  // One point past the photo, or a thin line of it shows below.
+                  Positioned(left: 0, right: 0, top: 0, bottom: -1, child: IgnorePointer(child: Container(decoration: BoxDecoration(
                     gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter,
                       colors: [Colors.transparent, theme.scaffoldBackgroundColor.withValues(alpha: 0), theme.scaffoldBackgroundColor], stops: const [0.0, 0.55, 1.0]),
-                  ))),
+                  )))),
                 ]),
               ),
             ),

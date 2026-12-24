@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:my_movie/common/widgets/press_scale.dart';
 import 'package:my_movie/core/localization/translations.dart';
 import 'package:my_movie/core/network/api_client.dart';
 import 'package:my_movie/core/theme/app_colors.dart';
+import 'package:my_movie/core/utils/locale_utils.dart';
 import 'package:my_movie/core/utils/responsive.dart';
+import 'package:my_movie/features/movies/presentation/blocs/settings_cubit/settings_cubit.dart';
 
 class SeasonEpisodeSection extends StatefulWidget {
   final int showId;
@@ -33,6 +36,10 @@ class _SeasonEpisodeSectionState extends State<SeasonEpisodeSection> {
     try {
       final data = await _api.get(
         '/tv/${widget.showId}/season/$seasonNumber',
+        params: {
+          'language':
+              getTmdbLanguageCode(context.read<SettingsCubit>().state.locale)
+        },
       );
       final episodes =
           (data['episodes'] as List?)?.cast<Map<String, dynamic>>() ?? [];
@@ -82,11 +89,15 @@ class _SeasonEpisodeSectionState extends State<SeasonEpisodeSection> {
           child: Row(
             children: validSeasons.map((s) {
               final n = (s['season_number'] as num?)?.toInt() ?? 0;
+              final name = s['name'] as String? ?? '';
               return Padding(
                 padding: const EdgeInsetsDirectional.only(end: 8),
                 child: ChoiceChip(
-                  label: Text(s['name'] as String? ??
-                      '${t.movie_detail.show.season} $n'),
+                  // "Season 2" is translated, a season's own name is kept.
+                  label: Text(
+                      name.isEmpty || RegExp(r'^Season \d+$').hasMatch(name)
+                          ? '${t.movie_detail.show.season} $n'
+                          : name),
                   selected: n == sn,
                   showCheckmark: false,
                   onSelected: (_) => setState(() => _expandedSeason = n),
@@ -184,6 +195,9 @@ class _SeasonEpisodeSectionState extends State<SeasonEpisodeSection> {
     final rating = (ep['vote_average'] as num?)?.toDouble() ?? 0;
     final airDate = ep['air_date'] as String? ?? '';
     final meta = theme.textTheme.bodySmall?.copyWith(color: theme.hintColor);
+    final side = Directionality.of(context) == TextDirection.rtl
+        ? TextAlign.right
+        : TextAlign.left;
     final placeholder = ColoredBox(
       color: theme.colorScheme.surfaceContainer,
       child: Center(child: Icon(Icons.tv_rounded, color: theme.hintColor)),
@@ -228,6 +242,8 @@ class _SeasonEpisodeSectionState extends State<SeasonEpisodeSection> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(title.isEmpty ? '$epNum' : '$epNum. $title',
+                          textDirection: directionOf(title),
+                          textAlign: side,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: theme.textTheme.titleSmall
@@ -250,7 +266,7 @@ class _SeasonEpisodeSectionState extends State<SeasonEpisodeSection> {
                                         color: theme.colorScheme.onSurface)),
                               ],
                             ),
-                          if (airDate.isNotEmpty) Text(airDate, style: meta),
+                          if (airDate.isNotEmpty) Text(formatDate(context, airDate), style: meta),
                           if (runtime != null && runtime > 0)
                             Text(t.movie_detail.show.minutes(runtime), style: meta),
                         ],
@@ -258,6 +274,8 @@ class _SeasonEpisodeSectionState extends State<SeasonEpisodeSection> {
                       if (overview.isNotEmpty) ...[
                         const SizedBox(height: 4),
                         Text(overview,
+                            textDirection: directionOf(overview),
+                            textAlign: side,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: meta),

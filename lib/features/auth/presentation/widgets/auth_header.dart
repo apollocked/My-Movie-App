@@ -16,9 +16,9 @@ class AuthHeader extends StatelessWidget {
 
     return Column(
       children: [
-        const SizedBox(height: 48),
-        Image.asset('assets/icon.png', height: 85),
         const SizedBox(height: 24),
+        Image.asset('assets/icon.png', height: 64),
+        const SizedBox(height: 16),
         Text(
           title,
           textAlign: TextAlign.center,

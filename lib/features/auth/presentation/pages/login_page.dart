@@ -6,6 +6,7 @@ import 'package:my_movie/features/auth/presentation/blocs/auth_bloc.dart';
 import 'package:my_movie/features/auth/presentation/blocs/auth_event.dart';
 import 'package:my_movie/features/auth/presentation/blocs/auth_state.dart';
 import 'package:my_movie/common/widgets/animated_button.dart';
+import 'package:my_movie/features/auth/presentation/widgets/auth_divider.dart';
 import 'package:my_movie/features/auth/presentation/widgets/auth_header.dart';
 import 'package:my_movie/features/auth/presentation/widgets/auth_input_field.dart';
 import 'package:my_movie/features/auth/presentation/widgets/auth_navigation_links.dart';
@@ -38,22 +39,6 @@ class _LoginPageState extends State<LoginPage> {
             _passwordController.text,
           ),
         );
-  }
-
-  Widget _buildDivider(ThemeData theme) {
-    return Row(
-      children: [
-        Expanded(child: Divider(color: theme.dividerColor)),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: Text(
-            t.auth.or,
-            style: theme.textTheme.bodySmall?.copyWith(color: theme.hintColor),
-          ),
-        ),
-        Expanded(child: Divider(color: theme.dividerColor)),
-      ],
-    );
   }
 
   @override
@@ -89,7 +74,7 @@ class _LoginPageState extends State<LoginPage> {
                       title: t.auth.welcome_back,
                       subtitle: t.auth.login_subtitle,
                     ),
-                    const SizedBox(height: 40),
+                    const SizedBox(height: 28),
                     AuthInputField(
                       controller: _emailController,
                       label: t.auth.email,
@@ -138,6 +123,7 @@ class _LoginPageState extends State<LoginPage> {
                     Align(
                       alignment: AlignmentDirectional.centerEnd,
                       child: TextButton(
+                        style: TextButton.styleFrom(padding: EdgeInsets.zero),
                         onPressed: () => context.push('/forgot-password'),
                         child: Text(t.auth.reset_password),
                       ),
@@ -152,9 +138,7 @@ class _LoginPageState extends State<LoginPage> {
                         );
                       },
                     ),
-                    const SizedBox(height: 20),
-                    _buildDivider(theme),
-                    const SizedBox(height: 20),
+                    const AuthDivider(),
                     BlocBuilder<AuthBloc, AuthState>(
                       builder: (context, state) {
                         return SizedBox(

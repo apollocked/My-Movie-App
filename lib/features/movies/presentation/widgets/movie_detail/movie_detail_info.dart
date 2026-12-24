@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:my_movie/core/theme/app_colors.dart';
+import 'package:my_movie/core/utils/locale_utils.dart';
 import 'package:my_movie/features/movies/domain/entities/movie.dart';
 import 'package:my_movie/features/movies/presentation/widgets/release_countdown_badge.dart';
 import 'movie_detail_bottom_actions.dart';
@@ -72,6 +73,7 @@ class MovieDetailInfo extends StatelessWidget {
         if (about.isNotEmpty) ...[
           const SizedBox(height: 16),
           Text(about,
+              textDirection: directionOf(about),
               style: theme.textTheme.bodyLarge?.copyWith(
                   height: 1.6,
                   color: theme.colorScheme.onSurface.withValues(alpha: 0.8))),

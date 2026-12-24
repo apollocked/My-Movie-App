@@ -124,7 +124,7 @@ class _PickPageState extends State<PickPage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Padding(
-                padding: const EdgeInsetsDirectional.fromSTEB(20, 8, 12, 4),
+                padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
                 child: Row(
                   children: [
                     Expanded(

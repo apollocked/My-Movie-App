@@ -30,6 +30,7 @@ class ProfileTile extends StatelessWidget {
       child: Material(
         color: Colors.transparent,
         borderRadius: BorderRadius.circular(14),
+        clipBehavior: Clip.antiAlias,
         child: ListTile(
           onTap: onTap,
           leading: Icon(icon,
@@ -40,7 +41,10 @@ class ProfileTile extends StatelessWidget {
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
                 color: color, fontWeight: FontWeight.w600),
           ),
-          trailing: Icon(Icons.chevron_right_rounded, color: theme.hintColor),
+          // An arrow promises another page; logging out has none.
+          trailing: isDestructive
+              ? null
+              : Icon(Icons.chevron_right_rounded, color: theme.hintColor),
         ),
       ),
     );

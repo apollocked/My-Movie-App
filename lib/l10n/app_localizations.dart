@@ -1177,7 +1177,7 @@ abstract class AppLocalizations {
   /// No description provided for @common_submit.
   ///
   /// In en, this message translates to:
-  /// **'Submit Rating'**
+  /// **'Submit'**
   String get common_submit;
 
   /// No description provided for @common_cinema.

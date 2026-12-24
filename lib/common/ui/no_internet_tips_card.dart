@@ -15,6 +15,7 @@ class NoInternetTipsCard extends StatelessWidget {
     ];
 
     return Container(
+      width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: theme.colorScheme.surfaceContainer,
@@ -33,11 +34,19 @@ class NoInternetTipsCard extends StatelessWidget {
           const SizedBox(height: 12),
           for (final tip in tips) ...[
             if (tip != tips.first) const SizedBox(height: 8),
-            Text(
-              tip,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                    color: theme.hintColor,
+            Row(
+              children: [
+                Icon(Icons.check_rounded, size: 18, color: theme.hintColor),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    tip,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                          color: theme.hintColor,
+                        ),
                   ),
+                ),
+              ],
             ),
           ],
         ],

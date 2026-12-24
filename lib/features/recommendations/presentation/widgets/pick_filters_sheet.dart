@@ -104,7 +104,7 @@ class _PickFiltersSheetState extends State<PickFiltersSheet> {
       child: Column(
       children: [
         Padding(
-          padding: const EdgeInsetsDirectional.fromSTEB(20, 0, 12, 8),
+          padding: const EdgeInsetsDirectional.fromSTEB(20, 0, 8, 8),
           child: Row(
             children: [
               Expanded(
@@ -127,7 +127,7 @@ class _PickFiltersSheetState extends State<PickFiltersSheet> {
               children: [
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
-                  child: SegmentedButton<bool>(
+                  child: SizedBox(width: double.infinity, child: SegmentedButton<bool>(
                     showSelectedIcon: false,
                     segments: [
                       ButtonSegment(value: false, label: Text(t.search.filters.movies)),
@@ -135,7 +135,7 @@ class _PickFiltersSheetState extends State<PickFiltersSheet> {
                     ],
                     selected: {_isTv},
                     onSelectionChanged: (s) => _setType(s.first),
-                  ),
+                  )),
                 ),
                 const SizedBox(height: 24),
                 FilterGenreSection(

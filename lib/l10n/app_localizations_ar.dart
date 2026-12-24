@@ -570,7 +570,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get common_cancel => 'إلغاء';
 
   @override
-  String get common_submit => 'إرسال التقييم';
+  String get common_submit => 'إرسال';
 
   @override
   String get common_cinema => 'السينما';

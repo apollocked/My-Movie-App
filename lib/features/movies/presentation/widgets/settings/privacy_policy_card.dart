@@ -23,7 +23,7 @@ class PrivacyPolicyCard extends StatelessWidget {
           collapsedIconColor: theme.hintColor,
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [

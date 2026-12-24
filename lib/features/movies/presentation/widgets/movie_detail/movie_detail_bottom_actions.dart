@@ -94,7 +94,7 @@ class _MovieDetailBottomActionsState extends State<MovieDetailBottomActions> {
                   context,
                   t.movie_detail.actions.rate_movies,
                   () {
-                    RatingDialog.show(context, widget.movie);
+                    RatingDialog.show(context, widget.movie, current: rating);
                   },
                 ),
                 icon: hasRated ? Icons.star_rounded : Icons.star_border_rounded,

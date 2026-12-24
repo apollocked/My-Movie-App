@@ -21,11 +21,9 @@ class FeatureCard extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 10),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SizedBox(
-            width: 32,
-            child: Icon(icon, size: 24, color: theme.colorScheme.onSurfaceVariant),
-          ),
+          Icon(icon, size: 24, color: theme.colorScheme.onSurfaceVariant),
           const SizedBox(width: 16),
           Expanded(
             child: Column(

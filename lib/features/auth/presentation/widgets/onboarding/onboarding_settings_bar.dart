@@ -20,6 +20,10 @@ class OnboardingSettingsBar extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           IconButton(
+            // The icon itself sits on the page margin.
+            padding: EdgeInsets.zero,
+            constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+            alignment: AlignmentDirectional.centerStart,
             tooltip: t.settings.dark_mode,
             onPressed: () => context.read<SettingsCubit>().toggleTheme(),
             icon: Icon(
@@ -30,8 +34,11 @@ class OnboardingSettingsBar extends StatelessWidget {
           DropdownButton<String>(
             value: Localizations.localeOf(context).languageCode,
             underline: const SizedBox(),
-            icon: Icon(Icons.language_rounded, size: 20,
-                color: scheme.onSurfaceVariant),
+            icon: Padding(
+              padding: const EdgeInsetsDirectional.only(start: 8),
+              child: Icon(Icons.language_rounded,
+                  size: 20, color: scheme.onSurfaceVariant),
+            ),
             dropdownColor: scheme.surfaceContainerHigh,
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
               color: scheme.onSurface,

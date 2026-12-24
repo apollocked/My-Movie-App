@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:my_movie/core/localization/translations.dart';
 import 'package:my_movie/core/network/api_client.dart';
+import 'package:my_movie/core/utils/locale_utils.dart';
 import 'package:my_movie/features/movies/domain/entities/movie.dart';
 import 'package:my_movie/features/shows/data/models/show_model.dart';
 import '../widgets/person/person_profile_header.dart';
@@ -33,6 +34,11 @@ class _ActorDetailPageState extends State<ActorDetailPage> {
           params: {'append_to_response': 'movie_credits,tv_credits'});
       final movieCast = (person['movie_credits'] as Map<String, dynamic>?)?['cast'] as List? ?? [];
       final tvCast = (person['tv_credits'] as Map<String, dynamic>?)?['cast'] as List? ?? [];
+      // Best known first.
+      int byVotes(dynamic a, dynamic b) => ((b['vote_count'] as num?) ?? 0)
+          .compareTo((a['vote_count'] as num?) ?? 0);
+      movieCast.sort(byVotes);
+      tvCast.sort(byVotes);
       final movies = movieCast.map((j) => Movie(
         id: (j['id'] as num?)?.toInt() ?? 0,
         title: j['title'] as String? ?? '',
@@ -45,8 +51,6 @@ class _ActorDetailPageState extends State<ActorDetailPage> {
       )).toList();
       final tvShows = tvCast.map((j) =>
           ShowModel.fromJson(j as Map<String, dynamic>).toMovie()).toList();
-      movies.sort((a, b) => b.releaseDate.compareTo(a.releaseDate));
-      tvShows.sort((a, b) => b.releaseDate.compareTo(a.releaseDate));
       if (!mounted) return;
       setState(() { _person = person; _movieCredits = movies; _tvCredits = tvShows; _isLoading = false; _failed = false; });
     } catch (e) {
@@ -71,9 +75,7 @@ class _ActorDetailPageState extends State<ActorDetailPage> {
 
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
-      appBar: AppBar(
-        title: Text(name),
-      ),
+      appBar: AppBar(),
       body: _failed && _person == null
           ? EmptyStateWidget(
               icon: Icons.error_outline_rounded,
@@ -85,7 +87,7 @@ class _ActorDetailPageState extends State<ActorDetailPage> {
         onRefresh: _fetchData,
         child: ListView(
           physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.symmetric(vertical: 20),
+          padding: const EdgeInsets.only(bottom: 20),
           children: [
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -99,7 +101,7 @@ class _ActorDetailPageState extends State<ActorDetailPage> {
             if (_isLoading) const PersonDetailSkeleton(),
             if (birthDay.isNotEmpty || placeOfBirth.isNotEmpty) ...[
               const SizedBox(height: 20),
-              if (birthDay.isNotEmpty) ActorInfoRow(icon: Icons.cake_outlined, text: '${t.actor.born} $birthDay'),
+              if (birthDay.isNotEmpty) ActorInfoRow(icon: Icons.cake_outlined, text: '${t.actor.born} ${formatDate(context, birthDay)}'),
               if (placeOfBirth.isNotEmpty) const SizedBox(height: 8),
               if (placeOfBirth.isNotEmpty) ActorInfoRow(icon: Icons.location_on_outlined, text: placeOfBirth),
             ],

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:my_movie/core/utils/locale_utils.dart';
 import '../../domain/entities/movie.dart';
 import 'movie_actions_sheet.dart';
 import 'card_rating_badge.dart';
@@ -34,6 +35,24 @@ class MoviePosterCard extends StatelessWidget {
               child: movie == null
                   ? const SizedBox.shrink()
                   : PosterHero(movie: movie!, child: _buildImage(theme))),
+          // A face alone does not say who it is.
+          if (movie != null && movie!.isPerson && movie!.posterPath.isNotEmpty)
+            PositionedDirectional(
+              bottom: 0,
+              start: 0,
+              end: 0,
+              child: Container(
+                padding: const EdgeInsets.fromLTRB(10, 24, 10, 10),
+                decoration: const BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [Colors.transparent, Colors.black87],
+                  ),
+                ),
+                child: _name(theme, Colors.white),
+              ),
+            ),
           if (movie != null) ...[
             PositionedDirectional(
                 bottom: 12,
@@ -41,7 +60,11 @@ class MoviePosterCard extends StatelessWidget {
                 end: 12,
                 child: Align(
                     alignment: AlignmentDirectional.centerEnd,
-                    child: ReleaseCountdownBadge(movie: movie!))),
+                    // Shrinks on narrow cards instead of cutting the number.
+                    child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: ReleaseCountdownBadge(
+                            movie: movie!, compact: true)))),
             if (movie!.voteAverage > 0)
               CardRatingBadge(
                 movie: movie!, rating: movie!.voteAverage.toStringAsFixed(1)),
@@ -59,7 +82,34 @@ class MoviePosterCard extends StatelessWidget {
     );
   }
 
+  // The card already has the title as its label for screen readers.
+  Widget _name(ThemeData theme, Color color, {int maxLines = 2}) =>
+      ExcludeSemantics(
+        child: Text(movie!.title,
+            textDirection: directionOf(movie!.title),
+            maxLines: maxLines,
+            overflow: TextOverflow.ellipsis,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.labelMedium
+                ?.copyWith(color: color, fontWeight: FontWeight.w600)),
+      );
+
   Widget _buildImage(ThemeData theme) {
+    final noPoster = Center(
+      child: Padding(
+        padding: const EdgeInsets.all(10),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(movie!.isPerson ? Icons.person_rounded : Icons.movie_rounded,
+                color: theme.hintColor, size: 32),
+            const SizedBox(height: 6),
+            Flexible(child: _name(theme, theme.colorScheme.onSurface, maxLines: 4)),
+          ],
+        ),
+      ),
+    );
+    if (movie!.posterPath.isEmpty) return noPoster;
     final posterUrl = movie!.fullPosterUrl;
     // Decode at the card's pixel size, not the full download size.
     return LayoutBuilder(
@@ -71,10 +121,7 @@ class MoviePosterCard extends StatelessWidget {
                       .round()
                   : null,
               placeholder: (_, __) => const SizedBox.shrink(),
-              errorWidget: (_, __, ___) => Center(
-                child:
-                    Icon(Icons.movie_rounded, color: theme.hintColor, size: 32),
-              ),
+              errorWidget: (_, __, ___) => noPoster,
             ));
   }
 }

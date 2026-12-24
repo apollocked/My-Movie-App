@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:my_movie/core/localization/translations.dart';
 import 'package:my_movie/core/theme/app_colors.dart';
+import 'package:my_movie/core/utils/locale_utils.dart';
 import 'package:my_movie/features/movies/presentation/widgets/release_countdown_badge.dart';
 
 class EpisodeInfo extends StatelessWidget {
@@ -61,7 +62,7 @@ class EpisodeInfo extends StatelessWidget {
                 ],
               ),
             if (runtime != null && runtime! > 0) Text(t.movie_detail.show.minutes(runtime!), style: meta),
-            if (airDate.isNotEmpty) Text(airDate, style: meta),
+            if (airDate.isNotEmpty) Text(formatDate(context, airDate), style: meta),
           ],
         ),
       ],

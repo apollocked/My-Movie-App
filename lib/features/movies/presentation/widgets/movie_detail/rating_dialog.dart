@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:my_movie/common/widgets/dialog_buttons.dart';
 import 'package:my_movie/core/theme/app_colors.dart';
 import 'package:my_movie/core/localization/translations.dart';
 import 'package:my_movie/features/movies/domain/entities/movie.dart';
@@ -11,21 +12,25 @@ import '../../blocs/movie_bloc/movie_event.dart';
 class RatingDialog extends StatefulWidget {
   final Movie movie;
 
-  const RatingDialog({super.key, required this.movie});
+  /// The rating given before, if any.
+  final double? current;
+
+  const RatingDialog({super.key, required this.movie, this.current});
 
   @override
   State<RatingDialog> createState() => _RatingDialogState();
 
-  static void show(BuildContext context, Movie movie) {
+  static void show(BuildContext context, Movie movie, {double? current}) {
     showDialog(
       context: context,
-      builder: (context) => RatingDialog(movie: movie),
+      builder: (context) => RatingDialog(movie: movie, current: current),
     );
   }
 }
 
 class _RatingDialogState extends State<RatingDialog> {
-  double _selectedRating = 5.0;
+  late double _selectedRating =
+      (widget.current ?? 5).roundToDouble().clamp(1, 10);
 
   @override
   Widget build(BuildContext context) {
@@ -60,13 +65,9 @@ class _RatingDialogState extends State<RatingDialog> {
         ],
       ),
       actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(context),
-          child: Text(t.common.cancel),
-        ),
-        FilledButton(
-          child: Text(t.common.submit),
-          onPressed: () {
+        DialogButtons(
+          confirmText: t.common.submit,
+          onConfirm: () {
             if (!widget.movie.isShow) {
               context
                   .read<MovieBloc>()
@@ -76,7 +77,6 @@ class _RatingDialogState extends State<RatingDialog> {
                   .read<ShowBloc>()
                   .add(RateShow(widget.movie, _selectedRating));
             }
-            Navigator.pop(context);
             ScaffoldMessenger.of(context).showSnackBar(SnackBar(
                 content: Text(
                     '${t.movie_detail.saved_rating} ${_selectedRating.toInt()}/10')));

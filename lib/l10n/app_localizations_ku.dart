@@ -574,7 +574,7 @@ class AppLocalizationsKu extends AppLocalizations {
   String get common_cancel => 'هەڵوەشاندنەوە';
 
   @override
-  String get common_submit => 'نمرەکە بنێرە';
+  String get common_submit => 'ناردن';
 
   @override
   String get common_cinema => 'سینەما';
