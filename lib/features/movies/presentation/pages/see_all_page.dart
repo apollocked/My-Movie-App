@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show mergeSort;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:my_movie/common/widgets/press_scale.dart';
@@ -8,6 +9,20 @@ import 'package:my_movie/features/movies/domain/entities/movie.dart';
 import 'package:my_movie/features/movies/presentation/pages/shimmer_pages/search_shimmer.dart';
 import 'package:my_movie/features/movies/presentation/widgets/empty_state_widget.dart';
 import '../widgets/movie_poster_card.dart';
+
+/// A film listed under four genres would top all four lists, so genre lists
+/// lead with titles mainly of that genre.
+List<Movie> seeAllMovies(Map<String, dynamic> data, String endpoint) {
+  final movies = Movie.listFromTmdb(data, endpoint);
+  final genre =
+      int.tryParse(Uri.parse(endpoint).queryParameters['with_genres'] ?? '');
+  if (genre != null) {
+    int rank(Movie m) => m.genreIds.indexOf(genre);
+    // Unlike List.sort, keeps TMDB's order between equals.
+    mergeSort(movies, compare: (a, b) => rank(a).compareTo(rank(b)));
+  }
+  return movies;
+}
 
 class SeeAllPage extends StatefulWidget {
   final String title;
@@ -56,16 +71,20 @@ class _SeeAllPageState extends State<SeeAllPage> {
     }
   }
 
+  /// One page and the page count.
+  Future<(List<Movie>, int)> _fetchPage(int page) async {
+    final data =
+        await _apiClient.get(widget.endpoint, params: {'page': '$page'});
+    return (seeAllMovies(data, widget.endpoint), data['total_pages'] as int? ?? 1);
+  }
+
   Future<void> _fetchMovies() async {
     setState(() {
       _isLoading = true;
       _hasError = false;
     });
     try {
-      final data = await _apiClient
-          .get(widget.endpoint, params: {'page': '1'});
-      final movies = Movie.listFromTmdb(data, widget.endpoint);
-      final totalPages = data['total_pages'] as int? ?? 1;
+      final (movies, totalPages) = await _fetchPage(1);
       if (!mounted) return;
       setState(() {
         _movies.clear();
@@ -89,10 +108,7 @@ class _SeeAllPageState extends State<SeeAllPage> {
     setState(() => _isLoadingMore = true);
     _currentPage++;
     try {
-      final data = await _apiClient
-          .get(widget.endpoint, params: {'page': '$_currentPage'});
-      final movies = Movie.listFromTmdb(data, widget.endpoint);
-      final totalPages = data['total_pages'] as int? ?? 1;
+      final (movies, totalPages) = await _fetchPage(_currentPage);
       if (!mounted) return;
       setState(() {
         _movies.addAll(movies);

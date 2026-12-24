@@ -35,8 +35,8 @@ class ContentToggle extends StatelessWidget {
           onTap: () => context.read<ContentTypeCubit>().select(type),
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 200),
-            constraints: const BoxConstraints(minHeight: 44),
-            padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 6),
+            constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
             decoration: BoxDecoration(
               color: selected ? activeBg : Colors.transparent,
               borderRadius: BorderRadius.circular(22),
@@ -46,6 +46,9 @@ class ContentToggle extends StatelessWidget {
               widthFactor: 1,
               heightFactor: 1,
               child: Text(label,
+                  // Three Kurdish labels outgrow a 360-wide header past this.
+                  textScaler: MediaQuery.textScalerOf(context)
+                      .clamp(maxScaleFactor: 1.3),
                   style: theme.textTheme.labelMedium?.copyWith(
                       color: selected ? activeText : idleText,
                       fontWeight: FontWeight.w700)),

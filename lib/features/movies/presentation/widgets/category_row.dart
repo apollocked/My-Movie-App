@@ -20,12 +20,16 @@ class CategoryRow extends StatefulWidget {
   final String endpoint;
   final RowLayout layout;
 
+  /// Endpoints of the rows above; titles they lead with move to this row's end.
+  final List<String> above;
+
   const CategoryRow({
     super.key,
     required this.apiClient,
     required this.title,
     required this.endpoint,
     this.layout = RowLayout.posters,
+    this.above = const [],
   });
 
   @override
@@ -46,10 +50,10 @@ class _CategoryRowState extends State<CategoryRow> {
     if (!mounted) return;
     setState(() => _isLoading = true);
     try {
-      final language = getTmdbLanguageCode(locale);
-      final data = await widget.apiClient
-          .get(widget.endpoint, params: {'language': language});
-      final movies = Movie.listFromTmdb(data, widget.endpoint);
+      final movies = await _loadMixed(getTmdbLanguageCode(locale));
+      if (widget.layout == RowLayout.comingSoon) {
+        movies.removeWhere((m) => m.posterPath.isEmpty && m.backdropPath.isEmpty);
+      }
 
       if (mounted) {
         setState(() {
@@ -63,6 +67,42 @@ class _CategoryRowState extends State<CategoryRow> {
       debugPrint('CategoryRow.fetchMovies error: $e');
       if (mounted) setState(() => _isLoading = false);
     }
+  }
+
+  Future<List<Movie>> _load(String endpoint, String language,
+          [int page = 1]) async =>
+      Movie.listFromTmdb(
+          await widget.apiClient.get(endpoint,
+              params: {'language': language, if (page > 1) 'page': '$page'}),
+          endpoint);
+
+  /// Replays the rows above, so the result does not depend on which loads first.
+  /// ApiClient's cache shares their requests.
+  Future<List<Movie>> _loadMixed(String language) async {
+    const lead = 10;
+    final endpoints = [...widget.above, widget.endpoint];
+    final lists = await Future.wait([
+      for (final e in widget.above)
+        _load(e, language).catchError((_) => <Movie>[]),
+      _load(widget.endpoint, language),
+    ]);
+    final shown = <String>{};
+    var row = <Movie>[];
+    for (final (i, list) in lists.indexed) {
+      bool isNew(Movie m) => !shown.contains(m.route);
+      bool isRepeat(Movie m) => !isNew(m);
+      row = list;
+      if (shown.isNotEmpty && list.where(isNew).length < lead) {
+        final more = await _load(endpoints[i], language, 2)
+            .catchError((_) => <Movie>[]);
+        // TMDB can repeat a title across pages.
+        final routes = {for (final m in list) m.route};
+        row = [...list, ...more.where((m) => routes.add(m.route))];
+      }
+      row = [...row.where(isNew), ...row.where(isRepeat)];
+      shown.addAll(row.take(lead).map((m) => m.route));
+    }
+    return row;
   }
 
   @override

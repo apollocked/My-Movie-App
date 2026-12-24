@@ -177,14 +177,22 @@ class _MovieHomePageState extends State<MovieHomePage> {
                 ),
                 const SizedBox(width: 9),
                 Expanded(
-                  child: Text(
-                    t.common.app_name,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.titleLarge?.copyWith(
-                        color: fg, fontWeight: FontWeight.w800),
+                  child: LayoutBuilder(
+                    // Large text can leave no readable room; the logo stays.
+                    builder: (_, box) => box.maxWidth < 48
+                        ? const SizedBox.shrink()
+                        : FittedBox(
+                            fit: BoxFit.scaleDown,
+                            alignment: AlignmentDirectional.centerStart,
+                            child: Text(
+                              t.common.app_name,
+                              style: theme.textTheme.titleLarge?.copyWith(
+                                  color: fg, fontWeight: FontWeight.w800),
+                            ),
+                          ),
                   ),
                 ),
+                const SizedBox(width: 8),
                 ContentToggle(solid: solid),
               ],
             ),

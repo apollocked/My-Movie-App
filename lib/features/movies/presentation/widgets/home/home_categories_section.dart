@@ -28,12 +28,21 @@ class HomeCategoriesSection extends StatelessWidget {
         .toIso8601String()
         .substring(0, 10);
 
+    // Rows so far, so that each next one can lead with other titles.
+    final above = <String>[];
+    Widget row(String title, String endpoint,
+        [RowLayout layout = RowLayout.posters]) {
+      final row = _row(title, endpoint, [...above], layout);
+      above.add(endpoint);
+      return row;
+    }
+
     final rows = [
-      _row(t.home.top_10, '/trending/$kind/week', RowLayout.top10),
-      _row(t.home.trending, '/trending/$kind/day'),
-      _becauseYouSaved(),
+      row(t.home.top_10, '/trending/$kind/week', RowLayout.top10),
+      row(t.home.trending, '/trending/$kind/day'),
+      _becauseYouSaved([...above]),
       // TMDB has no mixed list of upcoming titles, so All shows films.
-      _row(
+      row(
           t.home.coming_soon,
           tv
               ? '/discover/tv?sort_by=popularity.desc&first_air_date.gte=$tomorrow'
@@ -42,15 +51,15 @@ class HomeCategoriesSection extends StatelessWidget {
       ...switch (type) {
         ContentType.all => const <Widget>[],
         ContentType.movies => [
-            _row(t.home.top_rated, '/movie/top_rated'),
-            _row(t.home.now_playing, '/movie/now_playing'),
-            _row(t.home.popular, '/movie/popular'),
+            row(t.home.top_rated, '/movie/top_rated'),
+            row(t.home.now_playing, '/movie/now_playing'),
+            row(t.home.popular, '/movie/popular'),
           ],
         ContentType.shows => [
-            _row(t.tv.top_rated, '/tv/top_rated'),
-            _row(t.tv.popular, '/tv/popular'),
-            _row(t.tv.airing_today, '/tv/airing_today'),
-            _row(t.tv.on_the_air, '/tv/on_the_air'),
+            row(t.tv.top_rated, '/tv/top_rated'),
+            row(t.tv.popular, '/tv/popular'),
+            row(t.tv.airing_today, '/tv/airing_today'),
+            row(t.tv.on_the_air, '/tv/on_the_air'),
           ],
       },
       GenreTiles(tv: tv),
@@ -62,16 +71,18 @@ class HomeCategoriesSection extends StatelessWidget {
     );
   }
 
-  Widget _row(String title, String endpoint,
+  Widget _row(String title, String endpoint, List<String> above,
           [RowLayout layout = RowLayout.posters]) =>
       CategoryRow(
           key: ValueKey(endpoint),
           apiClient: apiClient,
           title: title,
           endpoint: endpoint,
-          layout: layout);
+          layout: layout,
+          // Coming soon keeps its order: a big release must not go missing there.
+          above: layout == RowLayout.comingSoon ? const [] : above);
 
-  Widget _becauseYouSaved() => WatchLaterBuilder(
+  Widget _becauseYouSaved(List<String> above) => WatchLaterBuilder(
         builder: (context, saved) {
           final seed = saved
               .where(
@@ -79,7 +90,8 @@ class HomeCategoriesSection extends StatelessWidget {
               .firstOrNull;
           if (seed == null) return const SizedBox.shrink();
           return _row(t.home.because_you_saved(seed.title),
-              '/${seed.isShow ? 'tv' : 'movie'}/${seed.id}/recommendations');
+              '/${seed.isShow ? 'tv' : 'movie'}/${seed.id}/recommendations',
+              above);
         },
       );
 }
