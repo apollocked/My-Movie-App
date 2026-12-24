@@ -51,18 +51,23 @@ class _LibrarySectionsState extends State<LibrarySections> {
 
   @override
   Widget build(BuildContext context) {
-    final isTv = context.watch<ContentTypeCubit>().state == ContentType.shows;
+    final type = context.watch<ContentTypeCubit>().state;
     if (!widget.showWhenEmpty && _items.values.every((v) => v.isEmpty)) {
       return const SizedBox.shrink();
     }
     List<Movie> of(int i) =>
-        (_items[i] ?? const []).where((m) => m.isShow == isTv).toList();
+        (_items[i] ?? const []).where(type.includes).toList();
     final labels = [
       t.profile.watch_later,
       t.profile.my_favorites,
       t.profile.my_ratings
     ];
     final movies = of(_tab);
+    final (emptyIcon, emptyTitle) = [
+      (Icons.bookmark_outline_rounded, t.profile.empty_watch_later),
+      (Icons.favorite_border_rounded, t.profile.empty_favorites),
+      (Icons.star_outline_rounded, t.profile.empty_ratings),
+    ][_tab];
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -91,11 +96,7 @@ class _LibrarySectionsState extends State<LibrarySections> {
         if (movies.isEmpty)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 24),
-            child: EmptyStateWidget(
-                icon: Icons.bookmark_outline_rounded,
-                title: _tab == 0
-                    ? t.swipe.no_movies_added
-                    : t.common.empty_list),
+            child: EmptyStateWidget(icon: emptyIcon, title: emptyTitle),
           )
         else
           GridView.builder(

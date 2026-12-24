@@ -25,7 +25,8 @@ class DetailAction extends StatelessWidget {
               Icon(icon, color: theme.colorScheme.onSurface, size: 26),
               const SizedBox(height: 6),
               Text(label,
-                  maxLines: 1,
+                  maxLines: 2,
+                  textAlign: TextAlign.center,
                   overflow: TextOverflow.ellipsis,
                   style: theme.textTheme.labelSmall
                       ?.copyWith(color: theme.hintColor)),

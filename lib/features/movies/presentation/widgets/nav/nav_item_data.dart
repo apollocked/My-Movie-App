@@ -13,6 +13,7 @@ class NavItemData {
   });
 
   static const count = 4;
+  static const library = 3;
 
   static NavItemData forIndex(int index) {
     return switch (index) {

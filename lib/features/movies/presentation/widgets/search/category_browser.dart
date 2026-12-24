@@ -14,7 +14,7 @@ class CategoryBrowser extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final isMovies = context.watch<ContentTypeCubit>().state == ContentType.movies;
+    final isMovies = context.watch<ContentTypeCubit>().state != ContentType.shows;
 
     final movieCats = [
       CategoryData(t.home.top_rated, '/movie/top_rated',
@@ -68,12 +68,12 @@ class CategoryBrowser extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(t.search.browse_all,
-                    maxLines: 1,
+                    maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: theme.textTheme.titleLarge
                         ?.copyWith(fontWeight: FontWeight.w800)),
               ),
-              const ContentToggle(),
+              const ContentToggle(showAll: false),
             ],
           ),
           const SizedBox(height: 12),

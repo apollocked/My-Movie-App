@@ -12,12 +12,16 @@ class MovieDetailInfo extends StatelessWidget {
   final String? overview;
   final String? trailerKey;
 
+  /// Runtime of a movie, number of seasons of a show.
+  final String? length;
+
   const MovieDetailInfo({
     super.key,
     required this.movie,
     this.uid,
     this.overview,
     this.trailerKey,
+    this.length,
   });
 
   @override
@@ -54,6 +58,7 @@ class MovieDetailInfo extends StatelessWidget {
                 ],
               ),
             if (year.isNotEmpty) Text(year, style: meta),
+            if (length != null) Text(length!, style: meta),
             if (movie.originalLanguage.isNotEmpty)
               Text(movie.originalLanguage.toUpperCase(), style: meta),
           ],

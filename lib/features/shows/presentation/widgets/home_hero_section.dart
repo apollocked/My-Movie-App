@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:my_movie/features/movies/domain/entities/movie.dart';
 import 'package:my_movie/features/shows/presentation/blocs/show_bloc/show_bloc.dart';
 import 'package:my_movie/features/shows/presentation/blocs/show_bloc/show_state.dart';
 import 'package:my_movie/features/movies/presentation/widgets/hero_slider.dart';
@@ -11,7 +12,9 @@ import 'package:my_movie/features/shows/presentation/blocs/show_bloc/show_event.
 import 'package:my_movie/features/movies/presentation/blocs/settings_cubit/settings_cubit.dart';
 
 class ShowHomeHeroSection extends StatelessWidget {
-  const ShowHomeHeroSection({super.key});
+  final ValueChanged<Movie>? onMovieShown;
+
+  const ShowHomeHeroSection({super.key, this.onMovieShown});
 
   @override
   Widget build(BuildContext context) {
@@ -23,8 +26,7 @@ class ShowHomeHeroSection extends StatelessWidget {
         if (state is ShowLoaded && state.shows.isNotEmpty) {
           return HeroSlider(
             movies: state.shows.take(6).toList(),
-            route: (m) => '/show/${m.id}',
-            autoPlayRoute: (m) => '/show/${m.id}?autoPlay=true',
+            onMovieShown: onMovieShown,
           );
         }
         final top = MediaQuery.paddingOf(context).top + 72;

@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:my_movie/core/theme/app_colors.dart';
 
 class AppTextTheme {
-  // Bundled font (pubspec 'sarkar'): no runtime download, same family the whole app already uses.
-  static const _font = 'sarkar';
+  // Bundled font (pubspec 'cairo'): no runtime download, same family the whole app already uses.
+  static const _font = 'cairo';
 
   static final TextTheme dark = ThemeData.dark().textTheme.copyWith(
         displayLarge: TextStyle(fontFamily: _font, fontSize: 38, fontWeight: FontWeight.w800, color: AppColors.textPrimaryDark, letterSpacing: -1.0, height: 1.1),
@@ -17,9 +17,9 @@ class AppTextTheme {
         bodyLarge: TextStyle(fontFamily: _font, fontSize: 16, color: AppColors.textPrimaryDark, letterSpacing: 0, height: 1.5),
         bodyMedium: TextStyle(fontFamily: _font, fontSize: 15, color: AppColors.textSecondaryDark, letterSpacing: 0, height: 1.5),
         bodySmall: TextStyle(fontFamily: _font, fontSize: 14, color: AppColors.textTertiaryDark, letterSpacing: 0, height: 1.5),
-        labelLarge: TextStyle(fontFamily: _font, fontSize: 16, fontWeight: FontWeight.w600, color: AppColors.textPrimaryDark, letterSpacing: 0.1),
-        labelMedium: TextStyle(fontFamily: _font, fontSize: 14, fontWeight: FontWeight.w500, color: AppColors.textTertiaryDark, letterSpacing: 0.1),
-        labelSmall: TextStyle(fontFamily: _font, fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.textTertiaryDark, letterSpacing: 0.1),
+        labelLarge: TextStyle(fontFamily: _font, fontSize: 16, fontWeight: FontWeight.w600, color: AppColors.textPrimaryDark, letterSpacing: 0.1, height: 1.4),
+        labelMedium: TextStyle(fontFamily: _font, fontSize: 14, fontWeight: FontWeight.w500, color: AppColors.textTertiaryDark, letterSpacing: 0.1, height: 1.4),
+        labelSmall: TextStyle(fontFamily: _font, fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.textTertiaryDark, letterSpacing: 0.1, height: 1.4),
       );
 
   static final TextTheme light = ThemeData.light().textTheme.copyWith(
@@ -34,8 +34,8 @@ class AppTextTheme {
         bodyLarge: TextStyle(fontFamily: _font, fontSize: 16, color: AppColors.textPrimaryLight, letterSpacing: 0, height: 1.5),
         bodyMedium: TextStyle(fontFamily: _font, fontSize: 15, color: AppColors.textSecondaryLight, letterSpacing: 0, height: 1.5),
         bodySmall: TextStyle(fontFamily: _font, fontSize: 14, color: AppColors.textTertiaryLight, letterSpacing: 0, height: 1.5),
-        labelLarge: TextStyle(fontFamily: _font, fontSize: 16, fontWeight: FontWeight.w600, color: AppColors.textPrimaryLight, letterSpacing: 0.1),
-        labelMedium: TextStyle(fontFamily: _font, fontSize: 14, fontWeight: FontWeight.w500, color: AppColors.textTertiaryLight, letterSpacing: 0.1),
-        labelSmall: TextStyle(fontFamily: _font, fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.textTertiaryLight, letterSpacing: 0.1),
+        labelLarge: TextStyle(fontFamily: _font, fontSize: 16, fontWeight: FontWeight.w600, color: AppColors.textPrimaryLight, letterSpacing: 0.1, height: 1.4),
+        labelMedium: TextStyle(fontFamily: _font, fontSize: 14, fontWeight: FontWeight.w500, color: AppColors.textTertiaryLight, letterSpacing: 0.1, height: 1.4),
+        labelSmall: TextStyle(fontFamily: _font, fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.textTertiaryLight, letterSpacing: 0.1, height: 1.4),
       );
 }

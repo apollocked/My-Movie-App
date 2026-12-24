@@ -65,7 +65,7 @@ A modern, feature-rich Flutter application for discovering movies and TV shows. 
 
 ### UI/UX
 
-- **Dark & Light Themes** — Brand cinematic red/orange accent colors with custom Sarkar font
+- **Dark & Light Themes** — Brand cinematic red/orange accent colors with the Cairo font (Kurdish, Arabic and Latin)
 - **ShowcaseView Tooltips** — First-use feature discovery for navigation tabs
 - **Shimmer Loading Skeletons** — On all pages during data fetch
 - **Cached Network Images** — Posters and backdrops with intelligent caching

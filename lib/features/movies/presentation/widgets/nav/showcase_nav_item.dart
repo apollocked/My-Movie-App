@@ -12,6 +12,7 @@ class ShowcaseNavItem extends StatelessWidget {
   final Color inactiveColor;
   final GlobalKey? showcaseKey;
   final ValueChanged<int> onTap;
+  final int badgeCount;
 
   const ShowcaseNavItem({
     super.key,
@@ -22,6 +23,7 @@ class ShowcaseNavItem extends StatelessWidget {
     required this.inactiveColor,
     this.showcaseKey,
     required this.onTap,
+    this.badgeCount = 0,
   });
 
   @override
@@ -35,6 +37,7 @@ class ShowcaseNavItem extends StatelessWidget {
       inactiveColor: inactiveColor,
       index: index,
       onTap: () => onTap(index),
+      badgeCount: badgeCount,
     );
 
     if (showcaseKey == null) return navItem;

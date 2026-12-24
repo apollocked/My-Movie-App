@@ -340,5 +340,17 @@
   "auth_errors_too_many_requests": "طلبات إعادة تعيين كثيرة جدًا. يرجى الانتظار {minutes} دقيقة.",
   "common_more": "المزيد",
   "common_less": "أقل",
-  "movie_detail_show_minutes": "{minutes} دقيقة"
+  "movie_detail_show_minutes": "{minutes} دقيقة",
+  "settings_appearance": "المظهر",
+  "settings_theme_light": "فاتح",
+  "settings_theme_dark": "داكن",
+  "profile_empty_watch_later": "لا يوجد شيء محفوظ للمشاهدة لاحقاً بعد",
+  "profile_empty_favorites": "لا توجد مفضلات بعد",
+  "profile_empty_ratings": "لم تقيّم أي شيء بعد",
+  "movie_detail_show_season_count": "{count, plural, =1{موسم واحد} =2{موسمان} few{{count} مواسم} many{{count} موسماً} other{{count} موسم}}",
+  "home_top_10": "أفضل 10 هذا الأسبوع",
+  "home_because_you_saved": "لأنك حفظت {title}",
+  "home_coming_soon": "قريباً",
+  "home_browse_by_genre": "تصفّح حسب النوع",
+  "search_filters_tv": "مسلسلات"
 }

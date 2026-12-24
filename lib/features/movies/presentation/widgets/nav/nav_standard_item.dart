@@ -9,6 +9,7 @@ class NavStandardItem extends StatelessWidget {
   final Color inactiveColor;
   final int index;
   final VoidCallback onTap;
+  final int badgeCount;
 
   const NavStandardItem({
     super.key,
@@ -20,6 +21,7 @@ class NavStandardItem extends StatelessWidget {
     required this.inactiveColor,
     required this.index,
     required this.onTap,
+    this.badgeCount = 0,
   });
 
   @override
@@ -55,15 +57,22 @@ class NavStandardItem extends StatelessWidget {
                         borderRadius: BorderRadius.circular(18),
                       ),
                     ),
-                    AnimatedSwitcher(
-                      duration: const Duration(milliseconds: 200),
-                      transitionBuilder: (child, animation) =>
-                          ScaleTransition(scale: animation, child: child),
-                      child: Icon(
-                        isSelected ? activeIcon : icon,
-                        key: ValueKey('${isSelected}_$index'),
-                        color: isSelected ? activeColor : inactiveColor,
-                        size: isSelected ? 24 : 22,
+                    Badge.count(
+                      count: badgeCount,
+                      isLabelVisible: badgeCount > 0,
+                      // Darker than the brand red: small white text needs the contrast.
+                      backgroundColor: const Color(0xFFD7263D),
+                      textColor: Colors.white,
+                      child: AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 200),
+                        transitionBuilder: (child, animation) =>
+                            ScaleTransition(scale: animation, child: child),
+                        child: Icon(
+                          isSelected ? activeIcon : icon,
+                          key: ValueKey('${isSelected}_$index'),
+                          color: isSelected ? activeColor : inactiveColor,
+                          size: isSelected ? 24 : 22,
+                        ),
                       ),
                     ),
                   ],

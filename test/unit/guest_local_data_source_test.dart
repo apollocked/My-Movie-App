@@ -34,6 +34,14 @@ void main() {
       expect(items.first.id, 550);
     });
 
+    test('newest saved title comes first', () async {
+      await dataSource.toggleCollection(testMovie, 'favorites');
+      await dataSource.toggleCollection(
+          Movie.fromJson({...testMovie.toJson(), 'id': 551}), 'favorites');
+      final items = await dataSource.getCollection('favorites');
+      expect(items.map((m) => m.id), [551, 550]);
+    });
+
     test('toggleCollection removes movie from favorites', () async {
       await dataSource.toggleCollection(testMovie, 'favorites');
       await dataSource.toggleCollection(testMovie, 'favorites');

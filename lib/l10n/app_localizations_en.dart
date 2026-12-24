@@ -1008,4 +1008,50 @@ class AppLocalizationsEn extends AppLocalizations {
   String movie_detail_show_minutes(int minutes) {
     return '$minutes min';
   }
+
+  @override
+  String get settings_appearance => 'Appearance';
+
+  @override
+  String get settings_theme_light => 'Light';
+
+  @override
+  String get settings_theme_dark => 'Dark';
+
+  @override
+  String get profile_empty_watch_later => 'Nothing saved for later yet';
+
+  @override
+  String get profile_empty_favorites => 'No favorites yet';
+
+  @override
+  String get profile_empty_ratings => 'You haven\'t rated anything yet';
+
+  @override
+  String movie_detail_show_season_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count seasons',
+      one: '1 season',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get home_top_10 => 'Top 10 this week';
+
+  @override
+  String home_because_you_saved(String title) {
+    return 'Because you saved $title';
+  }
+
+  @override
+  String get home_coming_soon => 'Coming soon';
+
+  @override
+  String get home_browse_by_genre => 'Browse by genre';
+
+  @override
+  String get search_filters_tv => 'TV';
 }

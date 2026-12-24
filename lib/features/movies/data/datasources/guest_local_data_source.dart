@@ -23,7 +23,8 @@ class GuestLocalDataSource {
     if (index >= 0) {
       items.removeAt(index);
     } else {
-      items.add(movie);
+      // Newest first, like the signed-in lists.
+      items.insert(0, movie);
     }
     await _saveCollection(type, items);
     _notifyCollectionChanged(type);

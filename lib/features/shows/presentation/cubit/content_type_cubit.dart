@@ -1,13 +1,16 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:my_movie/features/movies/domain/entities/movie.dart';
 
-enum ContentType { movies, shows }
+enum ContentType {
+  all,
+  movies,
+  shows;
+
+  bool includes(Movie m) => this == all || m.isShow == (this == shows);
+}
 
 class ContentTypeCubit extends Cubit<ContentType> {
-  ContentTypeCubit() : super(ContentType.movies);
+  ContentTypeCubit() : super(ContentType.all);
 
   void select(ContentType type) => emit(type);
-  void toggle() => emit(state == ContentType.movies ? ContentType.shows : ContentType.movies);
-
-  bool get isMovies => state == ContentType.movies;
-  bool get isShows => state == ContentType.shows;
 }

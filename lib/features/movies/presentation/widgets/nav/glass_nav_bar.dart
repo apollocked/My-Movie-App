@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:my_movie/core/utils/responsive.dart';
+import 'package:my_movie/features/movies/presentation/widgets/watch_later_builder.dart';
 import 'nav_item_data.dart';
 import 'showcase_nav_item.dart';
 
@@ -63,21 +64,24 @@ class GlassNavBar extends StatelessWidget {
     return Positioned.fill(
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: List.generate(NavItemData.count, (index) {
-            return ShowcaseNavItem(
-              index: index,
-              currentIndex: currentIndex,
-              item: NavItemData.forIndex(index),
-              activeColor: activeColor,
-              inactiveColor: inactiveColor,
-              showcaseKey:
-                  index < showcaseKeys.length ? showcaseKeys[index] : null,
-              onTap: onItemTapped,
-            );
-          }),
+        child: WatchLaterBuilder(
+          builder: (context, saved) => Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: List.generate(NavItemData.count, (index) {
+              return ShowcaseNavItem(
+                index: index,
+                currentIndex: currentIndex,
+                item: NavItemData.forIndex(index),
+                activeColor: activeColor,
+                inactiveColor: inactiveColor,
+                showcaseKey:
+                    index < showcaseKeys.length ? showcaseKeys[index] : null,
+                onTap: onItemTapped,
+                badgeCount: index == NavItemData.library ? saved.length : 0,
+              );
+            }),
+          ),
         ),
       ),
     );

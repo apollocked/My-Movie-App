@@ -2019,6 +2019,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{minutes} min'**
   String movie_detail_show_minutes(int minutes);
+
+  /// No description provided for @settings_appearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get settings_appearance;
+
+  /// No description provided for @settings_theme_light.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get settings_theme_light;
+
+  /// No description provided for @settings_theme_dark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get settings_theme_dark;
+
+  /// No description provided for @profile_empty_watch_later.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing saved for later yet'**
+  String get profile_empty_watch_later;
+
+  /// No description provided for @profile_empty_favorites.
+  ///
+  /// In en, this message translates to:
+  /// **'No favorites yet'**
+  String get profile_empty_favorites;
+
+  /// No description provided for @profile_empty_ratings.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven\'t rated anything yet'**
+  String get profile_empty_ratings;
+
+  /// No description provided for @movie_detail_show_season_count.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 season} other{{count} seasons}}'**
+  String movie_detail_show_season_count(int count);
+
+  /// No description provided for @home_top_10.
+  ///
+  /// In en, this message translates to:
+  /// **'Top 10 this week'**
+  String get home_top_10;
+
+  /// No description provided for @home_because_you_saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Because you saved {title}'**
+  String home_because_you_saved(String title);
+
+  /// No description provided for @home_coming_soon.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get home_coming_soon;
+
+  /// No description provided for @home_browse_by_genre.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse by genre'**
+  String get home_browse_by_genre;
+
+  /// No description provided for @search_filters_tv.
+  ///
+  /// In en, this message translates to:
+  /// **'TV'**
+  String get search_filters_tv;
 }
 
 class _AppLocalizationsDelegate

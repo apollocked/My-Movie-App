@@ -1,13 +1,13 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:my_movie/core/di/injection.dart';
 import 'package:my_movie/core/localization/translations.dart';
 import 'package:my_movie/core/theme/app_colors.dart';
 import 'package:my_movie/core/utils/responsive.dart';
-import 'package:my_movie/features/movies/data/services/collection_service.dart';
 import 'package:my_movie/features/movies/domain/entities/movie.dart';
 import 'hero/hero_gradient_overlay.dart';
+import 'poster_hero.dart';
 import 'release_countdown_badge.dart';
+import 'watch_later_button.dart';
 
 class FeaturedMovieHero extends StatelessWidget {
   final Movie? movie;
@@ -27,14 +27,17 @@ class FeaturedMovieHero extends StatelessWidget {
     return Stack(
       fit: StackFit.expand,
       children: [
-        CachedNetworkImage(
-          imageUrl: movie!.fullPosterUrl,
-          fit: BoxFit.cover,
-          alignment: Alignment.topCenter,
-          placeholder: (_, __) =>
-              ColoredBox(color: theme.colorScheme.surfaceContainer),
-          errorWidget: (_, __, ___) =>
-              ColoredBox(color: theme.colorScheme.surfaceContainer),
+        PosterHero(
+          movie: movie!,
+          child: CachedNetworkImage(
+            imageUrl: movie!.fullPosterUrl,
+            fit: BoxFit.cover,
+            alignment: Alignment.topCenter,
+            placeholder: (_, __) =>
+                ColoredBox(color: theme.colorScheme.surfaceContainer),
+            errorWidget: (_, __, ___) =>
+                ColoredBox(color: theme.colorScheme.surfaceContainer),
+          ),
         ),
         const HeroGradientOverlay(),
         _buildContent(context, theme),
@@ -76,7 +79,7 @@ class FeaturedMovieHero extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 style: theme.textTheme.displayMedium?.copyWith(
                     color: Colors.white,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w800,
                     height: 1.05)),
             if (ReleaseCountdownBadge.isUpcoming(m)) ...[
               const SizedBox(height: 10),
@@ -99,7 +102,11 @@ class FeaturedMovieHero extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 10),
-                _WatchLaterButton(movie: m),
+                WatchLaterButton(
+                  movie: m,
+                  foreground: Colors.white,
+                  background: Colors.white.withValues(alpha: 0.16),
+                ),
                 const SizedBox(width: 10),
                 _HeroIconButton(
                   icon: Icons.info_outline_rounded,
@@ -134,38 +141,6 @@ class _HeroIconButton extends StatelessWidget {
         foregroundColor: Colors.white,
         backgroundColor: Colors.white.withValues(alpha: 0.16),
       ),
-    );
-  }
-}
-
-class _WatchLaterButton extends StatefulWidget {
-  final Movie movie;
-  const _WatchLaterButton({required this.movie});
-
-  @override
-  State<_WatchLaterButton> createState() => _WatchLaterButtonState();
-}
-
-class _WatchLaterButtonState extends State<_WatchLaterButton> {
-  final _service = getIt<CollectionService>();
-  late final Stream<bool> _stream =
-      _service.isInCollectionStream('watch_later', widget.movie.id);
-
-  @override
-  Widget build(BuildContext context) {
-    return StreamBuilder<bool>(
-      stream: _stream,
-      initialData: false,
-      builder: (context, snapshot) {
-        final saved = snapshot.data ?? false;
-        return _HeroIconButton(
-          icon: saved ? Icons.bookmark_rounded : Icons.bookmark_add_outlined,
-          tooltip:
-              saved ? t.cinema.remove_watch_later : t.cinema.add_watch_later,
-          onPressed: () =>
-              _service.toggleCollection(widget.movie, 'watch_later'),
-        );
-      },
     );
   }
 }

@@ -42,7 +42,8 @@ class AuthInputField extends StatelessWidget {
       autofillHints: autofillHints,
       onFieldSubmitted: onFieldSubmitted,
       decoration: InputDecoration(
-        labelText: label,
+        // Long labels shrink to fit: an ellipsis here clips Arabic-script descenders.
+        label: FittedBox(fit: BoxFit.scaleDown, child: Text(label)),
         hintText: hint,
         prefixIcon: Icon(prefixIcon),
         suffixIcon: suffixIcon != null

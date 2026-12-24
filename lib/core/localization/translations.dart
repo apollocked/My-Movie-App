@@ -65,6 +65,10 @@ class _Home {
   final AppLocalizations _l;
   _Home(this._l);
   String get trending => _l.home_trending;
+  String get top_10 => _l.home_top_10;
+  String because_you_saved(String title) => _l.home_because_you_saved(title);
+  String get coming_soon => _l.home_coming_soon;
+  String get browse_by_genre => _l.home_browse_by_genre;
   String get top_rated => _l.home_top_rated;
   String get now_playing => _l.home_now_playing;
   String get popular => _l.home_popular;
@@ -105,6 +109,7 @@ class _SearchFilters {
   String get all => _l.search_filters_all;
   String get movies => _l.search_filters_movies;
   String get tv_shows => _l.search_filters_tv_shows;
+  String get tv => _l.search_filters_tv;
   String get actors => _l.search_filters_actors;
   String get language => _l.search_filters_language;
 }
@@ -119,6 +124,9 @@ class _Profile {
   String get my_favorites => _l.profile_my_favorites;
   String get ratings => _l.profile_ratings;
   String get my_ratings => _l.profile_my_ratings;
+  String get empty_watch_later => _l.profile_empty_watch_later;
+  String get empty_favorites => _l.profile_empty_favorites;
+  String get empty_ratings => _l.profile_empty_ratings;
   String get account => _l.profile_account;
   String get logout => _l.profile_logout;
   String get logout_confirm => _l.profile_logout_confirm;
@@ -131,6 +139,9 @@ class _Settings {
   String get title => _l.settings_title;
   String get language => _l.settings_language;
   String get dark_mode => _l.settings_dark_mode;
+  String get appearance => _l.settings_appearance;
+  String get theme_light => _l.settings_theme_light;
+  String get theme_dark => _l.settings_theme_dark;
   String get lang_en => _l.settings_lang_en;
   String get lang_ku => _l.settings_lang_ku;
   String get lang_ar => _l.settings_lang_ar;
@@ -406,6 +417,7 @@ class _MovieDetailShow {
   String get episode => _l.movie_detail_show_episode;
   String get episodes => _l.movie_detail_show_episodes;
   String minutes(int n) => _l.movie_detail_show_minutes(n);
+  String season_count(int n) => _l.movie_detail_show_season_count(n);
   String get no_episodes => _l.movie_detail_show_no_episodes;
 }
 

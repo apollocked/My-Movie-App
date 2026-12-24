@@ -13,7 +13,11 @@ class SeeAllPage extends StatefulWidget {
   final String title;
   final String endpoint;
 
-  const SeeAllPage({super.key, required this.title, required this.endpoint});
+  /// Stops here instead of loading more pages (Top 10).
+  final int? limit;
+
+  const SeeAllPage(
+      {super.key, required this.title, required this.endpoint, this.limit});
 
   @override
   State<SeeAllPage> createState() => _SeeAllPageState();
@@ -28,10 +32,6 @@ class _SeeAllPageState extends State<SeeAllPage> {
   bool _hasMore = true;
   bool _hasError = false;
   int _currentPage = 1;
-
-  bool get _isTvEndpoint =>
-      widget.endpoint.startsWith('/tv/') ||
-      widget.endpoint.startsWith('/discover/tv');
 
   @override
   void initState() {
@@ -64,16 +64,15 @@ class _SeeAllPageState extends State<SeeAllPage> {
     try {
       final data = await _apiClient
           .get(widget.endpoint, params: {'page': '1'});
-      final results = data['results'] as List? ?? [];
-      final movies = _parseMovies(results);
+      final movies = Movie.listFromTmdb(data, widget.endpoint);
       final totalPages = data['total_pages'] as int? ?? 1;
       if (!mounted) return;
       setState(() {
         _movies.clear();
-        _movies.addAll(movies);
+        _movies.addAll(movies.take(widget.limit ?? movies.length));
         _isLoading = false;
         _currentPage = 1;
-        _hasMore = _currentPage < totalPages;
+        _hasMore = widget.limit == null && _currentPage < totalPages;
       });
     } catch (e) {
       debugPrint('SeeAllPage.fetchMovies error: $e');
@@ -92,8 +91,7 @@ class _SeeAllPageState extends State<SeeAllPage> {
     try {
       final data = await _apiClient
           .get(widget.endpoint, params: {'page': '$_currentPage'});
-      final results = data['results'] as List? ?? [];
-      final movies = _parseMovies(results);
+      final movies = Movie.listFromTmdb(data, widget.endpoint);
       final totalPages = data['total_pages'] as int? ?? 1;
       if (!mounted) return;
       setState(() {
@@ -106,22 +104,6 @@ class _SeeAllPageState extends State<SeeAllPage> {
       debugPrint('SeeAllPage.loadMore error: $e');
       if (mounted) setState(() => _isLoadingMore = false);
     }
-  }
-
-  List<Movie> _parseMovies(List list) {
-    return list
-        .map((json) => Movie(
-              id: (json['id'] as num?)?.toInt() ?? 0,
-              title: (json['title'] ?? json['name']) as String? ?? '',
-              overview: json['overview'] as String? ?? '',
-              posterPath: json['poster_path'] as String? ?? '',
-              backdropPath: json['backdrop_path'] as String? ?? '',
-              releaseDate: (json['release_date'] ?? json['first_air_date']) as String? ?? '',
-              voteAverage: (json['vote_average'] as num?)?.toDouble() ?? 0.0,
-              originalLanguage: json['original_language'] as String? ?? '',
-              isShow: _isTvEndpoint,
-            ))
-        .toList();
   }
 
   @override
@@ -163,12 +145,11 @@ class _SeeAllPageState extends State<SeeAllPage> {
                             itemCount: _movies.length,
                             itemBuilder: (context, index) {
                               final movie = _movies[index];
-                              final route = movie.isShow ? '/show' : '/movie';
                               return PressScale(
                                 child: InkWell(
-                                  key: ValueKey('movie_${movie.id}'),
-                                  onTap: () => context
-                                      .push('$route/${movie.id}', extra: movie),
+                                  key: ValueKey(movie.route),
+                                  onTap: () =>
+                                      context.push(movie.route, extra: movie),
                                   borderRadius: BorderRadius.circular(14),
                                   child: MoviePosterCard(
                                       movie: movie, fillWidth: true),

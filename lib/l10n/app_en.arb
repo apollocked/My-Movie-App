@@ -342,5 +342,19 @@
   "common_more": "More",
   "common_less": "Less",
   "movie_detail_show_minutes": "{minutes} min",
-  "@movie_detail_show_minutes": {"placeholders": {"minutes": {"type": "int"}}}
+  "@movie_detail_show_minutes": {"placeholders": {"minutes": {"type": "int"}}},
+  "settings_appearance": "Appearance",
+  "settings_theme_light": "Light",
+  "settings_theme_dark": "Dark",
+  "profile_empty_watch_later": "Nothing saved for later yet",
+  "profile_empty_favorites": "No favorites yet",
+  "profile_empty_ratings": "You haven't rated anything yet",
+  "movie_detail_show_season_count": "{count, plural, =1{1 season} other{{count} seasons}}",
+  "@movie_detail_show_season_count": {"placeholders": {"count": {"type": "int"}}},
+  "home_top_10": "Top 10 this week",
+  "home_because_you_saved": "Because you saved {title}",
+  "home_coming_soon": "Coming soon",
+  "home_browse_by_genre": "Browse by genre",
+  "search_filters_tv": "TV",
+  "@home_because_you_saved": {"placeholders": {"title": {"type": "String"}}}
 }

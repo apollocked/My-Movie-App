@@ -3,10 +3,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:my_movie/core/localization/translations.dart';
 import 'package:my_movie/features/shows/presentation/cubit/content_type_cubit.dart';
 
-/// Movies / TV switch that sits on the hero (translucent) or on a plain background.
+/// All / Movies / TV switch that sits on the hero (translucent) or on a plain background.
 class ContentToggle extends StatelessWidget {
   final bool solid;
-  const ContentToggle({super.key, this.solid = true});
+
+  /// Off where movies and TV cannot be mixed; Movies then stands in for All.
+  final bool showAll;
+  const ContentToggle({super.key, this.solid = true, this.showAll = true});
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +25,8 @@ class ContentToggle extends StatelessWidget {
     final activeText = solid ? theme.colorScheme.onPrimary : Colors.black;
 
     Widget tab(ContentType type, String label) {
-      final selected = current == type;
+      final selected = current == type ||
+          (!showAll && type == ContentType.movies && current == ContentType.all);
       return Semantics(
         button: true,
         selected: selected,
@@ -32,16 +36,20 @@ class ContentToggle extends StatelessWidget {
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 200),
             constraints: const BoxConstraints(minHeight: 44),
-            alignment: Alignment.center,
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+            padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 6),
             decoration: BoxDecoration(
               color: selected ? activeBg : Colors.transparent,
               borderRadius: BorderRadius.circular(22),
             ),
-            child: Text(label,
-                style: theme.textTheme.labelLarge?.copyWith(
-                    color: selected ? activeText : idleText,
-                    fontWeight: FontWeight.w700)),
+            // Factors of 1 hug the label; a bare centre fills any height it is given.
+            child: Center(
+              widthFactor: 1,
+              heightFactor: 1,
+              child: Text(label,
+                  style: theme.textTheme.labelMedium?.copyWith(
+                      color: selected ? activeText : idleText,
+                      fontWeight: FontWeight.w700)),
+            ),
           ),
         ),
       );
@@ -54,8 +62,9 @@ class ContentToggle extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
+          if (showAll) tab(ContentType.all, labels.all),
           tab(ContentType.movies, labels.movies),
-          tab(ContentType.shows, labels.tv_shows),
+          tab(ContentType.shows, labels.tv),
         ],
       ),
     );

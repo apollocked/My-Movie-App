@@ -19,7 +19,6 @@ import '../../common/ui/no_internet_page.dart';
 import '../../features/recommendations/presentation/pages/pick_page.dart';
 import '../../features/shows/presentation/pages/show_detail_page.dart';
 import '../../features/shows/presentation/pages/episode_detail_page.dart';
-import '../../features/shows/presentation/pages/see_all_page.dart' as show_see_all;
 
 List<RouteBase> getAppRoutes(GlobalKey<NavigatorState> rootNavigatorKey) {
   return [
@@ -115,7 +114,8 @@ List<RouteBase> getAppRoutes(GlobalKey<NavigatorState> rootNavigatorKey) {
         final isValid = validPrefixes.any((p) => decoded.startsWith(p));
         final safeEndpoint = isValid ? decoded : '/trending/movie/week';
         final title = state.extra is String ? state.extra as String : t.search.browse;
-        return SeeAllPage(title: title, endpoint: safeEndpoint);
+        final limit = int.tryParse(state.uri.queryParameters['limit'] ?? '');
+        return SeeAllPage(title: title, endpoint: safeEndpoint, limit: limit);
       },
     ),
     GoRoute(
@@ -174,20 +174,5 @@ List<RouteBase> getAppRoutes(GlobalKey<NavigatorState> rootNavigatorKey) {
         );
       },
     ),
-    GoRoute(
-      path: '/see-all-shows/:encodedEndpoint',
-      name: 'see_all_shows',
-      parentNavigatorKey: rootNavigatorKey,
-      builder: (context, state) {
-        final endpoint = state.pathParameters['encodedEndpoint'] ?? '';
-        final decoded = Uri.decodeComponent(endpoint);
-        final validPrefixes = ['/trending', '/tv', '/discover', '/search'];
-        final isValid = validPrefixes.any((p) => decoded.startsWith(p));
-        final safeEndpoint = isValid ? decoded : '/trending/tv/week';
-        final title = state.extra is String ? state.extra as String : t.search.browse;
-        return show_see_all.ShowSeeAllPage(title: title, endpoint: safeEndpoint);
-      },
-    ),
-  
   ];
 }

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:my_movie/features/movies/presentation/widgets/poster_hero.dart';
 import 'package:my_movie/features/movies/presentation/widgets/trailer_feedback.dart';
 import 'package:youtube_player_iframe/youtube_player_iframe.dart';
 import 'package:my_movie/core/network/api_client.dart';
@@ -142,6 +143,7 @@ class _ShowDetailPageState extends State<ShowDetailPage> {
       originalLanguage: _details?['original_language'] as String? ?? '',
       isShow: true,
     );
+    final seasons = (_details?['number_of_seasons'] as num?)?.toInt() ?? 0;
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
       body: RefreshIndicator(
@@ -156,9 +158,12 @@ class _ShowDetailPageState extends State<ShowDetailPage> {
               leading: Padding(padding: const EdgeInsets.all(4), child: BackButton(style: IconButton.styleFrom(backgroundColor: Colors.black54, foregroundColor: Colors.white))),
               flexibleSpace: FlexibleSpaceBar(
                 background: Stack(fit: StackFit.expand, children: [
-                  _hasTrailer && !_trailerBlocked && _ytController != null
-                      ? YoutubePlayer(controller: _ytController!)
-                      : TrailerFallback(imageUrl: currentShow.fullBackdropUrl),
+                  PosterHero(
+                    movie: widget.show ?? currentShow,
+                    child: _hasTrailer && !_trailerBlocked && _ytController != null
+                        ? YoutubePlayer(controller: _ytController!)
+                        : TrailerFallback(imageUrl: currentShow.fullBackdropUrl),
+                  ),
                   IgnorePointer(child: Container(decoration: BoxDecoration(
                     gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter,
                       colors: [Colors.transparent, theme.scaffoldBackgroundColor.withValues(alpha: 0), theme.scaffoldBackgroundColor], stops: const [0.0, 0.55, 1.0]),
@@ -169,7 +174,8 @@ class _ShowDetailPageState extends State<ShowDetailPage> {
             SliverToBoxAdapter(
               child: Padding(
                 padding: EdgeInsets.fromLTRB(AppSizing.safeHorizontal(context), 8, AppSizing.safeHorizontal(context), 24),
-                child: MovieDetailInfo(movie: currentShow, uid: uid, overview: _details?['overview'], trailerKey: _hasTrailer ? _trailerKey : null),
+                child: MovieDetailInfo(movie: currentShow, uid: uid, overview: _details?['overview'], trailerKey: _hasTrailer ? _trailerKey : null,
+                    length: seasons > 0 ? t.movie_detail.show.season_count(seasons) : null),
               ),
             ),
             SliverToBoxAdapter(

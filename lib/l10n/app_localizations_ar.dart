@@ -1008,4 +1008,54 @@ class AppLocalizationsAr extends AppLocalizations {
   String movie_detail_show_minutes(int minutes) {
     return '$minutes دقيقة';
   }
+
+  @override
+  String get settings_appearance => 'المظهر';
+
+  @override
+  String get settings_theme_light => 'فاتح';
+
+  @override
+  String get settings_theme_dark => 'داكن';
+
+  @override
+  String get profile_empty_watch_later =>
+      'لا يوجد شيء محفوظ للمشاهدة لاحقاً بعد';
+
+  @override
+  String get profile_empty_favorites => 'لا توجد مفضلات بعد';
+
+  @override
+  String get profile_empty_ratings => 'لم تقيّم أي شيء بعد';
+
+  @override
+  String movie_detail_show_season_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count موسم',
+      many: '$count موسماً',
+      few: '$count مواسم',
+      two: 'موسمان',
+      one: 'موسم واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get home_top_10 => 'أفضل 10 هذا الأسبوع';
+
+  @override
+  String home_because_you_saved(String title) {
+    return 'لأنك حفظت $title';
+  }
+
+  @override
+  String get home_coming_soon => 'قريباً';
+
+  @override
+  String get home_browse_by_genre => 'تصفّح حسب النوع';
+
+  @override
+  String get search_filters_tv => 'مسلسلات';
 }

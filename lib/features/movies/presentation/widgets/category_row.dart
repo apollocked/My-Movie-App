@@ -1,27 +1,31 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:my_movie/core/localization/translations.dart';
 import 'package:my_movie/core/network/api_client.dart';
 import 'package:my_movie/core/utils/locale_utils.dart';
 import 'package:my_movie/core/utils/responsive.dart';
 import 'package:my_movie/features/movies/domain/entities/movie.dart';
 import 'package:my_movie/features/movies/presentation/blocs/settings_cubit/settings_cubit.dart';
 import 'package:my_movie/features/movies/presentation/blocs/settings_cubit/settings_state.dart';
+import 'package:my_movie/features/movies/presentation/widgets/home/coming_soon_card.dart';
+import 'package:my_movie/features/movies/presentation/widgets/home/row_header.dart';
 import 'package:my_movie/features/movies/presentation/widgets/movie_horizontal_list.dart';
 import 'package:my_movie/features/movies/presentation/pages/shimmer_pages/movie_shimmer_list.dart';
-import 'package:my_movie/features/shows/presentation/cubit/content_type_cubit.dart';
+
+enum RowLayout { posters, top10, comingSoon }
 
 class CategoryRow extends StatefulWidget {
   final ApiClient apiClient;
   final String title;
   final String endpoint;
+  final RowLayout layout;
 
   const CategoryRow({
     super.key,
     required this.apiClient,
     required this.title,
     required this.endpoint,
+    this.layout = RowLayout.posters,
   });
 
   @override
@@ -45,25 +49,13 @@ class _CategoryRowState extends State<CategoryRow> {
       final language = getTmdbLanguageCode(locale);
       final data = await widget.apiClient
           .get(widget.endpoint, params: {'language': language});
-      final rawList = (data['results'] as List?) ?? [];
-      final isTvEndpoint = widget.endpoint.startsWith('/tv/') || widget.endpoint.startsWith('/discover/tv');
-      final movies = rawList
-          .map((json) => Movie(
-                id: (json['id'] as num?)?.toInt() ?? 0,
-                title: (json['title'] ?? json['name']) as String? ?? '',
-                overview: json['overview'] as String? ?? '',
-                posterPath: json['poster_path'] as String? ?? '',
-                backdropPath: json['backdrop_path'] as String? ?? '',
-                releaseDate: (json['release_date'] ?? json['first_air_date']) as String? ?? '',
-                voteAverage: (json['vote_average'] as num?)?.toDouble() ?? 0.0,
-                originalLanguage: json['original_language'] as String? ?? '',
-                isShow: isTvEndpoint,
-              ))
-          .toList();
+      final movies = Movie.listFromTmdb(data, widget.endpoint);
 
       if (mounted) {
         setState(() {
-          _movies = movies;
+          _movies = widget.layout == RowLayout.posters
+              ? movies
+              : movies.take(10).toList();
           _isLoading = false;
         });
       }
@@ -85,68 +77,46 @@ class _CategoryRowState extends State<CategoryRow> {
   }
 
   Widget _buildContent(BuildContext context) {
-    final theme = Theme.of(context);
+    if (!_isLoading && _movies.isEmpty) return const SizedBox.shrink();
     final cardH = AppSizing.hp(context, 22).clamp(170.0, 240.0);
-
-    if (_isLoading) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _buildHeader(theme, 0),
-          MovieShimmerList(cardHeight: cardH),
-          const SizedBox(height: 24),
-        ],
-      );
-    }
-
-    if (_movies.isEmpty) return const SizedBox.shrink();
 
     return Column(
       children: [
-        _buildHeader(theme, 1),
-        MovieHorizontalList(
-          movies: _movies,
-          cardHeight: cardH,
-          onMovieTap: (Movie movie) {
-            final isMovies = context.read<ContentTypeCubit>().state == ContentType.movies;
-            if (isMovies) {
-              context.push('/movie/${movie.id}', extra: movie);
-            } else {
-              context.push('/show/${movie.id}', extra: movie);
-            }
-          },
-        ),
+        RowHeader(
+            title: widget.title, onSeeAll: _isLoading ? null : _openSeeAll),
+        if (_isLoading)
+          MovieShimmerList(cardHeight: cardH)
+        else if (widget.layout == RowLayout.comingSoon)
+          // Not a fixed-height list: the text under each still grows with the font size.
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            physics: const BouncingScrollPhysics(),
+            padding: const EdgeInsetsDirectional.only(start: 20, end: 8),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (final m in _movies)
+                  Padding(
+                    padding: const EdgeInsetsDirectional.only(end: 12),
+                    child: ComingSoonCard(key: ValueKey(m.id), movie: m),
+                  ),
+              ],
+            ),
+          )
+        else
+          MovieHorizontalList(
+            movies: _movies,
+            cardHeight: cardH,
+            ranked: widget.layout == RowLayout.top10,
+          ),
         const SizedBox(height: 20),
       ],
     );
   }
 
-  Widget _buildHeader(ThemeData theme, int variant) {
-    return Padding(
-      padding: const EdgeInsetsDirectional.fromSTEB(20, 4, 8, 4),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Expanded(
-            child: Text(widget.title,
-                style: theme.textTheme.titleLarge
-                    ?.copyWith(fontWeight: FontWeight.w800)),
-          ),
-          TextButton(
-            onPressed: () {
-              final encoded = Uri.encodeComponent(widget.endpoint);
-              final isMovies = context.read<ContentTypeCubit>().state == ContentType.movies;
-              if (isMovies) {
-                context.push('/see-all/$encoded', extra: widget.title);
-              } else {
-                context.push('/see-all-shows/$encoded', extra: widget.title);
-              }
-            },
-            style: TextButton.styleFrom(foregroundColor: theme.hintColor),
-            child: Text(t.common.see_all),
-          ),
-        ],
-      ),
-    );
+  void _openSeeAll() {
+    final limit = widget.layout == RowLayout.top10 ? '?limit=10' : '';
+    context.push('/see-all/${Uri.encodeComponent(widget.endpoint)}$limit',
+        extra: widget.title);
   }
 }

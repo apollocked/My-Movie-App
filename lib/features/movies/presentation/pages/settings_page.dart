@@ -49,6 +49,7 @@ class SettingsPage extends StatelessWidget {
                           label: Text(label),
                           selected: currentSettings.locale.languageCode == code,
                           showCheckmark: false,
+                          backgroundColor: theme.colorScheme.surface,
                           onSelected: (_) => settingsCubit.changeLanguage(code),
                         ),
                     ],
@@ -56,16 +57,34 @@ class SettingsPage extends StatelessWidget {
                 ),
               ),
               const Divider(indent: 56),
-              SwitchListTile(
-                value: isDark,
-                onChanged: (value) {
-                  settingsCubit.toggleTheme();
-                },
-                title: Text(t.settings.dark_mode,
-                    style: theme.textTheme.titleMedium),
-                secondary: Icon(
+              ListTile(
+                leading: Icon(
                     isDark ? Icons.dark_mode_rounded : Icons.light_mode_rounded,
                     size: 22),
+                title: Text(t.settings.appearance,
+                    style: theme.textTheme.titleMedium),
+                subtitle: Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      for (final (dark, label) in [
+                        (false, t.settings.theme_light),
+                        (true, t.settings.theme_dark),
+                      ])
+                        ChoiceChip(
+                          label: Text(label),
+                          selected: isDark == dark,
+                          showCheckmark: false,
+                          backgroundColor: theme.colorScheme.surface,
+                          onSelected: (_) {
+                            if (isDark != dark) settingsCubit.toggleTheme();
+                          },
+                        ),
+                    ],
+                  ),
+                ),
               ),
               ]),
             ),

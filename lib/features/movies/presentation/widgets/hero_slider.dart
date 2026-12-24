@@ -7,15 +7,14 @@ import 'featured_movie_hero.dart';
 /// Full-bleed hero with story-style progress bars that auto-advance.
 class HeroSlider extends StatefulWidget {
   final List<Movie> movies;
-  final String Function(Movie movie) route;
-  final String Function(Movie movie) autoPlayRoute;
+  /// Called with the title in view, after the frame that shows it.
+  final ValueChanged<Movie>? onMovieShown;
   final Duration autoSwitchInterval;
 
   const HeroSlider({
     super.key,
     required this.movies,
-    required this.route,
-    required this.autoPlayRoute,
+    this.onMovieShown,
     this.autoSwitchInterval = const Duration(seconds: 6),
   });
 
@@ -32,6 +31,18 @@ class _HeroSliderState extends State<HeroSlider>
         ..addStatusListener((status) {
           if (status == AnimationStatus.completed) _goTo(_currentPage.value + 1);
         });
+
+  @override
+  void initState() {
+    super.initState();
+    _announce();
+  }
+
+  void _announce() => WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && widget.movies.isNotEmpty) {
+          widget.onMovieShown?.call(widget.movies[_currentPage.value]);
+        }
+      });
 
   bool get _autoPlay =>
       widget.movies.length > 1 && !MediaQuery.of(context).disableAnimations;
@@ -52,6 +63,7 @@ class _HeroSliderState extends State<HeroSlider>
       _currentPage.value = 0;
       if (_pageController.hasClients) _pageController.jumpToPage(0);
       _restart();
+      _announce();
     }
   }
 
@@ -100,6 +112,7 @@ class _HeroSliderState extends State<HeroSlider>
               onPageChanged: (i) {
                 _currentPage.value = i;
                 _restart();
+                _announce();
               },
               itemBuilder: (context, index) {
                 final m = widget.movies[index];
@@ -107,9 +120,9 @@ class _HeroSliderState extends State<HeroSlider>
                   child: FeaturedMovieHero(
                     movie: m,
                     onPlayPressed: () =>
-                        context.push(widget.autoPlayRoute(m), extra: m),
+                        context.push('${m.route}?autoPlay=true', extra: m),
                     onInfoPressed: () =>
-                        context.push(widget.route(m), extra: m),
+                        context.push(m.route, extra: m),
                   ),
                 );
               },

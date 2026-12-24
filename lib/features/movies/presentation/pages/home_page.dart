@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:my_movie/core/di/injection.dart';
 import 'package:my_movie/core/localization/translations.dart';
 import 'package:my_movie/core/network/api_client.dart';
 import 'package:my_movie/core/utils/locale_utils.dart';
+import 'package:my_movie/core/theme/app_colors.dart';
 import 'package:my_movie/core/utils/responsive.dart';
+import 'package:my_movie/features/movies/domain/entities/movie.dart';
 import 'package:my_movie/features/movies/presentation/blocs/settings_cubit/settings_cubit.dart';
 import 'package:my_movie/features/movies/presentation/blocs/settings_cubit/settings_state.dart';
 import 'package:my_movie/features/movies/presentation/blocs/movie_bloc/movie_bloc.dart';
@@ -13,14 +14,14 @@ import 'package:my_movie/features/movies/presentation/blocs/movie_bloc/movie_eve
 import 'package:my_movie/features/movies/presentation/blocs/movie_bloc/movie_state.dart';
 import 'package:my_movie/features/shows/presentation/blocs/show_bloc/show_state.dart';
 import 'package:my_movie/features/movies/presentation/widgets/watch_later_row.dart';
+import 'package:my_movie/features/movies/presentation/widgets/home/ambient_glow.dart';
 import 'package:my_movie/features/movies/presentation/widgets/home/content_toggle.dart';
 import 'package:my_movie/features/movies/presentation/widgets/home/home_hero_section.dart';
 import 'package:my_movie/features/movies/presentation/widgets/home/home_categories_section.dart';
 import 'package:my_movie/features/shows/presentation/blocs/show_bloc/show_bloc.dart';
 import 'package:my_movie/features/shows/presentation/blocs/show_bloc/show_event.dart';
 import 'package:my_movie/features/shows/presentation/cubit/content_type_cubit.dart';
-import 'package:my_movie/features/shows/presentation/widgets/home_hero_section.dart' as show_widgets;
-import 'package:my_movie/features/shows/presentation/widgets/home_categories_section.dart' as show_widgets;
+import 'package:my_movie/features/shows/presentation/widgets/home_hero_section.dart';
 
 class MovieHomePage extends StatefulWidget {
   const MovieHomePage({super.key});
@@ -33,6 +34,8 @@ class _MovieHomePageState extends State<MovieHomePage> {
   final _scroll = ScrollController();
   // True once the hero has scrolled under the header.
   final _solidHeader = ValueNotifier(false);
+  final _glow = ValueNotifier<Color?>(null);
+  Movie? _featured;
 
   @override
   void initState() {
@@ -52,7 +55,15 @@ class _MovieHomePageState extends State<MovieHomePage> {
   void dispose() {
     _scroll.dispose();
     _solidHeader.dispose();
+    _glow.dispose();
     super.dispose();
+  }
+
+  Future<void> _onMovieShown(Movie movie) async {
+    _featured = movie;
+    final color = await posterColor(movie);
+    // The slider may have moved on while the poster loaded.
+    if (mounted && identical(_featured, movie)) _glow.value = color;
   }
 
   @override
@@ -62,12 +73,12 @@ class _MovieHomePageState extends State<MovieHomePage> {
     final showBloc = context.read<ShowBloc>();
     final locale = context.select((SettingsCubit c) => c.state.locale);
     final contentType = context.watch<ContentTypeCubit>().state;
-    final isMovies = contentType == ContentType.movies;
+    final isTv = contentType == ContentType.shows;
     final movieHero = context.select((MovieBloc b) =>
         b.state is MovieLoaded && (b.state as MovieLoaded).movies.isNotEmpty);
     final showHero = context.select((ShowBloc b) =>
         b.state is ShowLoaded && (b.state as ShowLoaded).shows.isNotEmpty);
-    final heroShown = isMovies ? movieHero : showHero;
+    final heroShown = isTv ? showHero : movieHero;
     final padding = MediaQuery.of(context).padding;
 
     return Scaffold(
@@ -81,6 +92,12 @@ class _MovieHomePageState extends State<MovieHomePage> {
         },
         child: Stack(
           children: [
+            Positioned.fill(
+              child: ValueListenableBuilder(
+                valueListenable: _glow,
+                builder: (_, color, __) => AmbientGlow(color: color),
+              ),
+            ),
             RefreshIndicator(
               color: theme.colorScheme.onSurface,
               edgeOffset: padding.top + 56,
@@ -96,17 +113,17 @@ class _MovieHomePageState extends State<MovieHomePage> {
                     parent: BouncingScrollPhysics()),
                 slivers: [
                   SliverToBoxAdapter(
-                    child: isMovies
-                        ? const HomeHeroSection()
-                        : const show_widgets.ShowHomeHeroSection(),
+                    child: isTv
+                        ? ShowHomeHeroSection(onMovieShown: _onMovieShown)
+                        : HomeHeroSection(
+                            key: ValueKey(contentType),
+                            withShows: contentType == ContentType.all,
+                            onMovieShown: _onMovieShown),
                   ),
                   const SliverToBoxAdapter(child: SizedBox(height: 16)),
                   const SliverToBoxAdapter(child: WatchLaterRow()),
-                  if (isMovies)
-                    HomeCategoriesSection(apiClient: movieBloc.apiClient)
-                  else
-                    show_widgets.ShowHomeCategoriesSection(
-                        apiClient: getIt<ApiClient>()),
+                  HomeCategoriesSection(
+                      apiClient: movieBloc.apiClient, type: contentType),
                   SliverToBoxAdapter(
                       child: SizedBox(height: padding.bottom + 120)),
                 ],
@@ -124,10 +141,10 @@ class _MovieHomePageState extends State<MovieHomePage> {
   }
 
   Widget _buildHeader(ThemeData theme, double top, bool heroShown) {
-    return ValueListenableBuilder<bool>(
-      valueListenable: _solidHeader,
-      builder: (context, scrolled, _) {
-        final solid = scrolled || !heroShown;
+    return ListenableBuilder(
+      listenable: Listenable.merge([_solidHeader, _glow]),
+      builder: (context, _) {
+        final solid = _solidHeader.value || !heroShown;
         final fg = solid ? theme.colorScheme.onSurface : Colors.white;
         return AnnotatedRegion<SystemUiOverlayStyle>(
           value: solid && theme.brightness == Brightness.light
@@ -138,7 +155,8 @@ class _MovieHomePageState extends State<MovieHomePage> {
             padding: EdgeInsetsDirectional.fromSTEB(20, top + 8, 12, 8),
             decoration: BoxDecoration(
               color: solid
-                  ? theme.scaffoldBackgroundColor
+                  ? Color.alphaBlend(glowTint(_glow.value, theme.brightness),
+                      theme.scaffoldBackgroundColor)
                   : Colors.transparent,
               border: Border(
                 bottom: BorderSide(
@@ -148,6 +166,16 @@ class _MovieHomePageState extends State<MovieHomePage> {
             ),
             child: Row(
               children: [
+                Container(
+                  width: 28,
+                  height: 28,
+                  decoration: BoxDecoration(
+                      color: AppColors.primaryRed,
+                      borderRadius: BorderRadius.circular(9)),
+                  child: const Icon(Icons.play_arrow_rounded,
+                      color: Colors.white, size: 20),
+                ),
+                const SizedBox(width: 9),
                 Expanded(
                   child: Text(
                     t.common.app_name,

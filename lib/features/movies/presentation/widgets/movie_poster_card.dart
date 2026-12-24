@@ -3,6 +3,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import '../../domain/entities/movie.dart';
 import 'movie_actions_sheet.dart';
 import 'card_rating_badge.dart';
+import 'poster_hero.dart';
 import 'release_countdown_badge.dart';
 
 class MoviePosterCard extends StatelessWidget {
@@ -29,7 +30,10 @@ class MoviePosterCard extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: Stack(
         children: [
-          Positioned.fill(child: _buildImage(theme)),
+          Positioned.fill(
+              child: movie == null
+                  ? const SizedBox.shrink()
+                  : PosterHero(movie: movie!, child: _buildImage(theme))),
           if (movie != null) ...[
             PositionedDirectional(
                 bottom: 12,
@@ -56,7 +60,6 @@ class MoviePosterCard extends StatelessWidget {
   }
 
   Widget _buildImage(ThemeData theme) {
-    if (movie == null) return const SizedBox.shrink();
     final posterUrl = movie!.fullPosterUrl;
     // Decode at the card's pixel size, not the full download size.
     return LayoutBuilder(

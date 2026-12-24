@@ -57,6 +57,7 @@ class _MovieDetailBottomActionsState extends State<MovieDetailBottomActions> {
   @override
   Widget build(BuildContext context) {
     return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Expanded(
           child: StreamBuilder<bool>(

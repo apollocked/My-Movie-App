@@ -21,14 +21,14 @@ class AppTheme {
     final muted =
         dark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight;
     final text = (dark ? AppTextTheme.dark : AppTextTheme.light)
-        .apply(fontFamily: 'sarkar');
+        .apply(fontFamily: 'cairo');
     final radius14 = BorderRadius.circular(14);
     final buttonText = text.labelLarge?.copyWith(fontWeight: FontWeight.w700);
 
     return ThemeData(
       useMaterial3: true,
       brightness: brightness,
-      fontFamily: 'sarkar',
+      fontFamily: 'cairo',
       scaffoldBackgroundColor: bg,
       primaryColor: ink,
       hintColor: muted,

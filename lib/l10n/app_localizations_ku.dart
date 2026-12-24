@@ -97,10 +97,10 @@ class AppLocalizationsKu extends AppLocalizations {
   String get search_browse_categories => 'گەڕان بەپێی پۆلەکان';
 
   @override
-  String get search_browse_all => 'گەڕان بە هەمووی';
+  String get search_browse_all => 'هەموو پۆلەکان';
 
   @override
-  String get search_top_rated_badge => 'نوێترین';
+  String get search_top_rated_badge => 'نوێ';
 
   @override
   String get search_browse => 'گەڕان';
@@ -136,10 +136,10 @@ class AppLocalizationsKu extends AppLocalizations {
   String get profile_logout_confirm => 'دڵنیای لە چوونەدەرەوە؟';
 
   @override
-  String get profile_default_name => 'خۆشەویستی فیلم';
+  String get profile_default_name => 'هۆگری فیلم';
 
   @override
-  String get settings_title => 'ڕێکخستن';
+  String get settings_title => 'ڕێکخستنەکان';
 
   @override
   String get settings_language => 'زمان';
@@ -157,7 +157,7 @@ class AppLocalizationsKu extends AppLocalizations {
   String get settings_lang_ar => 'عەرەبی';
 
   @override
-  String get settings_privacy_policy => 'سیاسەی تایبەتی';
+  String get settings_privacy_policy => 'سیاسەتی تایبەتێتی';
 
   @override
   String get settings_legal => 'یاسایی';
@@ -172,35 +172,35 @@ class AppLocalizationsKu extends AppLocalizations {
   String get settings_email => 'mahamadbarznji712@gmail.com';
 
   @override
-  String get privacy_title => 'سیاسەی تایبەتی';
+  String get privacy_title => 'سیاسەتی تایبەتێتی';
 
   @override
-  String get privacy_last_updated => 'دوایین نوێکردنەوە: حوزەیرانی 26, 2026';
+  String get privacy_last_updated => 'دوایین نوێکردنەوە: 26ی حوزەیرانی 2026';
 
   @override
   String get privacy_introduction =>
-      'My Movies ڕێزی لە تایبەتی تۆ دەگرێت. ئەم سیاسەتە ڕوون دەکاتەوە کە چۆن زانیارییەکانی تۆ کۆدەکەینەوە، بەکاری دەهێنین، و پاراستنی دەکەین.';
+      'My Movies ڕێز لە تایبەتێتی تۆ دەگرێت. ئەم سیاسەتە ڕوونی دەکاتەوە کە لە کاتی بەکارهێنانی ئەپەکەماندا چۆن زانیارییەکانت کۆدەکەینەوە، بەکاریان دەهێنین و دەیانپارێزین.';
 
   @override
-  String get privacy_info_collect_title => 'زانیارییەکانی کۆی دەکەینەوە';
+  String get privacy_info_collect_title => 'ئەو زانیارییانەی کۆیان دەکەینەوە';
 
   @override
   String get privacy_info_collect =>
-      'ئێمە کەمترین زانیاری پێویست کۆدەکەینەوە بۆ دابینکردنی خزمەتگوزارییەکانمان. ئەمە ڕەنگە ئیمەیڵەکەت لەخۆبگرێت ئەگەر هەژمارێک دروست بکەیت، و زانیاری بەکارهێنانی سادە وەک ئەو فیلمانەی کە دەیپارێزیت بۆ دواتر یان دڵخوازەکانت. ئێمە زانیاری تایبەتی هەستیار کۆناکەینەوە.';
+      'ئێمە کەمترین زانیاری پێویست کۆدەکەینەوە بۆ دابینکردنی خزمەتگوزارییەکانمان. ئەمە ڕەنگە ئیمەیڵەکەت لەخۆبگرێت ئەگەر هەژمارێک دروست بکەیت، و زانیاری سادەی بەکارهێنان وەک ئەو فیلمانەی کە بۆ سەیرکردنی دواتر یان لە دڵخوازەکانت پاشەکەوتیان دەکەیت. ئێمە زانیاری کەسیی هەستیار کۆناکەینەوە.';
 
   @override
   String get privacy_how_use_title => 'چۆن زانیارییەکانی تۆ بەکار دەهێنین';
 
   @override
   String get privacy_how_use =>
-      'زانیارییەکانی تۆ تەنها بۆ تایبەتکردنی ئەزموونەکەت، پاراستنی هەڵبژاردنەکانت، و دابینکردنی بنەڕەتی کارەکانی ئەپەکە بەکار دەهێنرێت. ئێمە زانیارییەکانی تۆ بە لایەنی سێیەم نافرۆشین.';
+      'زانیارییەکانت تەنها بۆ تایبەتکردنی ئەزموونەکەت، پاشەکەوتکردنی هەڵبژاردنەکانت، و دابینکردنی کارە بنەڕەتییەکانی ئەپەکە بەکار دەهێنرێن. ئێمە زانیارییەکانت بە لایەنی سێیەم نافرۆشین.';
 
   @override
   String get privacy_data_security_title => 'پاراستنی زانیاری';
 
   @override
   String get privacy_data_security =>
-      'ئێمە پێوانەکانی ئاسایشی پیشەسازی جێبەجێ دەکەین بۆ پاراستنی زانیارییەکانت. بەڵام هیچ ڕێگەیەکی هەڵگرتنی ئەلیکترۆنی 100% پارێزراو نییە.';
+      'ئێمە ڕێوشوێنی ئاسایشی ستاندارد جێبەجێ دەکەین بۆ پاراستنی زانیارییەکانت. بەڵام هیچ ڕێگەیەکی هەڵگرتنی ئەلیکترۆنی 100% پارێزراو نییە.';
 
   @override
   String get privacy_contact_title => 'پەیوەندیمان پێوە بکە';
@@ -256,7 +256,8 @@ class AppLocalizationsKu extends AppLocalizations {
   String get auth_already_account => 'پێشتر هەژمارت دروست کردووە؟ ';
 
   @override
-  String get auth_join_us_subtitle => 'بەشداربە بۆ نمرەدان و پاراستنی فیلمەکان';
+  String get auth_join_us_subtitle =>
+      'بەشداربە بۆ نمرەدان و پاشەکەوتکردنی فیلمەکان';
 
   @override
   String get auth_onboarding_subtitle =>
@@ -270,7 +271,7 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get auth_login_required_desc =>
-      'تکایە بچۆ ژوورەوە بۆ بینینی لیستەکانت';
+      'تکایە بچۆ ژوورەوە بۆ بینینی کۆلێکشنەکەت';
 
   @override
   String get auth_welcome_title => 'بەخێربێیت بۆ My Movies';
@@ -332,7 +333,7 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get onboarding_features_browse_desc =>
-      'فیلمە باو و بەرزترین نمرەکان و داهاتووکان ببینە.';
+      'فیلمە باوەکان و خاوەن بەرزترین نمرەکان و داهاتووەکان ببینە.';
 
   @override
   String get onboarding_features_recommend_title => 'پێشنیاری زیرەک';
@@ -346,7 +347,7 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get onboarding_features_favorites_desc =>
-      'ئەو فیلمانەی خۆشت دەوێت بیپارێزە و نمرەکانی خۆت تۆمار بکە.';
+      'ئەو فیلمانەی خۆشت دەوێن پاشەکەوتیان بکە و نمرەکانی خۆت تۆمار بکە.';
 
   @override
   String get onboarding_features_watch_later_title => 'سەیرکردنی دواتر';
@@ -377,7 +378,7 @@ class AppLocalizationsKu extends AppLocalizations {
       'بگەڕێ بۆ فیلم و زنجیرە و ئەکتەرەکان';
 
   @override
-  String get onboarding_tooltips_settings_title => 'ڕێکخستن';
+  String get onboarding_tooltips_settings_title => 'ڕێکخستنەکان';
 
   @override
   String get onboarding_tooltips_settings_desc =>
@@ -395,7 +396,7 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get guest_features_favorites_desc =>
-      'ئەو فیلمانەی حەزت لێیەتی بپارێزە.';
+      'ئەو فیلمانەی زۆر حەزت لێیانە پاشەکەوتیان بکە.';
 
   @override
   String get guest_features_rate_title => 'نمرە بدە و ڕا دەرببڕە';
@@ -408,7 +409,7 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get guest_features_watch_later_desc =>
-      'هەرگیز ئەو فیلمانە مەدۆڕێنە کە دەتەوێت بیبینیت.';
+      'هەرگیز ئەو فیلمانە لەبیر مەکە کە دەتەوێت بیانبینیت.';
 
   @override
   String get guest_features_sync_title => 'هاوکاتکردن لە هەموو شوێنێک';
@@ -600,7 +601,7 @@ class AppLocalizationsKu extends AppLocalizations {
   String get common_back_to_browse => 'گەڕانەوە بۆ گەڕان';
 
   @override
-  String get common_collection => 'کۆمەڵە';
+  String get common_collection => 'کۆلێکشنەکەم';
 
   @override
   String get common_my_movie => 'My Movies';
@@ -609,7 +610,7 @@ class AppLocalizationsKu extends AppLocalizations {
   String get genres_g_28 => 'ئەکشن';
 
   @override
-  String get genres_g_12 => 'سەرگەرمی';
+  String get genres_g_12 => 'سەرکێشی';
 
   @override
   String get genres_g_16 => 'ئەنیمەیشن';
@@ -663,7 +664,7 @@ class AppLocalizationsKu extends AppLocalizations {
   String get genres_g_37 => 'ڕۆژئاوایی';
 
   @override
-  String get genres_tv_g_10759 => 'ئەکشن و سەرگەرمی';
+  String get genres_tv_g_10759 => 'ئەکشن و سەرکێشی';
 
   @override
   String get genres_tv_g_10762 => 'منداڵان';
@@ -717,41 +718,40 @@ class AppLocalizationsKu extends AppLocalizations {
   String get errors_auth_failed => 'چوونەژوورەوە سەرکەوتوو نەبوو.';
 
   @override
-  String get connectivity_title => 'پەیوەندیدانی ئەنتەرنێت نییە';
+  String get connectivity_title => 'پەیوەندی ئینتەرنێت نییە';
 
   @override
   String get connectivity_description =>
-      'تکایە پەیوەندی ئەنتەرنێتت بسەرببە و دوبارە هەوڵبدەرەوە. تطبيق My Movies پێویست بە پەیوەندی کاراکێی ئەنتەرنێتی هەیە بۆ کارکردن بە شێوەیەکی ڕاست.';
+      'تکایە پەیوەندی ئینتەرنێتەکەت بپشکنە و دووبارە هەوڵبدەرەوە. ئەپی My Movies بۆ ئەوەی بە دروستی کار بکات پێویستی بە پەیوەندی ئینتەرنێت هەیە.';
 
   @override
   String get connectivity_troubleshooting_title =>
-      'ڕاهێنان بۆ چارەسەرکردنی کێشه:';
+      'ڕێنمایی بۆ چارەسەرکردنی کێشە:';
 
   @override
-  String get connectivity_tips_airplane_mode => '✓ مۆدی هەوڵیهۆڕ دەستپێببکە';
+  String get connectivity_tips_airplane_mode => '✓ دۆخی فڕۆکە بکوژێنەوە';
 
   @override
-  String get connectivity_tips_check_data => '✓ WiFi یان داتای مۆبایل بپشک کن';
+  String get connectivity_tips_check_data => '✓ WiFi یان داتای مۆبایل بپشکنە';
 
   @override
-  String get connectivity_tips_move_closer =>
-      '✓ نزیکتر بچۆ بە دەست گریتنی WiFi';
+  String get connectivity_tips_move_closer => '✓ لە ڕاوتەری WiFi نزیکتر ببەوە';
 
   @override
-  String get connectivity_tips_restart_device => '✓ دوبارە جیهانێت کار پێ بکە';
+  String get connectivity_tips_restart_device => '✓ ئامێرەکەت ڕیستارت بکە';
 
   @override
-  String get connectivity_check_connection => 'پەیوەندیدان دابین دەکرێت...';
+  String get connectivity_check_connection => 'پشکنینی پەیوەندی...';
 
   @override
   String get connectivity_retry => 'دووبارە هەوڵبدەرەوە';
 
   @override
   String get connectivity_offline_banner =>
-      'تۆ بە ئۆفلاینیت -- هەندێک خزمەتگوزاری سنووردارن';
+      'تۆ ئۆفلاینیت -- لەوانەیە هەندێک تایبەتمەندی سنووردار بن';
 
   @override
-  String get connectivity_browse_watch_later => 'بگەڕێ بۆ دواتر سەیرکردن';
+  String get connectivity_browse_watch_later => 'لیستی سەیرکردنی دواتر ببینە';
 
   @override
   String get not_found_title => 'پەڕەکە نەدۆزرایەوە';
@@ -788,7 +788,7 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get what_to_watch_dialog_step3_desc =>
-      'هەموو فیلمە پاشەکەوتکراوەکان لە کتێبخانەکەتدا دەردەکەون لەژێر سەیرکردنی دواتر.';
+      'هەموو فیلمە پاشەکەوتکراوەکان لە «کۆلێکشنەکەم» لەژێر «سەیرکردنی دواتر» دەردەکەون.';
 
   @override
   String get what_to_watch_dialog_got_it => 'باشە!';
@@ -874,16 +874,16 @@ class AppLocalizationsKu extends AppLocalizations {
   String get swipe_year_from => 'لە';
 
   @override
-  String get swipe_year_to => 'بۆ';
+  String get swipe_year_to => 'تا';
 
   @override
-  String get swipe_year_any => 'هەر';
+  String get swipe_year_any => 'هەموو';
 
   @override
   String get swipe_age_rating => 'پۆلێنی تەمەن';
 
   @override
-  String get swipe_age_any => 'هەر';
+  String get swipe_age_any => 'هەموو';
 
   @override
   String get swipe_age_g => 'G (گشتی)';
@@ -928,10 +928,10 @@ class AppLocalizationsKu extends AppLocalizations {
   String get cinema_nav_tonight => 'ئەمشەو';
 
   @override
-  String get cinema_nav_library => 'کتێبخانە';
+  String get cinema_nav_library => 'کۆلێکشنەکەم';
 
   @override
-  String get cinema_filters => 'فلتەرەکان';
+  String get cinema_filters => 'فیلتەرەکان';
 
   @override
   String get cinema_show_results => 'پیشاندانی ئەنجامەکان';
@@ -949,7 +949,7 @@ class AppLocalizationsKu extends AppLocalizations {
   String get cinema_details => 'وردەکاری';
 
   @override
-  String get cinema_trailer => 'تریلەر';
+  String get cinema_trailer => 'ترەیلەر';
 
   @override
   String get cinema_add_favorite => 'زیادکردن بۆ دڵخوازەکان';
@@ -1003,7 +1003,7 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String auth_errors_too_many_requests(int minutes) {
-    return 'داواکاری ڕێکخستنەوەی زۆر. تکایە $minutes خولەک چاوەڕێ بکە.';
+    return 'داواکاری ڕێستکردنت زۆر ناردووە. تکایە $minutes خولەک چاوەڕێ بکە.';
   }
 
   @override
@@ -1016,4 +1016,50 @@ class AppLocalizationsKu extends AppLocalizations {
   String movie_detail_show_minutes(int minutes) {
     return '$minutes خولەک';
   }
+
+  @override
+  String get settings_appearance => 'ڕووکار';
+
+  @override
+  String get settings_theme_light => 'ڕووناک';
+
+  @override
+  String get settings_theme_dark => 'تاریک';
+
+  @override
+  String get profile_empty_watch_later =>
+      'هێشتا هیچ شتێک بۆ سەیرکردنی دواتر هەڵنەگیراوە';
+
+  @override
+  String get profile_empty_favorites => 'هێشتا هیچ دڵخوازێک نییە';
+
+  @override
+  String get profile_empty_ratings => 'هێشتا هیچ شتێکت هەڵنەسەنگاندووە';
+
+  @override
+  String movie_detail_show_season_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count وەرز',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get home_top_10 => '10 بەناوبانگترینی ئەم هەفتەیە';
+
+  @override
+  String home_because_you_saved(String title) {
+    return 'لەبەر ئەوەی پاشەکەوتت کردووە: $title';
+  }
+
+  @override
+  String get home_coming_soon => 'بەم زووانە';
+
+  @override
+  String get home_browse_by_genre => 'گەڕان بەپێی جۆر';
+
+  @override
+  String get search_filters_tv => 'زنجیرە';
 }
